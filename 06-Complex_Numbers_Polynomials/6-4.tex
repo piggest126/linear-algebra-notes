@@ -1,0 +1,197 @@
+%% 6.4 分式域
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{分 式 域}
+
+整数环是一个典型的整环，有理数域的元素都是整数的比，也就是说，有理数域其实可以通过整数环构造而得。这个构造模式对一般的整环也是适用的，即通过整环中元素的比构造一个域，称为分式域，原来的整环是这个分式域的子环。
+
+\subsection{一 整环的分式域}
+设 $A$ 是整环，其两个元素的比的含义需要明确. 整数的情形给我们启示：是整数对的一个属性.
+
+考虑所有的元素对 $(a,b)$ ，其中 $a,b\in A,b\neq 0$ 形成的集合.在这个集合上定义等价关系～如下：
+\[
+(a, b) \sim (c, d) \Longleftrightarrow a d = b c.
+\]
+这个二元关系的自反性与对称性是显然的. 设 $(a,b) \sim (c,d), (c,d) \sim (e,f)$, 那么
+\[
+a d f = b c f = b d e.
+\]
+因为 $d\neq 0$ ，由消去律，得
+\[
+a f = b e, \quad \text {即} (a, b) \sim (e, f).
+\]
+所以，这个二元关系有传递性.
+
+用 $Q(A)$ 记所有等价类的集合， $(a,b)$ 所在的等价类记作 $\frac{a}{b}$ 或 $a / b$ ，称为分式. 分式之间的加法和乘法定义如下：
+\[
+\frac {a}{b} + \frac {c}{d} = \frac {a d + b c}{b d}, \quad \frac {a}{b} \frac {c}{d} = \frac {a c}{b d}.
+\]
+需要证明定义的合理性，即如果 $(a,b)\sim (a^{\prime},b^{\prime}),(c,d)\sim (c^{\prime},d^{\prime})$ ，则有
+\[
+(a d + b c, b d) \sim \left(a ^ {\prime} d ^ {\prime} + b ^ {\prime} c ^ {\prime}, b ^ {\prime} d ^ {\prime}\right), \quad (a c, b d) \sim \left(a ^ {\prime} c ^ {\prime}, b ^ {\prime} d ^ {\prime}\right).
+\]
+验证是直截了当的：
+\[
+\begin{aligned}
+(a d + b c) b ^ {\prime} d ^ {\prime} &= a d b ^ {\prime} d ^ {\prime} + b c b ^ {\prime} d ^ {\prime} \\
+&= a ^ {\prime} b d d ^ {\prime} + b b ^ {\prime} c ^ {\prime} d \\
+&= \left(a ^ {\prime} d ^ {\prime} + b ^ {\prime} c ^ {\prime}\right) b d,
+\end{aligned}
+\]
+\[
+a c b ^ {\prime} d ^ {\prime} = a ^ {\prime} b c ^ {\prime} d = a ^ {\prime} c ^ {\prime} b d.
+\]
+
+现在看一下这两个运算的性质. 首先它们都是交换的, 因为 $A$ 的加法和乘法都是交换的. 加法有零元 $\frac{0}{1}$, 乘法有单位元 $\frac{1}{1}$:
+\[
+\frac {0}{1} + \frac {a}{b} = \frac {a}{b}, \quad \frac {1}{1} \cdot \frac {a}{b} = \frac {a}{b}.
+\]
+其次，$Q(A)$ 中每个元素都有负元，每个非零元都有乘法逆元：
+\[
+\frac {- a}{b} + \frac {a}{b} = \frac {0}{b ^ {2}} = \frac {0}{1},
+\]
+\[
+\frac {a}{b} \cdot \frac {b}{a} = \frac {a b}{a b} = \frac {1}{1} \text{ 如果 } a \neq 0, b \neq 0.
+\]
+
+两个运算都是结合的：
+\[
+\begin{aligned}
+\left(\frac {a}{b} + \frac {c}{d}\right) + \frac {e}{f} &= \frac {a d + b c}{b d} + \frac {e}{f} = \frac {a d f + b c f + b d e}{b d f},\\
+\frac {a}{b} + \left(\frac {c}{d} + \frac {e}{f}\right) &= \frac {a}{b} + \frac {c f + d e}{d f} = \frac {a d f + b c f + b d e}{b d f},\\
+\left(\frac {a}{b} \cdot \frac {c}{d}\right) \cdot \frac {e}{f} &= \frac {(a c) e}{(b d) f} = \frac {a (c e)}{b (d f)} = \frac {a}{b} \cdot \left(\frac {c}{d} \cdot \frac {e}{f}\right).
+\end{aligned}
+\]
+
+还有分配律：
+\[
+\frac {a}{b} \cdot \left(\frac {c}{d} + \frac {e}{f}\right) = \frac {a}{b} \cdot \frac {c f + d e}{d f} = \frac {a c f + a d e}{b d f},
+\]
+\[
+\begin{aligned}
+\frac {a}{b} \cdot \frac {c}{d} + \frac {a}{b} \cdot \frac {e}{f} &= \frac {a c b f + a e b d}{b d b f} = \frac {(a c f + a d e) b}{(b d f) b} \\
+&= \frac {a c f + a d e}{b d f}.
+\end{aligned}
+\]
+
+这样一来，$Q(A)$ 在这两个运算下成为一个域，称为 $A$ 的分式域.
+
+考虑映射 $\varphi : A \rightarrow Q(A)$，$a \mapsto a / 1$。显然 $\varphi(a + b) = \varphi(a) + \varphi(b)$，$\varphi(ab) = \varphi(a) \cdot \varphi(b)$，$\varphi(a) \neq \varphi(b)$，如果 $a \neq b$，所以 $\varphi$ 是环的单同态。于是可以把 $A$ 与 $\varphi(A)$ 等同，即把 $a \in A$ 与 $\varphi(a) = a / 1 \in Q(A)$ 等同。从而有熟悉的等式 $b \cdot a / b = a$。以上所讨论的可以总结如下。
+
+\begin{theorem}[定理6.35]
+设 $A$ 是整环，那么存在一个域 $Q(A)$，称为 $A$ 的分式域，其元素形如 $ a / b $ （ $ a,b\in A,b\neq 0 $ ），加法与乘法由 (6.7) 定义；且 $ a / b = c / d \Longleftrightarrow ad = bc. $
+\end{theorem}
+
+熟知的例子有 $ Q(\mathbb{Z})=\mathbb{Q}. $
+
+\subsection{二 欧几里得环的分式域}
+设 $R$ 是欧几里得环，$\delta : R\backslash \{0\} \rightarrow \mathbb{N}$ 是其尺度函数.对任意 $a,b\in R$ ，如果 $b\neq 0$ ，则存在 $q,r\in R$ 使得 $a = qb + r$ ，$\delta(r) < \delta(b)$ 或 $r = 0$ 于是在分式域 $Q(R)$ 中有
+\[
+\frac {a}{b} = q + \frac {r}{b}.
+\]
+
+如果 $u$ 和 $v$ 是 $R$ 中互素的元素，那么存在 $s, t \in R$ 使得 $1 = su + tv$. 于是
+\[
+\frac {a}{u v} = \frac {a t}{u} + \frac {a s}{v}.
+\]
+
+任意非零元 $b\in R$ 都有素因子分解 $b = v p_{1}^{k_{1}} p_{2}^{k_{2}} \dots p_{n}^{k_{n}}$ ，其中 $v$ 是可逆元，诸 $p_{i}$ 是互不相伴的素元，$k_{i}$ 是正整数.运用上式和推论 6.26(1)，并对 $n$ 作归纳法，知存在 $a_{1},\dots ,a_{n}\in R$ 使得
+\[
+\frac {a}{b} = \frac {a _ {1}}{p _ {1} ^ {k _ {1}}} + \frac {a _ {2}}{p _ {2} ^ {k _ {2}}} + \dots + \frac {a _ {n}}{p _ {n} ^ {k _ {n}}}.
+\]
+
+\subsection{三 有理函数域}
+域 $P$ 上的多项式环 $P[x]$ 的分式域称为域 $P$ 上的有理函数域，记作 $P(x)$。其中的元素 $f / g(f, g \in P[x], g \neq 0)$ 称为有理函数，$f$ 和 $g$ 分别称为有理函数 $f / g$ 的分子和分母。每一个有理函数在 $P$ 中分母不为零的地方定义了一个值在 $P$ 中的函数，确切地说，$f / g, f, g \in P[x]$ 在 $c \in P$ 处的值为 $f(c) / g(c)$。有理函数的加法与乘法运算与它们确定的函数的加法和乘法的运算是类似的。
+
+一个分式 $f / g$ 的分子分母同乘一个非零的多项式或同时消去一个公因子，得到的分式与原来的分式相同。由于 $f / g = f_{1} / g_{1} \Longleftrightarrow f g_{1} = f_{1} g$，此时有 $\deg f - \deg g = \deg f_{1} - \deg g_{1}$。所以一个分式 $f / g$ 的分子和分母的次数差 $\deg f - \deg g$ 不依赖这个分式的分子和分母的选取。这个数称为有理分式的次数。次数为负值的有理函数称为真分式。由于零多项式的次数是 $- \infty$，所以零多项式也是真分式。
+
+如果有理函数 $f / g$ 的分子和分母互素，则称这个分式为既约的。任意有理函数都可以写成既约分式的形式：把分子分母的最大公因子同时从分子分母中消去，就得到这个分式的既约形式。如果两个既约分式相等，$f / g = f_{1} / g_{1}$，则 $f g_{1} = f_{1} g$，由推论 6.26(2) 知 $f$ 和 $f_{1}$ 相伴，$g$ 和 $g_{1}$ 相伴，故存在 $P$ 中的非零元 $c$ 使得 $f = c f_{1}$，$g = c g_{1}$。所以有理函数的既约形式是唯一的。
+
+由于域上多项式环中带余除法的商和余项都是唯一的（推论 6.12），由公式 (6.8) 得到如下命题.
+
+\begin{proposition}[命题6.36]
+分式域 $P(x)$ 中每一个有理函数都能以唯一的方式分解成多项式与真分式的和.
+\end{proposition}
+
+真分式 $f / g$ 称为最简的如果 $g$ 是一个既约多项式 $p$ 的幂，而 $\deg f < \deg p$.
+
+\begin{lemma}[引理6.37]
+设 $p$ 是 $P[x]$ 中的既约多项式，那么对任意的非零多项式 $f \in P[x]$ 存在唯一的 $q_0, q_1, \dots, q_k \in P[x]$，使得 $q_k \neq 0$，诸 $q_i$ 的次数小于 $p$ 的次数，且
+\[
+f = q _ {0} + q _ {1} p + q _ {2} p ^ {2} + \dots + q _ {k} p ^ {k}.
+\]
+\end{lemma}
+
+\begin{proof}
+利用带余除法得
+\[
+\begin{aligned}
+f &= h _ {1} p + q _ {0},\\
+h _ {1} &= h _ {2} p + q _ {1},\\
+&\dots \dots \dots\\
+h _ {k - 1} &= h _ {k} p + q _ {k - 1},\\
+h _ {k} &= q _ {k},
+\end{aligned}
+\]
+其中诸 $q_{i}$ 都是唯一确定的，其次数小于 $p$ 的次数.易见
+\[
+f = q _ {0} + q _ {1} p + q _ {2} p ^ {2} + \dots + q _ {k} p ^ {k}.
+\]
+\end{proof}
+
+由于 $q_{i}p^{i} / p^{n}$ 要么是多项式，要么是最简分式，由这个引理和公式 (6.9) 知 $P(x)$ 中每个有理函数都可以写成多项式与最简分式的和。对真分式，则有下面更强的结论。
+
+\begin{proposition}[命题6.38]
+分式域 $P(x)$ 中的真分式可以分解成最简分式的和，而且和式中的最简分式是由真分式唯一确定的.
+\end{proposition}
+
+\begin{proof}
+设 $f / g \in P(x)$ 是真分式. 如果 $g = g_{1}g_{2}$, 同时 $g_{1}$ 和 $g_{2}$ 互素, 那么存在 $u_{1}, u_{2} \in P[x]$ 使得 $1 = u_{1}g_{1} + u_{2}g_{2}$. 从而
+\[
+f = f u _ {1} g _ {1} + f u _ {2} g _ {2}.
+\]
+由带余除法知，存在 $q, f_{1}\in P[x]$ 使得 $f u_{2} = q g_{1} + f_{1}$ 且 $\deg f_{1} < \deg g_{1}$. 命 $f_{2} = f u_{1} + q g_{2}$，则有 $f = f_{1} g_{2} + f_{2} g_{1}$. 于是
+\[
+\frac {f}{g} = \frac {f _ {1}}{g _ {1}} + \frac {f _ {2}}{g _ {2}}.
+\]
+由于 $f$ 和 $f_{1}g_{2}$ 的次数均小于 $g$ 的次数，所以 $f_{2}g_{1} = f - f_{1}g_{2}$ 的次数小于 $g$ 的次数，由此知 $f_{2}$ 的次数小于 $g_{2}$ 的次数。于是等式 (6.8) 中的分式都是真分式。如果另有真分式分解 $f / g = h_{1} / g_{1} + h_{2} / g_{2}$，则有 $(f_{1} - h_{1})g_{2} = (h_{2} - f_{2})g_{1}$。于是 $g_{1}$ 整除 $(f_{1} - h_{1})g_{2}$。但 $g_{1}$ 和 $g_{2}$ 互素，所以 $g_{1}$ 整除 $(f_{1} - h_{1})$。可是，$\deg(f_{1} - h_{1}) < \deg g_{1}$，所以 $f_{1} = h_{1}$。即分解 (6.10) 是唯一的。
+
+设 $g$ 的首项系数为 $\lambda$ ，那么 $f / g = \lambda^{-1} f / \lambda^{-1} g$ . 所以不妨设 $g$ 的首项系数为1，于是 $g$ 有素因子分解
+\[
+g = p _ {1} ^ {k _ {1}} p _ {2} ^ {k _ {2}} \dots p _ {n} ^ {k _ {n}},
+\]
+其中诸 $p_{i}$ 是互不相同的首一既约多项式，$k_{i}$ 是正整数.对 $n$ 做归纳法，利用 (6.10)，可知有唯一的真分式分解
+\[
+\frac {f}{g} = \frac {f _ {1}}{p _ {1} ^ {k _ {1}}} + \frac {f _ {2}}{p _ {2} ^ {k _ {2}}} + \dots + \frac {f _ {n}}{p _ {n} ^ {k _ {n}}}.
+\]
+再对 $ f_{i} $ 和 $ p_{i} $ 运用引理6.37知命题成立.
+\end{proof}
+
+当 $P$ 是实数域或复数域时，把真分式分解成最简分式对于求真分式的积分是很重要的.
+
+\begin{exercises}
+\subsection*{习题 6.4}
+1. 如果 $A$ 是域，证明 $Q(A)$ 与 $A$ 同构.
+
+2. 如果整环 $A$ 是域 $P$ 的子环，且 $P$ 中每个元素都可以写成 $ab^{-1}$，$a, b \in A$，$b \neq 0$，则 $Q(A)$ 与 $P$ 同构.
+
+3. 设 $R$ 是唯一因子分解环. 证明：$R[x]$ 是唯一因子分解环.
+
+4. 设 $R$ 是整环，$f\in R$ 是非零元.证明：集合 $\{a / f^n\mid a\in R,n\in \mathbb{N}\}$ 是 $Q(R)$ 的子环.
+
+5. 设 $R$ 是唯一因子分解环，$p\in R$ 是素元.证明：集合 $\{a / b\mid a,b\in R,\; p\; 不整除 b\}$ 是 $Q(R)$ 的子环.
+
+6. 把下列分式写成最简分式之和.
+\begin{enumerate}
+    \item $\dfrac{x^{2}}{(x-1)(x+2)(x+3)}$;
+    \item $\dfrac{x}{\left(x ^ {2} - 1\right) ^ {2}}$.
+\end{enumerate}
+
+7. 把下列实数域上的有理函数写成最简分式之和.
+\begin{enumerate}
+    \item $\dfrac{x ^ {2}}{x ^ {4} - 1 6}$;
+    \item $\dfrac{x}{(x+1)(x^{2}+1)^{2}}$;
+    \item $\dfrac{1}{(x^4 - 1)^2}$;
+    \item $\dfrac{1}{(x - a_1)\cdots(x - a_n)}$，其中诸实数 $a_{i}$ 互不相同.
+\end{enumerate}
+\end{exercises}

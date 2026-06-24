@@ -1,0 +1,75 @@
+%% 3.5 线性方程组的解空间
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{线性方程组的解空间}
+
+\subsection*{一、}
+矩阵和向量空间的语言对于讨论线性方程组的解是很方便的。利用矩阵的乘法，线性方程组可以很简洁写出：
+\[
+AX = B,
+\]
+其中 $A$ 是系数矩阵，$X=\begin{bmatrix}x_1&\dots&x_n\end{bmatrix}^{\mathrm{T}}$ 是未知元列向量，$B=\begin{bmatrix}b_1&\dots&b_m\end{bmatrix}^{\mathrm{T}}$ 是常数项列向量。如果 $A$ 是非退化方阵，那么 $A^{-1}AX=A^{-1}B$，从而方程组有唯一的解
+\[
+X = A^{-1}B.
+\]
+
+解的这种简单明了的表达式虽然对于实际的计算意义不大，但具有美感，且对理论的探讨是很方便的。
+
+我们已经知道（定理1.9(3)），如果列向量 $a=\begin{bmatrix}a_1&a_2&\dots&a_n\end{bmatrix}^{\mathrm{T}}\in\mathbb{R}^n$ 是方程 $AX=B$ 的解，$\xi\in\mathbb{R}^n$ 是方程 $AX=0$ 的解，那么 $a+\xi$ 也是方程 $AX=B$ 的解；若 $b\in\mathbb{R}^n$ 也是方程 $AX=B$ 的解，那么 $a-b$ 是方程 $AX=0$ 的解。所以，齐次线性方程组的解与一般线性方程组的解有密切的关系。
+
+对于齐次线性方程组，易见其解集是一个向量空间的线性子空间（定理1.9(1)），称为方程组的解空间。
+
+\begin{theorem}[3.36]
+设 $A$ 是 $m\times n$ 矩阵，$X=\begin{bmatrix}x_1&\dots&x_n\end{bmatrix}^{\mathrm{T}}$ 是未知元列向量，$AX=0$ 的解空间 $S$ 的维数与 $A$ 的秩有如下的联系：
+\[
+\dim S + \operatorname{rank} A = n.
+\end{theorem}
+
+\begin{proof}
+设 $\operatorname{rank}A = r$, $\dim S = s$. 命 $\xi_1,\dots,\xi_s$ 为 $S$ 的一个基. 根据定理3.8(2), 它可以扩充成列向量空间 $\mathbb{R}^n$ 的基 $\xi_1,\dots,\xi_s,\xi_{s+1},\dots,\xi_n$. 对任意的线性组合 $\eta = a_1\xi_1+\dots+a_n\xi_n\in\mathbb{R}^n$
+\[
+A\eta = a_{s+1}A\xi_{s+1} + \dots + a_n A\xi_n.
+\]
+
+注意 $A$ 的列向量空间 $V_c(A) = \langle \mathcal{A}^1,\dots,\mathcal{A}^n\rangle \subset \mathbb{R}^m$ 与线性子空间 $\langle A\eta\mid\eta\in\mathbb{R}^n\rangle$ 是一致的, 所以 $V_c(A)$ 由 $n-s$ 个向量 $A\xi_{s+1},\dots,A\xi_n$ 张成, 从而维数不超过 $n-s$, 即 $\operatorname{rank}A \leqslant n-s$.
+
+如果 $A\xi_{s+1},\dots,A\xi_n$ 线性相关, 那么存在不全为零的数 $b_{s+1},\dots,b_n$ 使得
+\[
+b_{s+1}A\xi_{s+1}+\dots+b_n A\xi_n = 0,
+\]
+即 $A(b_{s+1}\xi_{s+1}+\dots+b_n\xi_n)=0$. 所以 $b_{s+1}\xi_{s+1}+\dots+b_n\xi_n\in S$ 是 $\xi_1,\dots,\xi_s$ 的线性组合, 这与假设 $\xi_1,\dots,\xi_s,\xi_{s+1},\dots,\xi_n$ 是 $\mathbb{R}^n$ 的基矛盾. 所以 $A\xi_{s+1},\dots,A\xi_n$ 线性无关, $\operatorname{rank}A = n-s$.
+\end{proof}
+
+对一个线性映射 $\varphi:\mathbb{R}^n\rightarrow\mathbb{R}^m$ 其核定义为
+\[
+\ker\varphi = \{X\in\mathbb{R}^n\mid\varphi(X)=0\}.
+\]
+
+易见, 方程 $AX=0$ 的解空间 $S = \ker\varphi_A$, 而矩阵 $A$ 的列空间 $V_c = \operatorname{im}\varphi_A$.
+
+\subsection*{二、解空间的基础解系}
+线性方程组 $AX=0$ 的解空间的任意一个基都称为方程组的一个基础解系. 求基础解系的有效方法还是把方程组化成阶梯型. 设 $\operatorname{rank}A = r$, 列向量 $\mathcal{A}^{i_1},\dots,\mathcal{A}^{i_r}$ 线性无关.
+
+做未知元替换 $y_1=x_{i_1}$, $y_2=x_{i_2}$, \dots, $y_r=x_{i_r}$, 以任意方式用未知元 $y_{r+1},\dots,y_n$ 代替剩下的未知元 $x_j$ ($j\neq i_1,\dots,i_r$). 那么原方程 $AX=0$ 变成 $BY=0$, 其中 $B$ 是 $A$ 通过 I 型列初等变换得到, 即 $\mathcal{B}^i = \mathcal{A}^j$ 如果 $y_i = x_j$. 通过行变换, 矩阵 $B$ 可以化成如下形式
+\[
+B' = \begin{pmatrix} I_r & B_1 \\ 0 & 0 \end{pmatrix},
+\]
+其中 $I_r$ 是 $r$ 阶单位矩阵, $B_1$ 是 $r\times(n-r)$ 矩阵. 于是方程组 $BY=0$ 等价于方程组 $B'Y=0$. 对自由变量取值
+\[
+y_{r+1}=0,\dots,y_{r+k}=1,\dots,y_n=0,
+\]
+通过方程组 $B'Y=0$ 可以解得 $BY=0$ 的一个解 $\xi_k$. 易见, $\xi_1,\dots,\xi_{n-r}$ 构成方程组 $BY=0$ 的解空间的基础解系, 有时也称这个基础解系为规范基础解系. 把 $y_i$ 都换回 $x_j$, 就得到 $AX=0$ 的基础解系.
+
+\begin{exercises}
+对下面的线性方程组求一个基础解系：
+\[
+\left\{
+\begin{array}{cccccc}
+x_1 + & x_2 + & x_3 + & x_4 + & x_5 & = 0, \\
+3x_1 + & 2x_2 + & x_3 + & x_4 - & 3x_5 & = 0, \\
+& x_2 + & 2x_3 + & 2x_4 + & 6x_5 & = 0, \\
+5x_1 + & 4x_2 + & 3x_3 + & 3x_4 - & x_5 & = 0.
+\end{array}
+\right.
+\]
+\end{exercises}

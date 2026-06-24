@@ -1,0 +1,424 @@
+%% 5.2 群
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{群}
+
+非负整数全体对于加法或乘法成为幺半群，在这个半群中除了单位元没有可逆元。整数全体、有理数集、实数集对于加法成为幺半群，非零实数全体和非零有理数全体对于乘法是幺半群，这些幺半群中每个元素都有逆元。有限集合的置换全体对映射的合成是幺半群，每个元素都有逆元；$n$ 阶实方阵全体对于矩阵加法是幺半群，每个元素都有逆元。
+
+显然，在数的研究与应用中，如果仅仅停留在非负整数，没有相反数（加法逆元）和倒数（乘法逆元），很难想象数学能发展起来。单从这一点就知道幺半群中逆元的重要性。于是，所有元素都可逆的幺半群受到特别的重视是很自然的，并专门有一个名称——群。
+
+\textbf{一 定义5.9} 群就是所有元素都可逆的幺半群。换句话说，群是一个集合 $G$ 其上有一个二元运算，对任意的 $a,b,c\in G$，有
+\begin{enumerate}
+结合律：$(a\cdot b)\cdot c = a\cdot(b\cdot c)$。
+有单位元：存在 $e\in G$ 使得 $e\cdot a = a\cdot e = a$。
+存在 $a'\in G$ 使得 $a\cdot a' = a'\cdot a = e$。这个元素 $a'$ 称为 $a$ 的逆，记作 $a^{-1}$。
+\end{enumerate}
+
+如同半群的情形，我们有子群的概念。一个群的子集称为这个群的子群如果这个子集含有单位元，在原有运算下成为群。一个群有两个平凡的子群：它自身和仅含单位元的子群。群 $G$ 的子群 $H$ 称为真子群如果 $H \neq G$。
+
+如果群 $G$ 的运算是交换的：$a\cdot b = b\cdot a$，则称这个群为交换群，也称为阿贝尔群。
+
+\begin{example}[5.10]
+整数对于加法成为交换群。非零实数集合对于乘法是交换群。
+\end{example}
+
+\begin{example}[5.11]
+集合 $\{1,2,\dots,n\}$ 上的置换全体 $S_n$ 对映射的合成是群，偶置换全体 $A_n$ 是 $S_n$ 的子群。
+\end{example}
+
+\begin{example}[5.12]
+可逆 $n$ 阶实方阵全体对于矩阵的乘法是群，记作 $GL_n(\mathbb{R})$，称为一般线性群。它有很多重要的子群。如其中行列式为1的矩阵全体是子群，记作 $SL_n(\mathbb{R})$，称为特殊线性群。
+\end{example}
+
+\begin{example}[5.13]
+幺半群中的可逆元全体是群。
+\end{example}
+
+如果群 $G$ 只含有有限多个元素，则称 $G$ 是有限群，否则称 $G$ 为无限群。群 $G$ 所含元素的个数记作 $\operatorname{Card}G$ 或 $|G|$，也称为群 $G$ 的阶。
+
+\textbf{约定} 在抽象地谈群时，我们一般默认群运算是写成乘法形式的，并且省去运算符号，除非另有说明。
+
+\textbf{二 循环群} 最简单的群是循环群。从命题5.8知，对于群 $G$ 中的元素 $a$，如下集合
+\[
+\langle a \rangle = \{a^m \mid m\in\mathbb{Z}\}
+\]
+是 $G$ 的子群，称为由 $a$ 生成的子群。这就是一个循环群。如果 $G$ 的一个子群 $H$ 含有 $a$，那么它包含 $a$ 的所有的幂，所以 $\langle a\rangle$ 是 $H$ 的子群。于是 $\langle a\rangle$ 为含 $a$ 的最小的子群。
+
+\begin{definition}[5.14]
+一般地，称一个群 $G$ 为循环群如果它由一个元素生成，即存在群中的元素 $a$ 使得
+\[
+G = \langle a \rangle = \{a^m \mid m\in\mathbb{Z}\}.
+\]
+元素 $a$ 称为这个群的（一个）生成元。
+\end{definition}
+
+除了只含一个或两个元素的群，循环群的生成元不是唯一的，因为 $a$ 是生成元意味着 $a^{-1}$ 也是生成元。
+
+\begin{example}[5.15]
+整数加法群 $(\mathbb{Z},+)$ 是循环群，因为 $\mathbb{Z}$ 作为加法群由1生成，也由-1生成，即此时有
+\[
+\mathbb{Z} = \langle 1 \rangle = \langle -1 \rangle .
+\]
+\end{example}
+
+\begin{example}[5.16]
+乘法群 $\{1,-1\}$ 由-1生成。
+\end{example}
+
+\begin{example}[5.17]
+有限群中一个元素生成的循环群总是有限群。如置换群 $S_n$ 中的循环 $(12\cdots n)$ 生成的循环群含有 $n$ 个元素。
+\end{example}
+
+\textbf{三 元素的阶} 对一个群中的元素 $a$，考虑它的所有整数幂
+\[
+\dots, a^{-n},\dots, a^{-2}, a^{-1}, a^0, a, a^2, a^3,\dots, a^n,\dots
+\]
+它们有可能都不相同，譬如非零实数形成的乘法群中取 $a=2$；也可能有相同的，譬如取有限群中的任意元素。
+
+如果上面的 $a$ 的整数幂序列中间没有相同的，就称 $a$ 的阶是无穷（或无限）的，$a$ 也称为无限阶元。如果上面的序列中有相同的，比如 $a^i = a^j,\ i>j$，那么 $a^{i-j}=e$ 是单位元。在使得 $a^k=e$ 的正整数 $k$ 中必有一个最小的，记作 $q$。这时称 $a$ 为有限阶元，阶为 $q$，也称 $a$ 为 $q$ 阶元。群中一个元素的阶和它生成的循环群的阶（基数）的联系是密切的，事实上，我们有如下命题。
+
+\begin{proposition}[5.18]
+一个群中的元素 $a$ 的阶等于它生成的子群 $\langle a\rangle$ 的基数 $\operatorname{Card}\langle a\rangle$。而且，当 $a$ 是 $q$ 阶元时，有
+\[
+\langle a\rangle = \{e, a, a^2,\dots, a^{q-1}\},
+\]
+且 $a^n = e$ 当且仅当 $n = hq,\ h\in\mathbb{Z}$。
+\end{proposition}
+
+\begin{proof}
+如果 $a$ 的阶无限，结果是显然的。现假设 $a$ 的阶是 $q$。任意整数 $n$ 都可以写成
+\[
+n = hq + r,\quad h\in\mathbb{Z},\quad 0\leqslant r\leqslant q-1.
+\]
+于是
+\[
+a^n = a^{hq}a^r = (a^q)^h a^r = e^h a^r = a^r.
+\]
+根据阶的定义，$e, a, a^2,\dots, a^{q-1}$ 两两不同，所以它们构成 $\langle a\rangle$，且 $a^n = e$ 当且仅当 $n = hq,\ h\in\mathbb{Z}$。
+\end{proof}
+
+\textbf{四 循环群的子群} 作为群中元素的阶这一概念的一个应用，我们利用它讨论循环群的子群。首先是无限循环群的情形。此时群由无限阶元素生成，所以具有如下形式
+\[
+G = \{\dots, a^{-n},\dots, a^{-2}, a^{-1}, a^0, a, a^2, a^3,\dots, a^n,\dots\}.
+\]
+设 $H$ 是 $G$ 的非平凡子群，即与 $\{e\}$ 和 $G$ 都不相同的子群。如果 $a^m\ (m\neq0)$ 是 $H$ 的元素，那么其逆 $a^{-m}$ 也是 $H$ 的元素。所以 $H$ 含有 $a$ 的正指数幂。假设 $k$ 是使得 $a^k\in H$ 的最小正整数，那么 $a^{nk}\in H$ 对一切的整数 $n$。如果 $a^m\in H$，因为 $m = lk + r,\ l\in\mathbb{Z},\ 0\leqslant r\leqslant k-1$，所以
+\[
+a^r = a^m a^{-lk}\in H.
+\]
+于是 $r=0$。从而
+\[
+H = \{a^{nk}\mid n\in\mathbb{Z}\}.
+\]
+
+现在讨论有限循环群的情形。假设 $G$ 由一个 $q$ 阶元 $a$ 生成，那么
+\[
+G = \{e, a, a^2,\dots, a^{q-1}\}.
+\]
+设 $H$ 是 $G$ 的非平凡子群，含有 $a^k,\ 2\leqslant k\leqslant q-1$，但不包含 $a, a^2,\dots, a^{k-1}$。如果 $H$ 含有 $a^m$，因为 $m = lk + r,\ l\in\mathbb{Z},\ 0\leqslant r\leqslant k-1$，所以
+\[
+a^r = a^m a^{-lk}\in H.
+\]
+于是 $r=0$，从而 $m$ 是 $k$ 的倍数。特别地，因为 $a^q = e\in H$，所以 $k$ 是 $q$ 的因子。设 $q = uk$，则有
+\[
+H = \{a^{nk}\mid 0\leqslant n\leqslant u-1\}.
+\]
+
+我们把得到的结果表述成如下的命题。
+
+\begin{proposition}[5.19]
+设 $G$ 是循环群，由元素 $a$ 生成。那么，它的子群 $H$ 一定有如下形式。
+\begin{enumerate}
+如果 $G$ 是无限群（即 $a$ 的阶是无限的），那么存在唯一的正整数 $k$ 使得
+\[
+H = \{a^{nk}\mid n\in\mathbb{Z}\}.
+\]
+如果 $a$ 的阶是 $q$，那么存在 $q$ 的因子 $k$ 使得
+\[
+H = \{a^{nk}\mid 0\leqslant n\leqslant \frac{q}{k}-1\}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[5.20]
+假设 $G$ 是 $q$ 阶循环群，$a$ 是生成元，那么 $a^k$ 是 $G$ 的生成元当且仅当 $k$ 与 $q$ 是互素的，即 $\gcd(k,q)=1$。
+\end{proposition}
+
+\begin{proof}
+如果 $a^k$ 是 $G$ 的生成元，那么存在整数 $n$ 使得 $a = a^{kn}$。于是 $kn = hq + 1$，所以 $k$ 与 $q$ 是互素的。反之，假设 $k$ 与 $q$ 是互素的，那么存在整数 $n,h$ 使得 $1 = kn + hq$。从而 $a^{kn} = a^{1-hq} = a$。所以 $a^k$ 是 $G$ 的生成元。
+\end{proof}
+
+把命题5.19应用到整数加法群 $(\mathbb{Z},+)$ 上，可以得到如下有意思的结果。这里可以看到群论方法的价值。对于任意的不全为0的整数 $a_1,a_2,\dots,a_n$，如下元素
+\[
+k_1 a_1 + k_2 a_2 + \dots + k_n a_n,\quad k_1,k_2,\dots,k_n\in\mathbb{Z},
+\]
+形成 $\mathbb{Z}$ 的加法子群 $H$。根据命题5.19，存在正整数 $d$ 使得
+\[
+H = d\mathbb{Z} = \{dk\mid k\in\mathbb{Z}\}.
+\]
+这样，存在整数 $k_1,\dots,k_n$ 和整数 $b_i$ 使得
+\[
+d = k_1 a_1 + k_2 a_2 + \dots + k_n a_n,\quad a_i = b_i d,\quad i=1,\dots,n.
+\]
+所以 $d$ 是所有 $a_i$ 的因子。并且，如果 $d'$ 整除所有的 $a_i$，那么 $d'$ 整除 $d$。于是 $d$ 是 $a_1,\dots,a_n$ 的最大公因子，且可以写成 $a_1,\dots,a_n$ 的整系数线性组合。
+
+\textbf{五 同态与同构} 数学对象一般通过映射建立联系。对于群，我们关注的是保持运算的映射。这类映射称为群同态，是研究群的基本工具。
+
+\begin{definition}[5.21]
+设 $G$ 和 $G'$ 是群。映射 $\varphi:G\to G'$ 称为群同态如果
+\[
+\varphi(ab) = \varphi(a)\varphi(b),\quad \forall a,b\in G.
+\]
+如果群同态 $\varphi$ 是双射，则称之为群同构。如果在 $G$ 和 $G'$ 之间存在群同构映射，则称 $G$ 和 $G'$ 是同构的。
+\end{definition}
+
+以下是群同态的一些简单性质。
+\begin{enumerate}
+群同态把单位元映到单位元；
+群同态把逆元映到逆元，即 $\varphi(a^{-1}) = (\varphi(a))^{-1}$；
+群同构的逆映射也是群同构，即如果 $\varphi:G\to G'$ 是群同构，那么 $\varphi^{-1}:G'\to G$ 也是群同构；
+群同态 $\varphi:G\to G'$ 的核
+\[
+\ker\varphi = \{g\in G\mid \varphi(g)=e',\text{其中 }e'\text{ 是 }G'\text{ 的单位元}\}
+\]
+与像 $\operatorname{Im}\varphi$ 分别是 $G$ 和 $G'$ 的子群。
+\end{enumerate}
+
+\begin{proof}
+(1) 设 $e$ 和 $e'$ 分别是 $G$ 和 $G'$ 的单位元。由于
+\[
+\varphi(e) = \varphi(e^2) = \varphi(e)\varphi(e),
+\]
+所以
+\[
+\varphi(e) = \varphi(e)\varphi(e)^{-1} = e'.
+\]
+(2) 对 $a\in G$，有 $e = aa^{-1} = a^{-1}a$，所以
+\[
+e' = \varphi(e) = \varphi(aa^{-1}) = \varphi(a)\varphi(a^{-1}) = \varphi(a^{-1}a) = \varphi(a^{-1})\varphi(a).
+\]
+于是
+\[
+\varphi(a^{-1}) = (\varphi(a))^{-1}.
+\]
+(3) 仅需证明
+\[
+\varphi^{-1}(xy) = \varphi^{-1}(x)\varphi^{-1}(y),\quad \forall x,y\in G'.
+\]
+由于 $\varphi$ 是双射，所以对 $x$ 和 $y$ 分别在 $G$ 中存在唯一的元素 $a$ 和 $b$ 使得
+\[
+\varphi(a)=x,\quad \varphi(b)=y.
+\]
+于是 $a=\varphi^{-1}(x), b=\varphi^{-1}(y)$。把映射 $\varphi^{-1}$ 作用在等式 $xy = \varphi(a)\varphi(b)=\varphi(ab)$ 上即得
+\[
+\varphi^{-1}(xy) = \varphi^{-1}(\varphi(ab)) = (\varphi^{-1}\varphi)(ab) = \operatorname{Id}_G(ab) = ab = \varphi^{-1}(x)\varphi^{-1}(y),
+\]
+其中 $\operatorname{Id}_G$ 是 $G$ 上的恒等映射。
+(4) 可以看出
+\[
+\varphi(a)=e',\ \varphi(b)=e' \Rightarrow \varphi(ab)=\varphi(a)\varphi(b)=e'\cdot e'=e',\text{且}
+\]
+\[
+\varphi(a^{-1}) = \varphi(a)^{-1} = (e')^{-1}=e'.
+\]
+所以核 $\ker\varphi$ 是 $G$ 的子群。由于
+\[
+\varphi(a)\varphi(b)=\varphi(ab),\quad \varphi(a)^{-1}=\varphi(a^{-1}),\quad \varphi(e)=e',
+\]
+所以像 $\operatorname{Im}\varphi$ 是 $G'$ 的子群。
+\end{proof}
+
+\begin{proposition}[5.22]
+(1) 两个群同态的合成仍是群同态，即如果 $\varphi:G\to G'$ 和 $\psi:G'\to G''$ 是群同态，那么 $\psi\varphi:G\to G''$ 是群同态。
+(2) 两个群同构的合成仍是群同构，即如果 $\varphi:G\to G'$ 和 $\psi:G'\to G''$ 是群同构，那么 $\psi\varphi:G\to G''$ 是群同构。
+\end{proposition}
+\begin{proof}
+留作练习。
+\end{proof}
+
+\textbf{六 例子与结论} 下面是一些群同态和群同构的例子和结论，从中可以看到来自不同背景的群经过同构和同态建立了密切的联系，这种联系对研究群的性质是极其重要的。
+
+\begin{proposition}[5.23]
+两个循环群 $G$ 和 $K$ 同构当且仅当它们有相同的阶。
+\end{proposition}
+\begin{proof}
+如果 $G$ 和 $K$ 同构，显然它们的阶相同。反之，假设它们的阶相同。如果都是无限阶的，那么两个群可以写成如下形式，
+\[
+\begin{aligned}
+G &= \{\dots, a^{-n},\dots, a^{-2}, a^{-1}, a^0, a, a^2, a^3,\dots, a^n,\dots\},\\
+K &= \{\dots, b^{-n},\dots, b^{-2}, b^{-1}, b^0, b, b^2, b^3,\dots, b^n,\dots\}.
+\end{aligned}
+\]
+根据命题5.8，映射 $\varphi:G\to K,\ a^m\mapsto b^m,\ m\in\mathbb{Z}$，是群同构。
+
+如果它们的阶是有限的，设为 $q$，那么两个群可以写成如下形式
+\[
+\begin{aligned}
+G &= \{a^0, a, a^2,\dots, a^{q-1}\},\\
+K &= \{b^0, b, b^2,\dots, b^{q-1}\}.
+\end{aligned}
+\]
+根据命题5.18，映射 $\varphi:G\to K,\ a^m\mapsto b^m,\ 0\leqslant m\leqslant q-1$ 是群同构。
+\end{proof}
+
+\begin{example}[5.24]
+设 $G$ 是 $q$ 阶循环群，由元素 $a$ 生成，那么映射
+\[
+\varphi:\mathbb{Z}\to G,\quad n\mapsto a^n
+\]
+是群同态。这由命题5.8推出。一般地，对于任意 $G$ 中的元素 $a$，映射 $\mathbb{Z}\to G,\ n\mapsto a^n$ 是群同态。
+\end{example}
+
+\begin{example}[5.25]
+以下映射是群同态。
+\begin{enumerate}
+行列式函数：$GL_n(\mathbb{R})\to \mathbb{R}^*$，其中 $\mathbb{R}^*=\mathbb{R}-\{0\}$ 是非零实数乘法群。
+符号映射：$S_n\to \{\pm 1\},\ \sigma\mapsto \varepsilon_\sigma$。
+指数映射：$(\mathbb{R},+)\to (\mathbb{R}^*,\times),\ x\mapsto \mathrm{e}^x$。指数映射还建立了实数加法群和正实数乘法群之间的同构。
+绝对值映射：$\mathbb{R}^*\to \mathbb{R}^*,\ a\mapsto |a|$。
+平凡映射：$G\to \{1\},\ a\mapsto 1,\ \forall a\in G$。
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[5.26]
+(1) 设 $X$ 为 $n$ 元集，那么 $X$ 的置换群 $S(X)$（即 $X$ 的可逆变换全体在映射合成下形成的群）与置换群 $S_n$ 同构。
+(2) 设 $G$ 是有限群，阶为 $n$，那么 $G$ 同构于置换群 $S_n$ 的一个子群。
+\end{theorem}
+\begin{proof}
+(1) 设 $X=\{x_1,x_2,\dots,x_n\}$。对每一个置换 $\sigma\in S_n$，定义可逆映射
+\[
+f_\sigma:X\to X,\quad x_i\mapsto x_{\sigma(i)},\quad i=1,2,\dots,n.
+\]
+如果 $S_n$ 中的置换 $\sigma$ 与 $\tau$ 是不同的，那么 $f_\sigma\neq f_\tau$，于是我们得到单射
+\[
+\varphi:S_n\to S(X),\quad \sigma\mapsto f_\sigma.
+\]
+这是一个群同态，因为
+\[
+f_\sigma f_\tau(x_i)=f_\sigma(x_{\tau(i)})=x_{\sigma(\tau(i))}=x_{\sigma\tau(i)}=f_{\sigma\tau}(x_i),
+\]
+从而 $\varphi(\sigma\tau)=f_{\sigma\tau}=f_\sigma f_\tau=\varphi(\sigma)\varphi(\tau)$。由于 $S(X)$ 含有 $n!$ 个元素，与 $S_n$ 的阶一样，所以单射 $\varphi$ 也是满射，从而是双射。于是 $\varphi$ 是群同构。
+
+(2) 对 $g\in G$，定义映射
+\[
+L_g:G\to G,\quad x\mapsto gx.
+\]
+那么 $L_g$ 是可逆映射，从而在 $G$ 的置换群 $S(G)$ 中。由于
+\[
+L_g L_h(x)=L_g(L_h(x))=L_g(hx)=g(hx)=(gh)x=L_{gh}(x),\quad \forall x\in G,
+\]
+且 $L_e=\operatorname{Id}_G$，其中 $e$ 是 $G$ 的单位元，所以所有的 $L_g,\ g\in G$ 形成 $S(G)$ 的一个子群 $H$。考虑映射
+\[
+L:G\to H,\quad g\mapsto L_g.
+\]
+易见，$L$ 是群同构。根据(1)，$H$ 同构于 $S_n$ 的一个子群，所以 $G$ 同构于 $S_n$ 的一个子群。
+\end{proof}
+
+\begin{example}[5.27]
+对置换群 $S_n$ 中每一个元素 $\sigma$，定义一个 $n$ 阶方阵 $A_\sigma=(a_{ij})$ 如下：
+\[
+a_{ij}=
+\begin{cases}
+1, & \text{如果 } i=\sigma(j),\\
+0, & \text{否则}.
+\end{cases}
+\]
+那么映射
+\[
+\mathcal{A}:S_n\to GL_n(\mathbb{R}),\quad \sigma\mapsto A_\sigma
+\]
+是群同态，而且是单射。
+\end{example}
+
+\begin{example}[5.28]
+映射
+\[
+\varphi:GL_n(\mathbb{R})\to GL_{n+1}(\mathbb{R}),\quad A\mapsto \begin{pmatrix}A&0\\0&1\end{pmatrix}
+\]
+是群同态。
+\end{example}
+
+\begin{example}[5.29]
+设 $G$ 是群。对任意的 $g\in G$，考虑映射
+\[
+\tau_g:G\to G,\quad x\mapsto gxg^{-1}.
+\]
+我们有 $\tau_g(xy)=gxyg^{-1}=(gxg^{-1})(gyg^{-1})=\tau_g(x)\tau_g(y)$，所以 $\tau_g$ 是群同态。而且对 $g,h\in G$ 有
+\[
+\tau_g\tau_h(x)=\tau_g(hxh^{-1})=ghxh^{-1}g^{-1}=(gh)x(gh)^{-1}=\tau_{gh}.
+\]
+注意 $\tau_e=\operatorname{Id}_G$，所以从 $\tau_g\tau_{g^{-1}}=\tau_{g^{-1}}\tau_g=\tau_e=\operatorname{Id}_G$ 可知 $\tau_g$ 是可逆的，从而是群同构。由于 $\tau_g\tau_h=\tau_{gh}$，所以这些群同构 $\tau_g,\ g\in G$ 形成 $S(G)$ 的子群，记作 $\operatorname{Inn}(G)$，称为 $G$ 的内自同构群。映射
+\[
+\tau:G\to\operatorname{Inn}(G),\quad g\mapsto\tau_g
+\]
+是群同态。内自同构群 $\operatorname{Inn}(G)$ 是平凡的当且仅当 $G$ 是交换的。
+\end{example}
+
+\textbf{七 半群的乘法表（凯莱表）} 对有限或可数（阶）半群 $G=\{g_1,g_2,\dots,g_n,\dots\}$，可以用如下的乘法表（亦称为凯莱表）展示半群的乘法。
+
+\[
+\begin{tabular}{c|ccccc}
+& $g_1$ & $g_2$ & $\cdots$ & $g_n$ & $\cdots$\\\hline
+$g_1$ & $g_1^2$ & $g_1g_2$ & $\cdots$ & $g_1g_n$ & $\cdots$\\
+$g_2$ & $g_2g_1$ & $g_2^2$ & $\cdots$ & $g_2g_n$ & $\cdots$\\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+$g_n$ & $g_ng_1$ & $g_ng_2$ & $\cdots$ & $g_n^2$ & $\cdots$\\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+\end{tabular}
+\]
+
+半群的很多信息可以从乘法表中读出，比如交换性、是否成为群等。如果 $G$ 是群，则 $G$ 的一个元素在乘法表中的每一行恰好出现一次，在每一列也是如此。不过，当（半）群的阶很大时，乘法表的规律可以变得很复杂，通过乘法表比较两个（半）群是很不容易的事情。
+
+\textbf{八 群与对称} 群是研究对称的基本工具。几何图形的对称常常是经过某些反射、旋转、平移等运动（变换）后具有的不变性，而这些运动（变换）都在运动群（由反射、旋转、平移等生成的群）中，以圆和等边三角形为例等（图5-1）。
+
+\begin{figure}[h]
+\centering
+% 此处插入图片
+\caption{图5-1}
+\end{figure}
+
+在平面上，以原点为圆心的圆对于任何绕原点的旋转都是不变的，一条平面曲线如果于任何绕原点的旋转都是不变的必是以原点为圆心的圆。平面上绕原点的旋转全体是一个交换群。于是以原点为圆心的圆就是这个群下不变的曲线。对每一条过原点的直线，有相应的反射。这些反射同样保持以原点为圆心的圆不变。这些反射生成的群（非交换）也保持这些圆不变。以原点为中心的等边三角形仅对角度为 $2\pi/3$ 和角度为 $4\pi/3$ 的旋转不变，还仅对三角形三条中线相应的反射不变。这一点可以解释圆比等边三角形更对称：保持等边三角形不变的旋转和反射比保持圆不变的旋转和反射少得多，也就是说保持等边三角形不变的变换群比保持圆不变的变换群小得多。
+
+\section*{习题 5.2}
+\begin{enumerate}
+写出置换群 $S_3$ 的乘法表。
+命 $G=\{(a,b)\in\mathbb{R}^2\mid a\neq 0\}$。定义 $(a,b)(c,d)=(ac,ad+b)$。证明 $G$ 因此成为群，单位元是 $(1,0)$。
+证明：实数集 $\mathbb{R}$ 上的一类变换：$x\to ax+b$（$a,b\in\mathbb{R},a\neq0$）全体在映射合成下为群。
+证明：实数集上的平移 $x\to x+b$ 组成的集合是第3题中的群的子群。
+证明：如果一个幺半群（单位元记作1）中的元素 $a$ 有右逆 $b$（即 $ab=1$）和左逆 $c$（即 $ca=1$），那么 $b=c$，$a$ 是可逆元，逆为 $a^{-1}=b$。证明 $a$ 可逆且以 $b$ 为逆元当且仅当 $aba=a$ 和 $ab^2a=1$ 成立。
+设 $\alpha$ 是平面上绕原点的旋转，$\rho$ 是关于 $x$ 轴的反射。证明：$\rho\alpha\rho^{-1}=\alpha^{-1}$。
+设 $G$ 是幺半群 $M$ 的非空子集。证明 $G$ 是子群当且仅当 $G$ 中每个元素在 $M$ 中可逆且对于任意 $g,h\in G$ 有 $gh^{-1}\in G$。
+设 $G$ 是半群，具有如下性质：
+\begin{enumerate}
+$G$ 含有右单位元 $1_r$，即 $a1_r=a$ 对任意的 $a\in G$；
+$G$ 中的每个元素 $a$ 有右逆，即存在 $b\in G$ 使得 $ab=1_r$。
+\end{enumerate}
+证明：$G$ 是群。
+证明：在群中方程 $ax=b$ 和 $ya=b$ 都有唯一解。反之，如果一个半群有此性质，则含有单位元且是群。
+证明：(1) 在群中左右消去律都成立，即 $ax=ay\Rightarrow x=y$，$xa=ya\Rightarrow x=y$；
+(2) 左右消去律都成立的有限半群一定是群。
+有限群的阶数如果是偶数，那么其中有2阶元，即存在非单位元 $a$ 使得 $a^2$ 是单位元。
+证明：一个群不会是两个真子群的并。
+证明：(1) 群 $GL_2(\mathbb{R})$ 中的元素 $x=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 和 $y=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ 的阶分别是4和3；
+(2) 群 $\langle xy\rangle$ 是无限循环群。这件事在交换群中能发生吗？
+证明一个群的任意多个子群的交仍是这个群的子群。
+设 $S$ 是群 $G$ 的子集。证明所有如下形式的元素组成 $G$ 的一个非空子群，
+\[
+t_1t_2\cdots t_n,\ n=1,2,\dots;\quad t_i\in S\text{ 或 }t_i^{-1}\in S,\ 1\leqslant i\leqslant n.
+\]
+它称为由 $S$ 生成的子群，记作 $\langle S\rangle$，$S$ 称为其生成元集。证明 $G$ 的任何包含 $S$ 的子群都包含 $\langle S\rangle$，即 $\langle S\rangle$ 是 $G$ 的包含 $S$ 的子群中的最小者。
+设 $a,b$ 是一个群中的元素。如果 $a$ 和 $b$ 都是有限阶元，且它们的阶互素，$ab=ba$，则 $\langle a,b\rangle = \langle ab\rangle$。
+证明 $S_n=\langle (12),(23),\dots,(n-1,n)\rangle$。
+证明 $S_n=\langle (12),(123\cdots n)\rangle$。
+给出正有理数的乘法群的一个生成元集。这个群是否存在有限生成元集。
+在一个群中如果有等式 $(ab)^m=1$，是否有 $(ba)^m=1$，其中 $a,b$ 是群中的元素，1是群的单位元。
+设 $H$ 是群 $G$ 的有限非空子集。如果 $H$ 对乘法封闭，那么 $H$ 是 $G$ 的子群。
+设 $\varphi:G\to G'$ 是满群同态。证明：如果 $G$ 是循环群，则 $G'$ 是循环群；如果 $G$ 是交换群，则 $G'$ 是交换群。
+证明：实数加法群到非零复数乘法群的映射 $f(x)=\mathrm{e}^{\mathrm{i}x}$ 是群同态。确定 $f$ 的像与核 $\ker f=\{x\in\mathbb{R}\mid f(x)=1\}$。
+证明：(1) 形如 $M=\begin{pmatrix}A&B\\0&C\end{pmatrix}$ 的 $n$ 阶实方阵，其中 $A\in GL_r(\mathbb{R})$，$C\in GL_{n-r}(\mathbb{R})$ 形成 $GL_n(\mathbb{R})$ 的一个子群 $H$；
+(2) 映射 $H\to GL_r(\mathbb{R})$，$M\mapsto A$ 是群同态。确定其核。
+确定整数加法群到自身的所有群同态。确定它们中哪些是单射，哪些是满射，哪些是同构。
+证明映射 $A\mapsto (A^t)^{-1}$ 是 $GL_n(\mathbb{R})$ 的自同构。
+设 $G$ 是群。对 $a\in G$，定义 $G$ 的右平移 $a_R$ 为映射 $G\to G$，$x\mapsto xa$。证明在映射合成下 $G$ 的右平移全体 $G_R$ 是群，且映射 $a\mapsto a_R^{-1}$ 是 $G$ 到 $G_R$ 的群同构。
+把函数的合成定义为函数间的乘法，于是函数 $f=1/x$, $g=(x-1)/x$ 生成一个群，证明这个群与对称群 $S_3$ 同构。
+在同构的意义下分类所有的6阶群（提示：证明 $G$ 没有4阶和5阶元，然后分情况讨论：$G$ 有6阶元，$G$ 没有6阶元但有3阶元，$G$ 只有1阶和2阶元）。
+\end{enumerate}

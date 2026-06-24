@@ -1,0 +1,177 @@
+%% 5.3 环
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{环}
+
+整数集合、有理数集合、实数集合、$n$阶实方阵全体等都有两个运算，分别是加法和乘法。这两个运算都是重要的，通过分配律联系在一起。前面群的观点只讨论一种运算，要把两种运算一起讨论我们需要新的概念——环。以上集合连同其上的加法和乘法一起都是环的例子。
+
+\textbf{一} \begin{definition}[5.30]\quad 一个集合 $R$ 称为环，如果它有两个二元运算 $+,\cdot$，分别称为加法和乘法，满足如下条件：
+\begin{enumerate}
+[(1)] $(R,+)$ 是交换群（阿贝尔群）；
+[(2)] $(R,\cdot)$ 是半群；
+[(3)] 乘法对加法有分配律：$a(b+c)=ab+ac$，$(b+c)a=ba+ca$，$\forall a,b,c\in R$.
+\end{enumerate}
+如果 $(R,\cdot)$ 是交换半群，则称 $R$ 为交换环。如果 $(R,\cdot)$ 是幺半群，则称 $R$ 是带 $1$（乘法单位元）的环。
+\end{definition}
+
+\textbf{约定} 带 $1$ 的环中，乘法单位元总是不等于加法零元。（否则，这个环只含一个元素，那是无趣的。）
+
+\begin{example}[5.31]\quad 
+\begin{enumerate}
+[(1)] 整数集连同其上的加法和乘法称为整数环；这是一个交换环；
+[(2)] 实数上的 $n$ 元多项式环 $\mathbb{R}[x_1,\dots,x_n]$。这也是交换环。我们将在第6章对多项式环做进一步的讨论；
+[(3)] 实数上的 $n$ 阶方阵全体 $M_n(\mathbb{R})$ 是环。这是一个非交换环；
+[(4)] 函数环 $R^X$。设 $(R,+,\cdot)$ 是环，$X$ 是集合。命
+\[
+R^X = \{ \text{所有映射}: X \to R \},
+\]
+定义 $R^X$ 上的加法 $+$ 和乘法 $\cdot$ 如下
+\[
+(f+g)(x)=f(x)+g(x),\quad (f\cdot g)(x)=f(x)\cdot g(x),\quad \forall f,g\in R^X,\;x\in X.
+\]
+易见，$(R,+)$ 是阿贝尔群推出 $(R^X,+)$ 是阿贝尔群，$(R,\cdot)$ 是半群蕴涵 $(R^X,\cdot)$ 是半群，$(R,+,\cdot)$ 的分配律蕴涵 $(R^X,+,\cdot)$ 的分配律。
+\end{enumerate}
+\end{example}
+
+交换环与代数几何密切相关。实际上，现代代数几何是建立在交换环的理论上的。
+
+环 $R$ 的子集 $L$ 称为 $R$ 的子环如果 $L$ 是 $R$ 的加法子群和乘法半群的子半群。如果 $R$ 是带 $1$ 的环，还要求 $1$ 在 $L$ 中。例如，整数环是实数环的子环，也是有理数环的子环。$n$ 阶实方阵环 $M_n(\mathbb{R})$ 中上三角矩阵全体 $B_n(\mathbb{R})$ 是 $M_n(\mathbb{R})$ 的子环。
+
+\textbf{二} 环的加法单位元也称为零元，一般记作 $0$。抽象地讨论环及其性质时，乘法符号一般用 $\cdot$ 或省去，如果乘法是幺半群，乘法单位元一般记作 $1$。
+
+假设 $R$ 是带 $1$ 的环。以下是几个简单却又常用的性质，其中 $a,b\in R$。
+\begin{enumerate}
+[(1)] 元素 $a$ 的加法逆元可以记作 $-a$，所以有 $a+(-a)=(-a)+a=0$；
+[(2)] $(-1)a=a(-1)=-a$；
+[(3)] $0\cdot a=a\cdot 0=0$；
+[(4)] $-ab=(-1)ab=(-a)b=a(-b)$。
+\end{enumerate}
+
+\begin{proof}
+(3) $0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a$，所以 $0\cdot a=0$。类似可证 $a\cdot 0=0$。
+
+(2) $(-1)a+a=(-1+1)a=0\cdot a=0$，所以 $(-1)a=-a$。类似可证 $a(-1)=-a$。
+
+(4) $-ab=(-1)ab=(-a)b$ 由 (2) 和结合律得到。因为 $ab+a(-b)=a(b+(-b))=a\cdot 0=0$，所以 $a(-b)=-ab$。
+\end{proof}
+
+\textbf{三} 整数的剩余类环 本节的一个重点是整数的剩余类环。设 $m$ 是正整数。在整数之间定义二元关系 $\sim$ 如下，
+\[
+a\sim b \text{当且仅当 } m\mid(a-b),\ \text{即 } a-b=mc,\ c\in\mathbb{Z}.
+\]
+容易验证这个二元关系 $\sim$ 有如下性质：
+\begin{enumerate}
+[(1)] 自反性：$a\sim a$，$\forall a\in\mathbb{Z}$；
+[(2)] 对称性：$a\sim b$ 蕴涵 $b\sim a$；
+[(3)] 传递性：$a\sim b$ 且 $b\sim c\Rightarrow a\sim c$。
+\end{enumerate}
+所以 $\sim$ 是整数集上的等价关系。对 $a\in\mathbb{Z}$，其所在的等价类记作 $\bar{a}$。因为对任意的整数 $a$ 和 $i$，有
+\[
+\overline{a}=\overline{a+im},
+\]
+所以在这个等价关系下，整数集有 $m$ 个等价类，分别含有 $0,1,\dots,m-1$。于是，这 $m$ 个等价类可以记作
+\[
+\bar{0},\bar{1},\bar{2},\dots,\overline{m-1},
+\]
+它们形成的集合记作 $\mathbb{Z}_m$。
+
+我们在 $\mathbb{Z}_m$ 上定义加法和乘法如下：
+\[
+\bar{i}+\bar{j}=\overline{i+j},\quad \bar{i}\cdot\bar{j}=\overline{ij}.
+\]
+
+\begin{proposition}[5.32]\quad 如上定义的加法和乘法是合理的，在这些运算下 $\mathbb{Z}_m$ 是交换环。
+\begin{proof}
+首先要证明这个定义是合理的，即如果 $\bar{i}=\bar{k},\bar{j}=\bar{l}$，那么 $\bar{i}+\bar{j}=\bar{k}+\bar{l}$，$\bar{i}\cdot\bar{j}=\bar{k}\cdot\bar{l}$。假设 $k=i+am,l=j+bm$，则有
+\[
+\bar{k}+\bar{l}=\overline{(i+am)+(j+bm)}=\overline{(i+j)+(am+bm)}=\overline{i+j}=\bar{i}+\bar{j},
+\]
+\[
+\bar{k}\cdot\bar{l}=\overline{(i+am)(j+bm)}=\overline{ij+(bi+aj+abm)m}=\overline{ij}=\bar{i}\cdot\bar{j}.
+\]
+所以在 $\mathbb{Z}_m$ 上所定义的加法和乘法是合理的。易见在加法下 $\mathbb{Z}_m$ 是交换群，单位元是 $\bar{0}$；在乘法下是交换幺半群，单位元是 $\bar{1}$。整数运算的分配律给出 $\mathbb{Z}_m$ 上乘法对加法的分配律。所以 $\mathbb{Z}_m$ 是交换环。
+\end{proof}
+\end{proposition}
+
+注意 $\mathbb{Z}_m$ 是有限环。这个环在数论中十分有用，也是环论中一个特别有价值的例子。
+
+\textbf{四} 零因子、整环 在矩阵环，剩余类环中有可能出现 $ab=0$ 但 $a\neq0,b\neq0$ 的情况，在整数环或实多项式环中没有这个现象。这个差别对于环来说是很重要的。于是有相应的概念。
+
+\begin{definition}[5.33]\quad 设 $R$ 是环，$a,b$ 是 $R$ 中的非零元。如果 $ab=0$，那么 $a$ 称为（$R$ 的）左零因子，$b$ 称为（$R$ 的）右零因子。零元本身称为平凡的零因子。如果 $R$ 没有非 $0$ 的零因子，则称 $R$ 为无零因子环。带 $1$ 的无零因子交换环称为整环。
+\end{definition}
+
+\begin{example}[5.34]\quad 
+\begin{enumerate}
+[(1)] 在 $M_2(\mathbb{R})$ 中，$A=\begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}$ 既是左零因子也是右零因子。
+[(2)] 在 $\mathbb{Z}_8$ 中，$\bar{2}$ 是零因子，因为 $\bar{2}^3=\overline{2^3}=\bar{8}=0$。
+\end{enumerate}
+\end{example}
+
+\textbf{五} 同态 环之间的联系依然是通过保持运算的映射。有如下定义。
+
+\begin{definition}[5.35]\quad 设 $R$ 和 $R'$ 是环，映射 $\varphi:R\to R'$ 称为环同态，如果
+\begin{enumerate}
+[(1)] $\varphi$ 是加法群同态；
+[(2)] $\varphi(ab)=\varphi(a)\varphi(b)$，$\forall a,b\in R$。
+\end{enumerate}
+如果环同态 $\varphi$ 是双射，则称 $\varphi$ 为环同构，$R$ 和 $R'$ 同构，这时 $\varphi$ 的逆也是环同构。如果 $R$ 和 $R'$ 的乘法半群都有单位元，分别记为 $1$ 和 $1'$，那么还要求 $\varphi(1)=1'$。
+\end{definition}
+
+\begin{example}[5.36]\quad 
+\begin{enumerate}
+[(1)] 映射 $\varphi:\mathbb{R}\to M_n(\mathbb{R})$，$\lambda\mapsto \operatorname{diag}(\lambda,\lambda,\dots,\lambda)$ 是环同态。
+[(2)] 设 $R$ 是环，$X$ 是集合，$x\in X$，则映射 $\psi_x:R^X\to R$，$f\mapsto f(x)$ 是环同态。
+[(3)] 设 $1\leqslant k<n$ 是整数，$a_{k+1},\dots,a_n\in\mathbb{R}$，则映射
+\[
+\varphi:\mathbb{R}[x_1,\dots,x_n]\to\mathbb{R}[x_1,\dots,x_k],\quad f(x_1,x_2,\dots,x_n)\mapsto f(x_1,\dots,x_k,a_{k+1},\dots,a_n)
+\]
+是环同态，其中 $\mathbb{R}[x_1,\dots,x_n]$ 是 $\mathbb{R}$ 上的 $n$ 元多项式函数环。
+\end{enumerate}
+\end{example}
+
+\begin{definition}[5.37]\quad 环同态 $\varphi:R\to R'$ 的核定义为
+\[
+\ker\varphi = \{a\in R\mid \varphi(a)=0\},
+\]
+其中 $0$ 是 $R'$ 的加法单位元。
+\end{definition}
+
+\begin{example}[5.38]\quad 
+\begin{enumerate}
+[(1)] 设 $m$ 是正整数，则映射
+\[
+\varphi:\mathbb{Z}\to\mathbb{Z}_m,\quad a\mapsto\bar{a}
+\]
+是环同态。这个同态的核是 $m\mathbb{Z}=\{km\mid k\in\mathbb{Z}\}$。
+[(2)] 映射 $\varphi:\mathbb{R}[x]\to\mathbb{R}$，$f(x)\mapsto f(0)$ 是环同态。它的核是
+\[
+\ker\varphi = \{a_1x+a_2x^2+\dots+a_nx^n\mid n=1,2,3,\dots;\ a_1,\dots,a_n\in\mathbb{R}\}.
+\]
+\end{enumerate}
+\end{example}
+
+\section{习题 5.3}
+
+\begin{enumerate}
+设 $C$ 是实数集上的（实值）连续函数全体。定义其加法为 $(f+g)(x)=f(x)+g(x)$，乘法为 $(f\cdot g)(x)=f(g(x))$。证明：$(C,+)$ 是交换群，$(C,\cdot)$ 是幺半群。$(C,+,\cdot)$ 是否为环？
+证明：在环 $R$ 中有 $n(ab)=a(nb)$ 如果 $n$ 是整数。如果定义 $b-c=b+(-c)$，则有 $a(b-c)=ab-ac$。
+命 $\mathbb{Q}[\sqrt{2},\sqrt{3}]$ 是 $\mathbb{C}$ 中含所有有理数和 $\sqrt{2},\sqrt{3}$ 的子环中的最小者。是否有 $\mathbb{Q}[\sqrt{2},\sqrt{3}]=\mathbb{Q}[\sqrt{2}+\sqrt{3}]$？是否有 $\mathbb{Z}[\sqrt{2},\sqrt{3}]=\mathbb{Z}[\sqrt{2}+\sqrt{3}]$？
+确定下面的集合 $S$ 是否是环 $R$ 的子环。
+\begin{enumerate}
+[(1)] $S=\{a/b\mid a,b\in\mathbb{Z},\ b\neq0\text{ 且 }3\nmid b\}$，$R=\mathbb{Q}$。
+[(2)] $S$ 是函数 $1$，$\cos nt$，$\sin nt$，$n\in\mathbb{Z}$ 的整系数线性组合全体（注意线性组合都是有限和），$R$ 是 $t$ 的所有实值函数集。
+\end{enumerate}
+确定下列环中的可逆元：(1) $\mathbb{Z}_{12}$ (2) $\mathbb{Z}_8$ (3) $\mathbb{Z}_m$。
+假设集合 $R$ 上有两个运算，除加法的交换律外满足环的所有其他公理。利用分配律证明加法是交换的，从而 $R$ 是环。
+设 $X$ 是集合，$\mathcal{P}(X)$ 是 $X$ 的所有子集形成的集合。定义 $\mathcal{P}(X)$ 的加法和乘法如下：$A+B=A\cup B-A\cap B$，$A\cdot B=A\cap B$。证明：在这些运算下 $\mathcal{P}(X)$ 是环，且其加法群的非零元素的阶都是 $2$。
+设 $R$ 是有单位元的环，$x\in R$。如果存在正整数 $n$ 使得 $x^n=0$，则 $1+x$ 是可逆元。
+证明：如果在环中 $1-ab$ 可逆，那么 $1-ba$ 也可逆。
+设 $R$ 是环，$S$ 是 $R$ 的子集。证明：
+\[
+C(S)=\{a\in R\mid ax=xa,\ \forall x\in S\}
+\]
+是 $R$ 的子环。
+确定环同态 $\varphi:\mathbb{R}[x,y,z]\to\mathbb{R}[t]$，$f(x,y,z)\mapsto f(t,t^2,t^3)$ 的核。
+设 $\varphi:R\to R'$ 是环同态。证明：$\ker\varphi$ 对加法和乘法封闭。如果 $x\in\ker\varphi$，则对 $R$ 中的任意元素 $a$，有 $ax\in\ker\varphi$ 和 $xa\in\ker\varphi$。
+如果环中的任意元素 $x$ 的平方等于自身，证明该环是交换环。若任意元素的立方等于自身，结论是否成立？
+\end{enumerate}

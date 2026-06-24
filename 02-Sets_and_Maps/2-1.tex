@@ -1,0 +1,157 @@
+%% 2.1 集合
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section*{第2章 集合与映射}
+
+集合与映射是数学理论的基本概念。有专门研究集合的理论，称为集合论，由康托尔\textcircled{1}于19世纪建立。集合论的语言和一些概念已成为现代数学的基础。本章讨论集合与映射的一些基本性质和相关的概念。如第1章1.5节所指出，这些概念和性质对进一步探讨解线性方程组是必要的。
+
+\subsection*{2.1 集合}
+
+一　我们其实已经遇到过很多的集合，如自然数集合、整数集合、方程的解构成的集合等。一般的定义如下。
+
+\begin{definition}[2.1]
+某些对象的汇集称为集合，这些对象称为集合的元素。
+\end{definition}
+
+集合的描述通常有两种方法。一种是列出集合中所有的元素，并用大括号把这些元素围住，如
+\[
+\{1, 2, \dots , n\}
+\]
+表示从1到$n$的自然数的集合；
+\[
+\{\mathrm{甲},\mathrm{乙},\mathrm{丙}\}
+\]
+表示甲、乙、丙三个文字构成的集合。
+
+另一种方法是通过性质描述，如$\{\text{正整数}\}$是正整数全体构成的集合；
+\[
+\{(x,y)\in\mathbb{R}^2\mid x^2+y^2=4\}
+\]
+是平面上以原点为圆心半径为2的圆的点全体形成的集合。
+
+自然数、整数、有理数、实数和复数是数学中最经常用到的对象，它们的集合有标准的记号：
+\begin{itemize}
+    \item $\mathbb{N}$——自然数全体$\{0,1,2,\dots,n\}$构成的集合（注意我们把0看做自然数），
+    \item $\mathbb{Z}$——整数全体构成的集合，
+    \item $\mathbb{Q}$——有理数全体构成的集合，
+    \item $\mathbb{R}$——实数全体构成的集合，
+    \item $\mathbb{C}$——复数全体构成的集合。
+\end{itemize}
+
+二　如果$x$是一个集合$X$中的元素，则称$x$属于$X$，也说$X$包含$x$，记作$x\in X$，或$X\ni x$。我们用记号$\notin$和$\not\ni$分别表示不属于和不包含的含义，即$x\notin S$或$S\not\ni x$表示$x$不属于$S$或$S$不包含$x$。
+
+设$n$是正整数。由$n$个实数构成的有序数组$(a_1,\dots,a_n)$称为一个行向量。所有这种行向量形成的集合记作$\mathbb{R}^n$，即
+\[
+\mathbb{R}^n = \{(a_1,\dots,a_n)\mid a_i\in\mathbb{R}, i=1,2,\dots,n\}.
+\]
+这是数学中经常用到的一个集合。
+
+如果集合$X$的每一个元素都是集合$Y$的元素，则称$X$是$Y$的子集，记作$X\subset Y$。如果两个集合$X$和$Y$包含同样的元素，则称它们相等，记作$X=Y$。例如，
+\[
+\{\text{方程}\;x^2=1\;\text{的解}\}=\{\pm1\}.
+\]
+显然如果$X\subset Y,\;Y\subset X$，则$X=Y$。这个简单的结论是证明两个集合相等必须用的结论。
+
+如果存在$y\in Y$使得$y\notin X$，且$X\subset Y$，则称$X$是$Y$的真子集。不含任何元素的集合称为空集，记作$\varnothing$。约定：空集是任何集合的子集。
+
+集合之间可以定义两个很有用的运算：并和交。集合$X$与$Y$的并，记作$X\cup Y$，是由$X$的全体元素与$Y$的全体元素合在一起形成的集合，即
+\[
+X\cup Y = \{x\mid x\in X\;\text{或}\;x\in Y\}.
+\]
+
+\begin{example}[2.2]
+如果$X=\{1,2,3,4\},\;Y=\{\mathrm{甲},\mathrm{乙}\}$，则$X\cup Y=\{1,2,3,4,\mathrm{甲},\mathrm{乙}\}$。集合$X$与$Y$的交，记作$X\cap Y$，是同在$X$和$Y$中的元素形成的集合，即
+\[
+X\cap Y = \{x\mid x\in X\;\text{且}\;x\in Y\}.
+\]
+如果$X$与$Y$的交集是空集，则称$X$和$Y$为不相交的集合。例2.2中的集合$X$与$Y$是不相交的，即有$X\cap Y=\varnothing$；若$X$不变，而$Y$变为$\{1,\mathrm{甲},\mathrm{乙}\}$，则$X\cap Y=\{1\}$。
+\end{example}
+
+运算并和交有如下的等式。
+
+\begin{proposition}[2.3]
+设$X,Y,Z$是集合，那么
+\[
+X\cap(Y\cup Z) = (X\cap Y)\cup(X\cap Z),
+\]
+\[
+X\cup(Y\cap Z) = (X\cup Y)\cap(X\cup Z).
+\end{proposition}
+
+\begin{proof}
+设$x\in X\cap(Y\cup Z)$，则$x\in X$且$x\in Y\cup Z$。于是$x\in X$，且$x\in Y$或$x\in Z$。如果$x\in Y$，则$x\in X\cap Y$，从而$x\in (X\cap Y)\cup(X\cap Z)$。如果$x\in Z$，则$x\in X\cap Z$，从而$x\in (X\cap Y)\cup(X\cap Z)$。这样我们得到$X\cap(Y\cup Z)\subset (X\cap Y)\cup(X\cap Z)$。
+
+类似可以得到$(X\cap Y)\cup(X\cap Z)\subset X\cap(Y\cup Z)$。所以$X\cap(Y\cup Z)=(X\cap Y)\cup(X\cap Z)$。
+
+第二个等式的证明留作练习。
+\end{proof}
+
+设$X,Y$是集合，它们的差集，记作$X\backslash Y$或$X-Y$，是由在$X$中但不在$Y$中的元素形成的集合，即
+\[
+X\backslash Y = \{x\mid x\in X\;\text{但}\;x\notin Y\}.
+\]
+注意在差集的定义中，$Y$不必是$X$的子集。如果$Y\subset X$，则称$X\backslash Y$为$Y$在$X$中的补集。
+
+三　设$X,Y$是集合。它们的乘积（也称为笛卡儿积）是所有有序对$(x,y)$形成的集合，其中$x\in X,\;y\in Y$，即
+\[
+X\times Y = \{(x,y)\mid x\in X,\;y\in Y\}.
+\]
+$X\times Y$中两个元素$(x,y)$和$(z,w)$相等当且仅当$x=z$且$y=w$。
+
+一般地，$n$个集合$X_1,X_2,\dots,X_n$的乘积定义为所有有序元素列$(x_1,x_2,\dots,x_n)$形成的集合，其中$x_1\in X_1,\;x_2\in X_2,\dots,x_n\in X_n$，即
+\[
+X_1\times X_2\times\dots\times X_n = \{(x_1,x_2,\dots,x_n)\mid x_1\in X_1,\;x_2\in X_2,\dots,x_n\in X_n\}.
+\]
+乘积中的两个元素相等当且仅当它们相应的分量都相等，即$(x_1,x_2,\dots,x_n)$与$(y_1,y_2,\dots,y_n)$相等当且仅当$x_1=y_1,\;x_2=y_2,\dots,x_n=y_n$。若$X_1=X_2=\dots=X_n=X$，则$\underline{X\times X\times\dots\times X}$常简单记作$X^n$，称为$X$的$n$次幂。
+
+\begin{example}[2.4]
+设$X=\mathbb{R}$，则$\mathbb{R}^2$就是平面，而$\mathbb{R}^n$在前面已经定义过。
+\end{example}
+
+\begin{example}[2.5]
+设$X=\{1,2,3\},\;Y=\{1,2\}$，则有
+\[
+X\cup Y = X,\quad X\times Y = \{(1,1),(1,2),(2,1),(2,2),(3,1),(3,2)\}.
+\]
+\end{example}
+
+如果集合$X$只包含有限个元素，则这些元素的个数称为$X$的基数，记作$|X|$或$\operatorname{Card}X$。例如$|\{0,1\}|=2$。下面的命题是容易证明的。
+
+\begin{proposition}[2.6]
+设$X,Y$是有限集，则$X\cup Y$和$X\times Y$都是有限集，而且
+\[
+(1)\;|X\cup Y| = |X| + |Y| - |X\cap Y|,\qquad
+(2)\;|X\times Y| = |X|\cdot|Y|.
+\end{proposition}
+
+\subsection*{习题2.1}
+\begin{exercises}
+设$A_i\;(i\in I)$和$B$是集合$X$的子集，$\overline{A}$记为$A$在$X$中的补集。证明：
+\[
+(1)\;\left(\bigcup_{i\in I}A_i\right)\cap B = \bigcup_{i\in I}(A_i\cap B),
+\]
+\[
+(2)\;\left(\bigcap_{i\in I}A_i\right)\cup B = \bigcap_{i\in I}(A_i\cup B),
+\]
+\[
+(3)\;\overline{\bigcup_{i\in I}A_i} = \bigcap_{i\in I}\overline{A_i},
+\]
+\[
+(4)\;\overline{\bigcap_{i\in I}A_i} = \bigcup_{i\in I}\overline{A_i}.
+\]
+
+对有限集合$A_1,A_2,\dots,A_n$，证明
+\[
+\begin{aligned}
+\left|\bigcup_{i=1}^n A_i\right| = &\sum_{i=1}^n|A_i| - \sum_{1\leq i<j\leq n}|A_i\cap A_j| + \cdots \\
+&+ (-1)^{k-1}\sum_{1\leq i_1<i_2<\dots<i_k\leq n}|A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_k}| \\
+&+ \cdots + (-1)^{n-1}|A_1\cap A_2\cap\cdots\cap A_n|.
+\end{aligned}
+\]
+
+记号$S\Delta T$表示两个集合$S$和$T$的对称差：$S\Delta T = (S\backslash T)\cup(T\backslash S)$。证明：$S\Delta T = (S\cup T)\backslash(S\cap T)$。
+\end{exercises}
+
+% 下面的内容属于2.2节，根据页面边界去重原则已省略
+% \subsection*{2.2 映射}
+% ...

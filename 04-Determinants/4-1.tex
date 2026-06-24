@@ -1,0 +1,400 @@
+%% 4.1 行列式：构造和基本性质
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{行列式：构造和基本性质}
+
+\subsection*{一 平行六面体的体积与行列式}
+
+行向量空间 $\mathbb{R}^n$ 中的 $n$ 个向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 构建了平行六面体
+\[
+\Delta = \left\{x _ {1} \mathcal {A} _ {1} + \dots + x _ {n} \mathcal {A} _ {n} \mid 0 \leqslant x _ {i} \leqslant 1, i = 1, \dots , n \right\}.
+\]
+
+我们想求出这个平行六面体的体积（在1维和2维的情形分别是线段和平行四边形及其长度和面积，但我们统一称为平行六面体和体积），它与矩阵 $A = [A_{1}, A_{2}, \dots , A_{n}]$ 的行列式密切相关。
+
+在 $n = 1$ 时，$\Delta$ 是线段，其长度是向量 $\mathcal{A}_1$ 的坐标的绝对值。在 $n = 2$ 时，$\Delta$ 是平行四边形，可以证明其面积是矩阵 $A = [\mathcal{A}_1, \mathcal{A}_2]$ 的行列式的绝对值。在 $n = 3$ 时，$\Delta$ 是平行六面体，同样可以证明其体积是矩阵 $A = [\mathcal{A}_1, \mathcal{A}_2, \mathcal{A}_3]$ 的行列式的绝对值。在 $n = 1$ 时，线段很容易赋予方向成为向量，长度只是向量坐标的绝对值。在 $n > 1$ 的情形，如果恰当定义平行六面体的方向，那么就可以定义有向体积，从而平行六面体的体积是有向体积的绝对值。我们将会看到有向体积具有更好的性质，它是向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 的多重线性函数，具有斜对称性。
+
+平行六面体 $\Delta$ 称为非退化的如果它不落在一个 $n - 1$ 维的线性子空间内，即向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 是线性无关的。非退化的平行六面体的定向有正和负两种，依赖向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 的顺序，所以常把 $\Delta$ 记作 $\Delta(\mathcal{A}_1, \dots, \mathcal{A}_n)$。称 $\Delta$ 为正向的如果它能连续非退化地变形到标准的平行六面体 $\Delta(E_1, \dots, E_n)$，其中 $E_i \in \mathbb{R}^n$ 的第 $i$ 个分量为1，其余分量为0。所谓连续非退化地变形是指存在 $n$ 个连续映射 $\xi_1, \dots, \xi_n: [0, 1] \rightarrow \mathbb{R}^n$ 使得 $\xi_i(0) = \mathcal{A}_i, \xi_i(1) = E_i, i = 1, 2, \dots, n$，且对于任意的 $0 < t < 1, \Delta(\xi_1(t), \dots, \xi_n(t))$ 是非退化的平行六面体。称非退化的平行六面体 $\Delta$ 为负向的如果它不是正向的。
+
+对于定向的非退化平行六面体 $\Delta$ ，根据其定向的正负，定义 $o(\Delta) = 1$ 或 $o(\Delta) = -1$。对退化的平行六面体，定义 $o(\Delta) = 0$。平行六面体 $\Delta$ 有 $n$ 个底面
+\[
+\Delta_i = \left\{x _ {1} \mathcal {A} _ {1} + \dots + x _ {n} \mathcal {A} _ {n} \in \Delta \mid x _ {i} = 0 \right\}.
+\]
+由初等几何的定义知 $\Delta$ 的体积由下列公式给出
+\[
+V_{\Delta} = \text{底面体积} \cdot \text{高},
+\]
+此处底面可以是那 $n$ 个底面中的任一个，高为不在底面的任一个顶点到底面所在超平面的距离。它的有向体积定义为
+\[
+OV_{\Delta} = o(\Delta) V_{\Delta}.
+\]
+
+平行六面体的有向体积可以看做相关向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 的函数。为明确相关向量的顺序对有向体积的重要性，我们将用 $D[\mathcal{A}_1, \dots, \mathcal{A}_n]$ 记定向平行六面体 $\Delta = \Delta(\mathcal{A}_1, \dots, \mathcal{A}_n)$ 的有向体积 $OV_{\Delta}$。首先证明：
+
+\begin{enumerate}
+[(D1)] 有向体积 $D[\mathcal{A}_1, \dots, \mathcal{A}_n]$ 是向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 的多重线性函数，即如果固定 $\mathcal{A}_k, k \neq i$，那么 $D[\mathcal{A}_1, \dots, \mathcal{A}_n]$ 是 $\mathcal{A}_i$ 的线性函数。换句话说，如果 $\mathcal{A}_i = \lambda \mathcal{A}_i' + \mu \mathcal{A}_i''$，$\lambda, \mu \in \mathbb{R}$，$\mathcal{A}_i'$, $\mathcal{A}_i'' \in \mathbb{R}^n$，那么
+\[
+\begin{array}{l}
+D[\mathcal{A}_1, \dots, \mathcal{A}_n] = \lambda D[\mathcal{A}_1, \dots, \mathcal{A}_{i-1}, \mathcal{A}_i', \mathcal{A}_{i+1}, \dots, \mathcal{A}_n] \\
+\quad + \mu D[\mathcal{A}_1, \dots, \mathcal{A}_{i-1}, \mathcal{A}_i'', \mathcal{A}_{i+1}, \dots, \mathcal{A}_n].
+\end{array}
+\]
+\end{enumerate}
+
+以 $V_i$ 记底面 $\Delta_i$ 的体积， $h_i$ 对应这个底面的高，那么 $\alpha_i = o(\Delta)h_i$ 就是带符号的高，因为 $\mathcal{A}_i$ 在底面 $\Delta_i$ 的一侧， $o(\Delta)$ 有一个符号，在另一侧，则 $o(\Delta)$ 是另一种符号。取 $\mathbb{R}^n$ 的直角坐标系使得第一个轴垂直底面 $\Delta_i$，其他轴落在含底面的 $n - 1$ 维线性子空间内。那么在新坐标系下 $\mathcal{A}_i$ 的第一个坐标就是 $\mathcal{A}_i$ 到其他轴张成的超平面的带符号的距离，它是 $\mathcal{A}_i$ 的线性函数，所以 $\alpha_i$ 是 $\mathcal{A}_i$ 的线性函数。于是如果固定 $\mathcal{A}_k, k \neq i$，那么 $D[\mathcal{A}_1, \dots, \mathcal{A}_n]$ 是 $\mathcal{A}_i$ 的线性函数。
+
+如果 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 线性相关，那么某一个 $\mathcal{A}_i$ 是其余 $n-1$ 个向量的线性组合，从而 $\mathcal{A}_i$ 落在底面 $\Delta_i$ 所在的平面，所以相应的高为0，于是平行六面体的体积为0。我们已经证明了如下的结论：
+
+\begin{enumerate}
+[(D2)] 如果向量组 $\mathcal{A}_1, \dots, \mathcal{A}_n \in \mathbb{R}^n$ 线性相关，那么它们构建的定向平行六面体 $\Delta$ 的有向体积 $D[\mathcal{A}_1, \dots, \mathcal{A}_n]$ 为0。特别地，如果向量组中有两个向量相同，那么 $D[\mathcal{A}_1, \dots, \mathcal{A}_n] = 0$。
+\end{enumerate}
+
+从性质（D1）和（D2）可以知道有向体积的作为向量的函数有如下斜对称性。
+
+\begin{enumerate}
+[(D2')] 交换 $\mathcal{A}_1, \dots, \mathcal{A}_n \in \mathbb{R}^n$ 中两个向量的位置导致相应的有向体积改变符号，即
+\[
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_j, \dots, \mathcal{A}_n\right] = - D\left[\mathcal{A}_1, \dots, \mathcal{A}_j, \dots, \mathcal{A}_i, \dots, \mathcal{A}_n\right].
+\]
+
+\noindent\textbf{证明} 由（D2）知
+\[
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_i + \mathcal{A}_j, \dots, \mathcal{A}_i + \mathcal{A}_j, \dots, \mathcal{A}_n\right] = 0.
+\]
+利用（D1），上式变成
+\[
+\begin{array}{l}
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_i, \dots, \mathcal{A}_n\right] + D\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_j, \dots, \mathcal{A}_n\right] \\
++ D\left[\mathcal{A}_1, \dots, \mathcal{A}_j, \dots, \mathcal{A}_i, \dots, \mathcal{A}_n\right] + D\left[\mathcal{A}_1, \dots, \mathcal{A}_j, \dots, \mathcal{A}_j, \dots, \mathcal{A}_n\right] = 0.
+\end{array}
+\]
+再利用（D2）知我们要的结论成立。
+\end{enumerate}
+
+如果 $\mathcal{A}_i = E_i, i = 1,2,\cdots,n$，那么它们构建的平行六面体的体积为1，其有向体积也是1，即
+
+\begin{enumerate}
+[(D3)] 平行六面体 $\Delta(E_1, E_2, \dots, E_n)$ 的有向体积 $D(E_1, E_2, \dots, E_n) = 1$。
+\end{enumerate}
+
+利用有向体积的性质（D1），（D2），（D2'），（D3），我们证明如下的定理。
+
+\begin{theorem}[4.1]
+行向量空间 $\mathbb{R}^n$ 的向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 构建的定向平行六面体 $\Delta(\mathcal{A}_1, \dots, \mathcal{A}_n)$ 的有向体积由如下公式给出
+\[
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_n\right] = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)},
+\]
+其中 $a_{ij}$ 是向量 $\mathcal{A}_i$ 的第 $j$ 个分量，$S_n$ 是集合 $\{1,2,\dots,n\}$ 的置换全体，$\varepsilon_{\sigma}$ 是置换 $\sigma$ 的符号。
+\end{theorem}
+
+\begin{proof}
+由于 $\mathcal{A}_i = a_{i1}E_1 + a_{i2}E_2 + \cdots + a_{in}E_n$，由性质（D1）知
+\[
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_n\right] = \sum_{1 \leqslant i_1, i_2, \dots, i_n \leqslant n} a_{1i_1} a_{2i_2} \dots a_{ni_n} D\left[E_{i_1}, \dots, E_{i_n}\right].
+\]
+
+根据性质（D2），如果序列 $i_1, i_2, \dots, i_n$ 中有两个数相等，那么 $D[E_{i_1}, \dots, E_{i_n}] = 0$。当序列 $i_1, i_2, \dots, i_n$ 中的数互不相等时，映射 $j \rightarrow i_j$ 是集合 $\{1,2,\dots,n\}$ 的置换，记作 $\sigma$，从而 $i_j = \sigma(j)$。于是上式成为
+\[
+D\left[\mathcal{A}_1, \dots, \mathcal{A}_n\right] = \sum_{\sigma \in S_n} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} D\left[E_{\sigma(1)}, \dots, E_{\sigma(n)}\right].
+\]
+
+假设 $\sigma$ 是 $k$ 个对换的乘积，那么经过 $k$ 次交换两个向量的位置的变换，序列 $E_1,\dots,E_n$ 可以变成序列 $E_{\sigma(1)},\dots,E_{\sigma(n)}$。由（D2'）得
+\[
+D\left[E_{\sigma(1)}, \dots, E_{\sigma(n)}\right] = \varepsilon_{\sigma} D(E_1, \dots, E_n) = \varepsilon_{\sigma},
+\]
+代入便知定理成立。
+\end{proof}
+
+\begin{definition}[4.2]
+$n$ 阶方阵 $A = (a_{ij})$ 的行列式定义为
+\[
+\det A = \left|
+\begin{array}{cccc}
+a_{11} & a_{12} & \dots & a_{1n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{n1} & a_{n2} & \dots & a_{nn}
+\end{array}
+\right| = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)}.
+\]
+
+从定义可以直接验证单位矩阵 $E = [E_1,\dots,E_n]$ 的行列式 $\det E = 1$。
+\end{definition}
+
+\subsection*{二 行列式的若干性质}
+
+前面的讨论表明方阵 $A$ 的行列式是 $A$ 的行向量 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 构建的定向平行六面体的有向体积，从而具有性质（D1），（D2），（D2'），（D3）。这些性质是基本的，从这些性质可以进一步推出若干有用的性质。列向量空间里同样可以构建定向平行六面体，在列向量空间中 $^{\mathrm{T}}\mathcal{A}_1, \dots, ^{\mathrm{T}}\mathcal{A}_n$ 构建的定向平行六面体的有向体积应该和 $\mathcal{A}_1, \dots, \mathcal{A}_n$ 构建的定向平行六面体的有向体积相同。这一直观的想法带来下面的结论。
+
+\begin{theorem}[4.3]
+方阵 $A$ 的行列式与其转置 $^{\mathrm{T}}A$ 的行列式相等：
+\[
+\det A = \det (^{\mathrm{T}}A).
+\]
+
+\begin{proof}
+设 $A = (a_{ij})$ 是 $n$ 阶方阵，$^{\mathrm{T}}A = (b_{ij})$，那么 $b_{ij} = a_{ji}$。对任意置换 $\sigma \in S_n$ 和元素 $k\in \{1,2,\dots,n\}$，有 $k = \sigma^{-1}(\sigma(k))$，$\varepsilon_{\sigma} = \varepsilon_{\sigma^{-1}}$，于是
+\[
+\begin{array}{l}
+\varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} \\
+= \varepsilon_{\sigma} a_{\sigma^{-1}(\sigma(1)), \sigma(1)} a_{\sigma^{-1}(\sigma(2)), \sigma(2)} \dots a_{\sigma^{-1}(\sigma(n)), \sigma(n)} \\
+= \varepsilon_{\sigma} a_{\sigma^{-1}(1), 1} a_{\sigma^{-1}(2), 2} \dots a_{\sigma^{-1}(n), n} \\
+= \varepsilon_{\sigma^{-1}} b_{1\sigma^{-1}(1)} b_{2\sigma^{-1}(2)} \dots b_{n\sigma^{-1}(n)},
+\end{array}
+\]
+所以
+\[
+\begin{array}{l}
+\det A = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} \\
+= \sum_{\sigma \in S_n} \varepsilon_{\sigma^{-1}} b_{1\sigma^{-1}(1)} b_{2\sigma^{-1}(2)} \dots b_{n\sigma^{-1}(n)} \\
+= \sum_{\sigma \in S_n} \varepsilon_{\sigma} b_{1\sigma(1)} b_{2\sigma(2)} \dots b_{n\sigma(n)}.
+\end{array}
+\]
+
+因此
+\[
+\det A = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{\sigma(1)1} a_{\sigma(2)2} \dots a_{\sigma(n)n}.
+\]
+\end{proof}
+
+行列式是方阵的函数，也是方阵的行向量的函数、方阵的列向量的函数，这些观点对行列式的讨论和计算都是重要的。行列式作为方阵的行向量的函数，有性质（D1），（D2），（D2'），（D3）。根据定理4.3，行列式作为方阵的列向量的函数有类似的性质，即是列向量的多重线性函数，有斜对称性，在单位矩阵的值为1。从这些性质可以推出方阵的初等变换对其行列式的值的影响。
+
+\begin{enumerate}
+[(D4)] I 型初等行变换和 I 型初等列变换改变行列式的符号，即
+\[
+\begin{array}{l}
+\det\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_j, \dots, \mathcal{A}_n\right] = -\det\left[\mathcal{A}_1, \dots, \mathcal{A}_j, \dots, \mathcal{A}_i, \dots, \mathcal{A}_n\right], \\[4pt]
+\det\left(\mathcal{A}^1, \dots, \mathcal{A}^i, \dots, \mathcal{A}^j, \dots, \mathcal{A}^n\right) = -\det\left(\mathcal{A}^1, \dots, \mathcal{A}^j, \dots, \mathcal{A}^i, \dots, \mathcal{A}^n\right).
+\end{array}
+\]
+
+[(D5)] II型初等行变换和II型初等列变换不改变行列式的值，即
+\[
+\begin{array}{l}
+\det\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_j, \dots, \mathcal{A}_n\right] = \det\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_j + \lambda \mathcal{A}_i, \dots, \mathcal{A}_n\right], \\[4pt]
+\det\left(\mathcal{A}^1, \dots, \mathcal{A}^i, \dots, \mathcal{A}^j, \dots, \mathcal{A}^n\right) = \det\left(\mathcal{A}^1, \dots, \mathcal{A}^i, \dots, \mathcal{A}^j + \lambda \mathcal{A}^i, \dots, \mathcal{A}^n\right).
+\end{array}
+\]
+
+[(D6)] 把某一行或某一列乘一个非0数 $\lambda$（III型初等行变换和III型初等列变换），变换后的方阵的行列式等于 $\lambda$ 乘以原来方阵的行列式，即
+\[
+\begin{array}{l}
+\det\left[\mathcal{A}_1, \dots, \lambda \mathcal{A}_i, \dots, \mathcal{A}_n\right] = \lambda \det\left[\mathcal{A}_1, \dots, \mathcal{A}_i, \dots, \mathcal{A}_n\right], \\[4pt]
+\det\left(\mathcal{A}^1, \dots, \lambda \mathcal{A}^i, \dots, \mathcal{A}^n\right) = \lambda \det\left(\mathcal{A}^1, \dots, \mathcal{A}^i, \dots, \mathcal{A}^n\right).
+\end{array}
+\]
+\end{enumerate}
+
+这些性质的证明都是容易的。（D4）关于行变换的断言就是 $(\mathrm{D2}^{\prime})$，关于列变换的断言从 $(\mathrm{D2}^{\prime})$ 和定理4.3推出。（D5）关于行变换的断言从(D1)和(D2)推出，关于列变换的结论由相应行变换的结论和定理4.3推出。（D6）关于行变换的结论是(D1)的一个特例，关于列变换的结论由相应行变换的结论和定理4.3推出。
+
+以上性质（D4—D6）在行列式的计算中是经常用到的，因为通过行和列的初等变换可以把方阵化成上（下）三角矩阵甚至对角矩阵，而三角矩阵的行列式的计算是简单的。
+
+\begin{proposition}[4.5]
+三角矩阵的行列式的值等于矩阵的对角线上所有的值的乘积，即
+\[
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\
+0 & a_{22} & a_{23} & \dots & a_{2n} \\
+0 & 0 & a_{33} & \dots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \dots & \dots & a_{nn}
+\end{array}
+\right|
+=
+\left|
+\begin{array}{ccccc}
+a_{11} & 0 & 0 & \dots & 0 \\
+a_{21} & a_{22} & 0 & \dots & 0 \\
+a_{31} & a_{32} & a_{33} & \dots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+a_{n1} & a_{n2} & \dots & \dots & a_{nn}
+\end{array}
+\right|
+= a_{11} a_{22} \dots a_{nn}.
+\]
+
+\begin{proof}
+根据定理4.3，仅需对上三角矩阵证明结论。对最后一行应用性质（D6），得
+\[
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\
+0 & a_{22} & a_{23} & \dots & a_{2n} \\
+0 & 0 & a_{33} & \dots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \dots & \dots & a_{nn}
+\end{array}
+\right|
+= a_{nn}
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\
+0 & a_{22} & a_{23} & \dots & a_{2n} \\
+0 & 0 & a_{33} & \dots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \dots & \dots & 1
+\end{array}
+\right|.
+\]
+
+对上式右边，实施Ⅱ型初等行变换：把第 $n$ 行的 $-a_{in}$ 倍加到第 $i$ 行，得到的行列式的最后一列的前面 $n-1$ 的值全为0。根据性质（D5），得
+\[
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\
+0 & a_{22} & a_{23} & \dots & a_{2n} \\
+0 & 0 & a_{33} & \dots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \dots & \dots & a_{nn}
+\end{array}
+\right|
+= a_{nn}
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & \dots & a_{1,n-1} & 0 \\
+0 & a_{22} & \dots & a_{2,n-1} & 0 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \dots & a_{n-1,n-1} & 0 \\
+0 & 0 & \dots & 0 & 1
+\end{array}
+\right|.
+\]
+
+对上式的右边的第 $n-1$ 行应用性质（D6）提出因子 $a_{n-1,n-1}$，再把第 $n-1$ 行的 $-a_{i,n-1}$ 倍加到第 $i$ 行，得到的行列式的第 $n-1$ 列的值在对角线处为1，其余处为0。如此下去，依次对第 $n-2$ 行，第 $n-3$ 行，\dots，第1行实施同样的提取因子和Ⅱ型初等行变换，交替应用性质（D6）和（D5），结果得
+\[
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\
+0 & a_{22} & a_{23} & \dots & a_{2n} \\
+0 & 0 & a_{33} & \dots & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \dots & \dots & a_{nn}
+\end{array}
+\right|
+= a_{nn} a_{n-1,n-1} \dots a_{11}
+\left|
+\begin{array}{ccccc}
+1 & 0 & \dots & 0 & 0 \\
+0 & 1 & \dots & 0 & 0 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \dots & 1 & 0 \\
+0 & 0 & \dots & 0 & 1
+\end{array}
+\right|.
+\]
+
+此命题也可以直接用定义4.2证明。直接用行列式的定义还可以证明如下的结论。
+
+\begin{proposition}[4.6]
+如果 $A = \begin{pmatrix}
+a_{11} & a_{12} & \dots & a_{1n} \\
+0 & a_{22} & \dots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & a_{n2} & \dots & a_{nn}
+\end{pmatrix}$，则 $\det A = a_{11}\left|
+\begin{array}{ccc}
+a_{22} & \dots & a_{2n} \\
+\vdots & \ddots & \vdots \\
+a_{n2} & \dots & a_{nn}
+\end{array}
+\right|$。
+
+\begin{proof}
+\[
+\begin{array}{l}
+\det A = \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{\sigma(1)1} \dots a_{\sigma(n)n} \\
+= \sum_{\substack{\sigma \in S_n \\ \sigma(1) = 1}} \varepsilon_{\sigma} a_{11} a_{\sigma(2)2} \dots a_{\sigma(n)n} \\
+= a_{11} \left|
+\begin{array}{ccc}
+a_{22} & \dots & a_{2n} \\
+\vdots & \ddots & \vdots \\
+a_{n2} & \dots & a_{nn}
+\end{array}
+\right|.
+\end{array}
+\]
+\end{proof}
+
+\begin{corollary}[4.7]
+如果 $A = (a_{ij}) \in M_n(\mathbb{R})$ 的第 $i$ 行（或第 $j$ 列）的元素除 $a_{ij}$ 外都为0，那么
+\[
+\det A = (-1)^{i+j} a_{ij}
+\left|
+\begin{array}{cccccc}
+a_{11} & \dots & a_{1,j-1} & a_{1,j+1} & \dots & a_{1n} \\
+\vdots & \ddots & \vdots & \vdots & \ddots & \vdots \\
+a_{i-1,1} & \dots & a_{i-1,j-1} & a_{i-1,j+1} & \dots & a_{i-1,n} \\
+a_{i+1,1} & \dots & a_{i+1,j-1} & a_{i+1,j+1} & \dots & a_{i+1,n} \\
+\vdots & \ddots & \vdots & \vdots & \ddots & \vdots \\
+a_{n1} & \dots & a_{n,j-1} & a_{n,j+1} & \dots & a_{nn}
+\end{array}
+\right|.
+\]
+
+(注意上式右边的行列式是矩阵 $A = (a_{ij})$ 去掉第 $i$ 行和第 $j$ 列得到的矩阵的行列式)。
+
+\begin{proof}
+把矩阵 $A$ 的第 $j$ 列逐次往左移动 $j-1$ 次，得到矩阵 $B$，再把矩阵 $B$ 的第 $i$ 行逐次往上移动 $i-1$ 次，得到矩阵 $C$。根据性质（D4），$\det A = (-1)^{i-1+j-1}\det C$。对 $A$ (或 $^{\mathrm{T}}A$) 运用命题4.6知 $\det C = a_{ij}M_{ij}$，其中 $M_{ij}$ 是矩阵 $A = (a_{ij})$ 去掉第 $i$ 行和第 $j$ 列得到的矩阵的行列式。
+\end{proof}
+
+\subsection*{三 广义行列式函数}
+
+在定向平行六面体的有向体积的公式推导中，性质（D1）和（D2）是至关重要的，性质（D3）仅是起到明确单位的作用，结果得到了行列式函数 $\det: M_n(\mathbb{R}) \rightarrow \mathbb{R}$。而如果条件（D1）满足，那么条件（D2）与 $(\mathrm{D2}')$ 是等价的。一个函数 $f: M_n(\mathbb{R}) \rightarrow \mathbb{R}$ 称为广义行列式函数如果 $f$ 满足性质（D1）和 $(\mathrm{D2}')$，即 $f$ 作为方阵的行向量的函数是多重线性的、斜对称的。
+
+\begin{theorem}[4.8]
+设 $f: M_n(\mathbb{R}) \rightarrow \mathbb{R}$ 是广义行列式函数，那么 $f(A) = (\det A) f(E)$。
+
+\begin{proof}
+由于 $f$ 对于方阵 $A \in M_n(\mathbb{R})$ 的行向量是多重线性和斜对称的，所以如果方阵 $A$ 中有两行是相同的，那么 $f(A) = 0$，因为 $f$ 满足性质（D2'）。把定理4.1的推导过程应用到函数 $f$ 可知
+\[
+\begin{array}{l}
+f(A) = f(\mathcal{A}_1, \dots, \mathcal{A}_n) \\
+= \sum_{1 \leqslant i_1, i_2, \dots, i_n \leqslant n} a_{1i_1} a_{2i_2} \dots a_{ni_n} f(E_{i_1}, \dots, E_{i_n}) \\
+= \sum_{\sigma \in S_n} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} f(E_{\sigma(1)}, \dots, E_{\sigma(n)}) \\
+= \sum_{\sigma \in S_n} \varepsilon_{\sigma} a_{1\sigma(1)} a_{2\sigma(2)} \dots a_{n\sigma(n)} f(E_1, \dots, E_n) \\
+= (\det A) f(E).
+\end{array}
+\]
+\end{proof}
+\end{theorem}
+
+\section*{习题 4.1}
+
+\begin{enumerate}
+从定义4.2出发证明行列式函数 $\det$ 满足性质（D1），（D2'），（D3），即是行向量的多重线性函数，交换两行的位置改变行列式值的符号，单位矩阵的行列式值为1。
+
+求出四阶行列式 $\det(a_{ij})$ 展开式中包含 $a_{23}$ 且带正号的项。
+
+$n$ 阶行列式展开式中主对角线元素的乘积有怎样的正负号？
+
+$n$ 阶行列式展开式中斜对角线（也称次对角线）元素的乘积有怎样的正负号？
+
+利用行列式的定义计算
+\[
+\left|
+\begin{array}{ccccc}
+0 & \dots & 0 & 0 & a_{1n} \\
+0 & \dots & 0 & a_{2,n-1} & a_{2n} \\
+0 & \dots & a_{3,n-2} & a_{3,n-1} & a_{3n} \\
+\vdots & \ddots & \vdots & \vdots & \vdots \\
+a_{n1} & \dots & a_{n,n-2} & a_{n,n-1} & a_{nn}
+\end{array}
+\right|.
+\]
+
+利用行列式的定义计算
+\[
+\left|
+\begin{array}{ccccc}
+a_{11} & a_{12} & a_{13} & a_{14} & a_{15} \\
+a_{21} & a_{22} & a_{23} & a_{24} & a_{25} \\
+a_{31} & a_{32} & 0 & 0 & 0 \\
+a_{41} & a_{42} & 0 & 0 & 0 \\
+a_{51} & a_{52} & 0 & 0 & 0
+\end{array}
+\right|.
+\]
+
+设 $A = (a_{ij})$ 和 $B = (b_{ij})$ 是 $n$ 阶方阵。在下述情况下比较 $\det A$ 和 $\det B$。
+
+(1) $b_{ij} = 2^{j-i}a_{ij}$; \quad (2) $b_{ij} = a_{n+1-i,j}$; \quad (3) $b_{ij} = a_{n+1-i,n+1-j}$。
+\end{enumerate}

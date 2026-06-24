@@ -1,0 +1,124 @@
+%% 2.4 等价关系与商映射
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section*{2.4 等价关系与商映射}
+
+\subsection*{一 等价关系}
+数学中对象之间的一类联系，称为等价关系，是经常遇到的，例如初等数学中三角形相似是一种等价关系，在解线性方程组时我们定义了方程组的等价等。等价关系是二元关系的一种。二元关系的定义如下。
+
+\begin{definition}[2.37]
+设 $X, Y$ 是集合。它们的笛卡儿积 $X \times Y$ 的任何子集 $\omega$ 都称为 $X$ 与 $Y$ 之间的一个二元关系，如果 $X = Y$，则简称为 $X$ 上的二元关系。常用记号 $x\omega y$ 表示有序对 $(x, y)$ 属于 $\omega$。不过很多特殊的二元关系有特殊的记号，如对实数上的二元关系 $R = \{(x, y) \in \mathbb{R}^2 \mid y - x > 0\}$，一般用 $x < y$ 表示 $xRy$。
+\end{definition}
+
+\begin{example}[2.38]
+设 $X = \mathbb{Z}$ 是整数集，集合
+\[
+\omega = \{(x, y) \in \mathbb{Z}^2 \mid \text{存在整数 } a \text{ 使得 } y = a x\}
+\]
+定义了整数集上的整除关系。通常用符号 $x|y$ 表示 $(x,y)\in \omega$。
+\end{example}
+
+\begin{definition}[2.39]
+集合 $X$ 上的一个二元关系 $\sim$ 称为等价关系如果以下条件满足：
+\begin{enumerate}
+    \item 对任意的 $x\in X$，有 $x\sim x$ （自反性）；
+    \item 对 $x, y \in X$，如果 $x \sim y$，则 $y \sim x$ （对称性）；
+    \item 对 $x,y,z\in X$，如果 $x\sim y,\ y\sim z$，则 $x\sim z$ （传递性）。
+\end{enumerate}
+\end{definition}
+
+在平面上的直线中，平行关系是等价关系。在平面的三角形中，相似关系是等价关系，全等关系也是等价关系。这些都是熟知的例子。
+
+对任意置换 $\sigma \in S_n$ 可以定义 $\Omega = \{1,2,\dots,n\}$ 上的一个等价关系如下：表达式 $i\sim j$ 指存在整数 $a$ 使得 $i = \sigma^{a}(j)$。因为 $i = \sigma^{0}(i)$；而 $i = \sigma^{a}(j)$ 意味着 $j = \sigma^{-a}(i)$；又 $i = \sigma^{a}(j)$，$j = \sigma^{b}(k)$ 蕴涵 $i = \sigma^{a+b}(k)$，所以二元关系 $\sim$ 满足自反性、对称性、传递性，即为等价关系。
+
+设 $f:X\to Y$ 是映射。命 $\omega_{f} = \{(a,b)\in X^{2}\mid f(a) = f(b)\}$。易见 $\omega_{f}$ 给出 $X$ 上的一个等价关系。
+
+记号 $\neq$ 表示不等价，所以表达式 $x \neq y$ 指 $x$ 与 $y$ 不等价。对 $x \in X$，所有与 $x$ 等价的元素形成 $X$ 的一个子集，称为 $x$ 所属的等价类，也称为包含 $x$ 的等价类，记作 $\bar{x}$，即 $\bar{x} = \{y \in X \mid y \sim x\}$。如果 $y \in \bar{x}$，则称 $y$ 为等价类 $\bar{x}$ 的一个代表元，即等价类中的任何元素都称为这个等价类的代表元。
+
+\begin{proposition}[2.40]
+集合 $X$ 的一个等价关系的等价类给出了 $X$ 的一个划分，即 $X$ 是这些等价类的不交并。
+\end{proposition}
+
+\begin{proof}
+首先每个元素都属于它自己所在的等价类，所以 $X$ 是等价类的并，即 $X = \bigcup_{x\in X}\overline{x}$。需要说明不同的等价类的交集是空的。
+
+对 $x, y \in X$，如果 $x \sim y$，则 $\bar{x} = \bar{y}$。如果 $x \neq y$，则 $\bar{x} \cap \bar{y} = \varnothing$，否则存在 $z \in \bar{x} \cap \bar{y}$。于是 $x \sim z,\ z \sim y$，从而 $x \sim y$，与假设矛盾。
+\end{proof}
+
+命题之逆也成立。
+
+\begin{proposition}[2.41]
+如果集合 $X$ 是一些子集的不交并，那么这些子集是某个等价关系的等价类全体。
+\end{proposition}
+
+\begin{proof}
+设 $X_i,\ i \in I$ 是这些子集。定义 $X$ 中的两个元素等价当且仅当它们属于同一个子集 $X_i$。显然这个关系有自反性、对称性、传递性，所以是等价关系。而且这个等价关系的等价类正是这些集合 $X_i,\ i \in I$。
+\end{proof}
+
+\subsection*{二 商映射}
+设 $\sim$ 是 $X$ 上的等价关系，$X$ 的等价类形成一个集合，常记作 $X / \sim$，称为 $X$ 关于等价关系 $\sim$ 的商集。显然有一个自然的满映射：
+\[
+p: X \rightarrow X / \sim,\quad x \rightarrow \bar{x}.
+\]
+映射 $p$ 称为等价关系 $\sim$ 的商映射。
+
+映射 $f:X\to Y$ 给出了 $X$ 上的等价关系 $\omega_{f}$。由于 $\bar{x} = \bar{x}^{\prime}$ 当且仅当 $f(x) = f(x^{\prime})$，可以定义映射
+\[
+\bar{f}: X / \omega_{f} \rightarrow Y,\quad \bar{f}(\bar{x}) = f(x).
+\]
+映射 $\bar{f}$ 称为 $f$ 的商映射。易见 $\bar{f}$ 是单射。我们有分解
+\[
+f = \bar{f} \circ p,
+\]
+其中 $p:X\to X / \omega_{f}$ 是等价关系 $\omega_{f}$ 的商映射。这说明任一个映射都可以分解成满射与单射的乘积。
+
+\subsection*{三 序关系}
+重要的二元关系除了等价关系还有序关系。称 $X$ 上的一个二元关系 $\leqslant$ 为一个偏序，如果以下条件满足：
+\begin{enumerate}
+    \item $x \leqslant x$ （自反性）；
+    \item 如果 $x \leqslant y$ 且 $y \leqslant x$，则 $x = y$ （反对称性）；
+    \item 如果 $x \leqslant y$ 且 $y \leqslant z$，则 $x \leqslant z$ （传递性）。
+\end{enumerate}
+如果对任意的 $x, y \in X$，要么 $x \leqslant y$，要么 $y \leqslant x$，则称 $\leqslant$ 是 $X$ 上的全序或线性序。带有偏序或全序的集合称为偏序集或全序集。
+
+\begin{example}[2.42]
+\begin{enumerate}
+    \item 集合 $X$ 的子集的全体形成的集合记作 $P(X)$，则包含关系 $\subset$ 是一个偏序。
+    \item 在正整数集合 $\mathbb{N} - \{0\}$ 上，记 $x \preccurlyeq y$，如果 $x$ 是 $y$ 的因子。易见二元关系 $\preccurlyeq$ 是偏序。
+\end{enumerate}
+\end{example}
+
+偏序集 $X$ 中的元素 $x$ 称为极大元（相应地：极小元）如果 $X$ 中除了 $x$ 没有其他元素 $y$ 使得 $x \leqslant y$ （相应地：$y \leqslant x$）。偏序集 $X$ 中的元素 $x$ 称为最大元（相应地：最小元）如果对 $X$ 中任意元素 $y$ 都有 $y \leqslant x$ （相应地：$x \leqslant y$）。
+
+一个偏序集中的最大元和最小元如果存在，则一定是唯一的。但偏序集可以没有最大元和最小元，如实数集，也可以只有最小元但没有最大元，如自然数集，或只有最大元，但没有最小元，如负整数集。有限偏序集必有极大元和极小元，但未必是唯一的。称一个集合 $X$ 的子集为真子集如果这个子集不等于 $X$。设 $X = \{1, 2, \dots, n\}$。命 $P$ 为 $X$ 的非空真子集全体形成的集合，那么 $P$ 有 $n$ 个极大元和 $n$ 个极小元，其中一个极大元是 $\{2, 3, \dots, n\}$，一个极小元是 $\{1\}$，但没有最大元，也没有最小元。
+
+有时，图形可以很好地表示偏序集，例如，数轴直观地表示了实数集。称偏序集 $X$ 中的元素 $y$ 覆盖 $x$ 如果 $x < y$ 且不存在 $z \in X$ 使得 $x < z < y$。显然，在有限偏序集 $X$ 中，$x < y$ 当且仅当在 $X$ 中有元素列 $x_{1} = x,\ x_{2},\ \dots,\ x_{n} = y$ 使得每个 $x_{i+1}$ 覆盖 $x_{i}$。覆盖的概念可以用于偏序集的图形表达。用点表示集合 $X$ 的元素。如果 $y$ 覆盖 $x$，那么置 $y$ 点于 $x$ 点的上方，并用直线段连接 $x$ 和 $y$。于是 $x < y$ 当且仅当有从 $y$ 下降到 $x$ 的折线，这样的折线可能不止一条。如果 $x$ 和 $y$ 不相等且没有下降的折线连接它们，那么 $x$ 和 $y$ 是不可比较的，即 $x \leqslant y$ 和 $y \leqslant x$ 均不成立。图2-1是一些偏序集的图（形），其中第二个是全序集。
+
+\begin{figure}[h]
+\centering
+\caption{图2-1}
+\end{figure}
+
+偏序广泛存在于各种数学对象中的关系，格和布尔代数都是特殊的偏序集，有着丰富的理论和众多的应用。
+
+\section*{习题 2.4}
+\begin{exercises}
+设 $n$ 是大于1的整数，证明集合 $R = \{(a,b)\in \mathbb{N}^2 \mid (a - b)$ 是 $n$ 的倍数\}是自然数集合 $\mathbb{N}$ 上的一个等价关系（关系 $aRb$ 常写成 $a\equiv b\pmod{n}$）。
+证明集合 $T = \{(a,b)\in \mathbb{R}^{2}\mid a-b\in \mathbb{Z}\}$ 是实数集 $\mathbb{R}$ 上的等价关系（几何上 $\mathbb{R}$ 关于这个等价关系的商集可以和圆周等同起来）。
+对 $\mathbb{R}^2$ 中的元素，定义关系如下：$(a,b)\sim (c,d)$ 当且仅当 $a-c$ 和 $b-d$ 都是整数。证明这个关系 $\sim$ 是 $\mathbb{R}^2$ 上的等价关系（几何上 $\mathbb{R}^2$ 关于这个等价关系的商集可以和环面（形如汽车轮胎）等同起来）。
+设 $\sigma \in S_{n}$，定义 $S_{n}$ 中的二元关系如下：
+\[
+R = \left\{(\tau , \pi) \in S_{n} \times S_{n} \mid \text{存在整数 } i \text{ 使得 } \tau = \pi \sigma^{i} \right\}.
+\]
+证明：$R$ 是 $S_{n}$ 的等价关系。
+定义 $\mathbb{R}^{2}$ 上的二元关系 $\leqslant$ 如下：
+\[
+(a, b) \leqslant (c, d) \iff a < c,\ \text{或 } a = c \text{ 但 } b \leqslant d.
+\]
+证明：这个二元关系是 $\mathbb{R}^{2}$ 上的全序。
+定义 $\mathbb{R}^{2}$ 上的二元关系 $\preceq$ 如下：
+\[
+(a, b) \preceq (c, d) \iff a \leqslant c,\ \text{且 } a + b \leqslant c + d.
+\]
+证明：这个二元关系是 $\mathbb{R}^{2}$ 上的偏序但不是全序。
+\end{exercises}

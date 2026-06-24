@@ -1,0 +1,53 @@
+%% 1.5 小结
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\subsection*{1.5 小结}
+
+利用消元法，可以求解线性方程组，借助于矩阵，这一方法变得更简便。看上去求解线性方程组的问题已经解决，但事情不是这样的：当未知元的数量很大时，用消元法求解线性方程组是非常耗时的，甚至判断方程组是否有解都很不容易。即便知道有解，对一些看上去简单的方程，当未知元个数很多时，也是很难求解的，下面就是一个例子。
+
+\textbf{例1.21} 斐波那契数列以递归的方法定义：
+\[
+\begin{cases}
+x_0 = 0,\\
+x_1 = 1,\\
+x_n = x_{n-1} + x_{n-2} \quad (n \geqslant 2).
+\end{cases}
+\]
+
+递归方程给出如下线性方程组
+\[
+\begin{cases}
+x_1 = 1,\\
+-x_1 + x_2 = 0,\\
+-x_1 - x_2 + x_3 = 0,\\
+\dots\dots\\
+-x_{n-2} - x_{n-1} + x_n = 0.
+\end{cases}
+\]
+这个方程组已是很简单的阶梯型方程，自上而下代入就能求解方程，但要用这个过程直接写出 $x_{n}$ 是很困难的。
+
+前面几节的讨论引出了很多的问题，如方程组（1.2）的那个 $r$ 如何通过方程组的系数矩阵确定、一般方阵的行列式的定义与性质。在对方程组（1.1）做初等变换时，方程的系数和常数项是一起变动的，I型初等变换并不改变系数和常数项，但II型初等变换本质上是在对方程的系数和常数项形成的有序数组 $(a_{i1}, a_{i2}, \dots, a_{in}, b_i)$，$i = 1, \dots, m$，做如下的运算及其复合。
+
+数乘 数 $\lambda$ 乘有序数组，即 $\lambda(a_{i1}, a_{i2}, \dots, a_{in}, b_i) = (\lambda a_{i1}, \lambda a_{i2}, \dots, \lambda a_{in}, \lambda b_i)$。
+
+相加 两个有序数组相加，即 $(a_{i1}, a_{i2}, \dots, a_{in}, b_i) + (a_{j1}, a_{j2}, \dots, a_{jn}, b_j) = (a_{i1} + a_{j1}, a_{i2} + a_{j2}, \dots, a_{in} + a_{jn}, b_i + b_j)$。
+
+矩阵的II型初等行变换亦是同样特点。对有序数组的这些运算做进一步的研究应是有助于矩阵和求解线性方程组的探讨。这将把我们带到向量空间的世界。
+
+为了探讨这些问题，需要引进一些概念如集合与映射、置换等，这些是第2章的内容。有了这些准备工作后我们就可以定义向量空间，对线性方程组、矩阵与行列式做进一步的研究。
+
+\subsection*{习题1.5}
+
+\begin{enumerate}
+求实系数二次多项式 $f(x)$，使得 $f(1) = 8, f(-1) = 2, f(2) = 14$.
+求实系数三次多项式 $f(x)$，使得 $f(-2) = 1, f(-1) = 3, f(1) = 13, f(2) = 33$.
+计算行列式.
+\begin{enumerate}
+    \item $\begin{vmatrix} 3 & -4 \\ 4 & 3 \end{vmatrix}$;
+    \item $\begin{vmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{vmatrix}$;
+    \item $\begin{vmatrix} \log_b a & 1 \\ 1 & \log_a b \end{vmatrix}$;
+    \item $\begin{vmatrix} 3 & 2 & 1 \\ 4 & 5 & 6 \\ -2 & 1 & 5 \end{vmatrix}$;
+    \item $\begin{vmatrix} a & b & c \\ b & c & a \\ c & a & b \end{vmatrix}$;
+    \item $\begin{vmatrix} 1 & 0 & 1+\mathrm{i} \\ 0 & 1 & \mathrm{i} \\ 1-\mathrm{i} & -\mathrm{i} & 1 \end{vmatrix}$（i为虚数单位，$\mathrm{i}^2=-1$）。
+\end{enumerate}
+\end{enumerate}

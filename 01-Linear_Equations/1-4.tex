@@ -1,0 +1,173 @@
+%% 1.4 低阶行列式
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\subsection{低阶行列式}
+
+我们已经看到，线性方程组的矩阵包含了方程组的所有信息。也就是说，线性方程组的系数和常数项以及它们的位置决定了线性方程组。自然，我们希望可以通过这些矩阵或者说矩阵中的数以适当的方式直接给出方程组的公式解。前面三节的讨论表明，这个问题不会有简单的一般答案。现在对具有很少未知元的一些线性方程组做一些讨论。只有一个未知元的线性方程组是不需要讨论的。考虑如下只有两个未知元的线性方程组，还是用消元法，
+\[
+\left\{ \begin{array}{l}
+a_{11}x_{1}+a_{12}x_{2}=b_{1},\\
+a_{21}x_{1}+a_{22}x_{2}=b_{2}.
+\end{array} \right.
+\]
+为消去未知元 $x_{2}$，把第一个方程乘以 $a_{22}$，第二个方程乘以 $a_{12}$，得到
+\[
+\left\{ \begin{array}{l}
+a_{11}a_{22}x_{1}+a_{12}a_{22}x_{2}=b_{1}a_{22},\\
+a_{12}a_{21}x_{1}+a_{12}a_{22}x_{2}=b_{2}a_{12}.
+\end{array} \right.
+\]
+这两个方程相减，得到
+\[
+(a_{11}a_{22}-a_{12}a_{21})x_{1}=b_{1}a_{22}-b_{2}a_{12}.
+\]
+类似地，通过消去 $x_{1}$，可以得到
+\[
+(a_{11}a_{22}-a_{12}a_{21})x_{2}=b_{2}a_{11}-b_{1}a_{21}.
+\]
+如果 $a_{11}a_{22}-a_{12}a_{21}\neq 0$，就能解出 $x_{1}$ 和 $x_{2}$：
+\[
+x_{1}=\frac{b_{1}a_{22}-b_{2}a_{12}}{a_{11}a_{22}-a_{12}a_{21}},\quad
+x_{2}=\frac{b_{2}a_{11}-b_{1}a_{21}}{a_{11}a_{22}-a_{12}a_{21}}.
+\]
+对于四个数 $a,b,c,d$，可以认为 $ad-bc$ 是属于矩阵 $\begin{pmatrix}a & b\\ c & d\end{pmatrix}$ 的一个值，称为矩阵的行列式，记作 $\begin{vmatrix}a & b\\ c & d\end{vmatrix}$。即矩阵 $\begin{pmatrix}a & b\\ c & d\end{pmatrix}$ 的行列式定义为
+\[
+\begin{vmatrix}a & b\\ c & d\end{vmatrix}=ad-bc.
+\]
+
+于是有
+
+\begin{theorem}[命题1.16]
+如果 $a_{11}a_{22}-a_{12}a_{21}\neq 0$，那么方程组（1.6）的解由如下公式给出：
+\[
+x_{1}=\frac{\begin{vmatrix}b_{1} & a_{12}\\ b_{2} & a_{22}\end{vmatrix}}{\begin{vmatrix}a_{11} & a_{12}\\ a_{21} & a_{22}\end{vmatrix}},\quad
+x_{2}=\frac{\begin{vmatrix}a_{11} & b_{1}\\ a_{21} & b_{2}\end{vmatrix}}{\begin{vmatrix}a_{11} & a_{12}\\ a_{21} & a_{22}\end{vmatrix}}.
+\]
+\end{theorem}
+注意这个命题中的解公式整齐且容易记忆。接下来考虑求解如下的三元线性方程组，仍用消元法，
+\[
+\left\{ \begin{array}{l}
+a_{11}x_{1}+a_{12}x_{2}+a_{13}x_{3}=b_{1},\\
+a_{21}x_{1}+a_{22}x_{2}+a_{23}x_{3}=b_{2},\\
+a_{31}x_{1}+a_{32}x_{2}+a_{33}x_{3}=b_{3}.
+\end{array} \right.
+\]
+为求出 $x_{1}$，需要同时消去未知元 $x_{2}$ 和 $x_{3}$。为此把第一个方程乘以 $c_{1}$，第二个方程乘以 $c_{2}$，第三个方程乘以 $c_{3}$，然后相加，得到
+\[
+\begin{aligned}
+&(a_{11}c_{1}+a_{21}c_{2}+a_{31}c_{3})x_{1}+(a_{12}c_{1}+a_{22}c_{2}+a_{32}c_{3})x_{2}+(a_{13}c_{1}+a_{23}c_{2}+a_{33}c_{3})x_{3}\\
+&\qquad =b_{1}c_{1}+b_{2}c_{2}+b_{3}c_{3}.
+\end{aligned}
+\]
+要求 $x_{2}$ 和 $x_{3}$ 的系数为0，则有
+\[
+\left\{ \begin{array}{l}
+a_{12}c_{1}+a_{22}c_{2}+a_{32}c_{3}=0,\\
+a_{13}c_{1}+a_{23}c_{2}+a_{33}c_{3}=0.
+\end{array} \right.
+\]
+要找出满足上述等式的 $c_{1},c_{2},c_{3}$。无疑，$c_{1},c_{2},c_{3}$ 全为0对于求解方程组毫无意义。假设 $c_{3}\neq 0$，令 $y_{1}=c_{1}/c_{3}$，$y_{2}=c_{2}/c_{3}$，则有
+\[
+\left\{ \begin{array}{l}
+a_{12}y_{1}+a_{22}y_{2}=-a_{32},\\
+a_{13}y_{1}+a_{23}y_{2}=-a_{33}.
+\end{array} \right.
+\]
+如果 $\begin{vmatrix}a_{12} & a_{22}\\ a_{13} & a_{23}\end{vmatrix}\neq0$，由命题1.16得
+\[
+y_{1}=\frac{\begin{vmatrix}-a_{32} & a_{22}\\ -a_{33} & a_{23}\end{vmatrix}}{\begin{vmatrix}a_{12} & a_{22}\\ a_{13} & a_{23}\end{vmatrix}}=\frac{c_{1}}{c_{3}},\quad
+y_{2}=\frac{\begin{vmatrix}a_{12} & -a_{32}\\ a_{13} & -a_{33}\end{vmatrix}}{\begin{vmatrix}a_{12} & a_{22}\\ a_{13} & a_{23}\end{vmatrix}}=\frac{c_{2}}{c_{3}}.
+\]
+取
+\[
+\begin{aligned}
+c_{1}&=\begin{vmatrix}-a_{32} & a_{22}\\ -a_{33} & a_{23}\end{vmatrix}=a_{22}a_{33}-a_{23}a_{32}=\begin{vmatrix}a_{22} & a_{23}\\ a_{32} & a_{33}\end{vmatrix},\\[4pt]
+c_{2}&=\begin{vmatrix}a_{12} & -a_{32}\\ a_{13} & -a_{33}\end{vmatrix}=-\begin{vmatrix}a_{12} & a_{13}\\ a_{32} & a_{33}\end{vmatrix},\\[4pt]
+c_{3}&=\begin{vmatrix}a_{12} & a_{13}\\ a_{22} & a_{23}\end{vmatrix}.
+\end{aligned}
+\]
+那么（1.11）中的两个等式成立，于是方程（1.10）有如下形式
+\[
+\begin{aligned}
+&\biggl(a_{11}\begin{vmatrix}a_{22} & a_{23}\\ a_{32} & a_{33}\end{vmatrix}
+-a_{21}\begin{vmatrix}a_{12} & a_{13}\\ a_{32} & a_{33}\end{vmatrix}
++a_{31}\begin{vmatrix}a_{12} & a_{13}\\ a_{22} & a_{23}\end{vmatrix}\biggr)x_{1}\\
+&\qquad =b_{1}\begin{vmatrix}a_{22} & a_{23}\\ a_{32} & a_{33}\end{vmatrix}
+-b_{2}\begin{vmatrix}a_{12} & a_{13}\\ a_{32} & a_{33}\end{vmatrix}
++b_{3}\begin{vmatrix}a_{12} & a_{13}\\ a_{22} & a_{23}\end{vmatrix}.
+\end{aligned}
+\]
+如同前面求解二元线性方程组的情形，定义矩阵 $\begin{pmatrix}a_{11} & a_{12} & a_{13}\\ a_{21} & a_{22} & a_{23}\\ a_{31} & a_{32} & a_{33}\end{pmatrix}$ 的行列式为
+\[
+\begin{aligned}
+\begin{vmatrix}a_{11} & a_{12} & a_{13}\\ a_{21} & a_{22} & a_{23}\\ a_{31} & a_{32} & a_{33}\end{vmatrix}
+&=a_{11}\begin{vmatrix}a_{22} & a_{23}\\ a_{32} & a_{33}\end{vmatrix}
+-a_{21}\begin{vmatrix}a_{12} & a_{13}\\ a_{32} & a_{33}\end{vmatrix}
++a_{31}\begin{vmatrix}a_{12} & a_{13}\\ a_{22} & a_{23}\end{vmatrix}\\
+&=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}
+-a_{31}a_{22}a_{13}-a_{32}a_{23}a_{11}-a_{33}a_{21}a_{12}.
+\end{aligned}
+\]
+
+\begin{theorem}[命题1.17]
+假设方程组（1.9）的系数矩阵的行列式不为0，那么该方程组的解由如下公式给出：
+\[
+x_{1}=\frac{\begin{vmatrix}b_{1} & a_{12} & a_{13}\\ b_{2} & a_{22} & a_{23}\\ b_{3} & a_{32} & a_{33}\end{vmatrix}}{\begin{vmatrix}a_{11} & a_{12} & a_{13}\\ a_{21} & a_{22} & a_{23}\\ a_{31} & a_{32} & a_{33}\end{vmatrix}},\quad
+x_{2}=\frac{\begin{vmatrix}a_{11} & b_{1} & a_{13}\\ a_{21} & b_{2} & a_{23}\\ a_{31} & b_{3} & a_{33}\end{vmatrix}}{\begin{vmatrix}a_{11} & a_{12} & a_{13}\\ a_{21} & a_{22} & a_{23}\\ a_{31} & a_{32} & a_{33}\end{vmatrix}},\quad
+x_{3}=\frac{\begin{vmatrix}a_{11} & a_{12} & b_{1}\\ a_{21} & a_{22} & b_{2}\\ a_{31} & a_{32} & b_{3}\end{vmatrix}}{\begin{vmatrix}a_{11} & a_{12} & a_{13}\\ a_{21} & a_{22} & a_{23}\\ a_{31} & a_{32} & a_{33}\end{vmatrix}}.
+\]
+\end{theorem}
+\begin{proof}
+从方程（1.12）解得 $x_{1}$ 的公式。其余公式可类似地得到。
+\end{proof}
+
+对更多元的线性方程组可以做类似的讨论，但结果显然有复杂的形式。我们将在后面对这一问题做进一步的讨论。
+
+\begin{exercise}[练习1.18]
+证明
+\[
+\begin{aligned}
+\text{(1)}\quad
+&\begin{vmatrix}a & b\\ c & d\end{vmatrix}
+=\begin{vmatrix}a & c\\ b & d\end{vmatrix}
+=-\begin{vmatrix}b & a\\ d & c\end{vmatrix}
+=-\begin{vmatrix}c & d\\ a & b\end{vmatrix}.\\[4pt]
+\text{(2)}\quad
+&\begin{vmatrix}a+a' & b\\ c+c' & d\end{vmatrix}
+=\begin{vmatrix}a & b\\ c & d\end{vmatrix}
++\begin{vmatrix}a' & b\\ c' & d\end{vmatrix}.\\[4pt]
+\text{(3)}\quad
+&\begin{vmatrix}a & b+b'\\ c & d+d'\end{vmatrix}
+=\begin{vmatrix}a & b\\ c & d\end{vmatrix}
++\begin{vmatrix}a & b'\\ c & d'\end{vmatrix}.
+\end{aligned}
+\]
+(4) 利用命题（1.16），从二元一次方程组（1.6）的解的角度解释（2）和（3）中的等式。
+\end{exercise}
+
+\begin{exercise}[练习1.19]
+对三阶方阵的行列式给出类似于练习1.18中的等式和问题并证明或回答它们。
+\end{exercise}
+
+\begin{exercise}[练习1.20]
+观察并计算如下矩阵的行列式：
+\[
+\begin{pmatrix}0 & a\\ -a & 0\end{pmatrix},\quad
+\begin{pmatrix}0 & a & b\\ -a & 0 & c\\ -b & -c & 0\end{pmatrix}.
+\]
+\end{exercise}
+
+\subsection{小 结}
+
+利用消元法，可以求解线性方程组，借助于矩阵，这一方法变得更简便。看上去求解线性方程组的问题已经解决，但事情不是这样的：当未知元的数量很大时，用消元法求解线性方程组是非常耗时的，甚至判断方程组是否有解都很不容易。即便知道有解，对一些看上去简单的方程，当未知元个数很多时，也是很难求解的，下面就是一个例子。
+
+\begin{example}[例1.21]
+斐波那契数列以递归的方法定义：
+\[
+\left\{\begin{array}{l}
+x_{0}=0,\\
+x_{1}=1,\\
+x_{n}=x_{n-1}+x_{n-2}\quad (n\geqslant 2).
+\end{array}\right.
+\]
+\end{example}

@@ -1,0 +1,312 @@
+%% 6.2 多项式环
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section*{6.2 多项式环}
+
+\subsection*{习题}
+
+2. 证明二次域 $\mathbb{Q}(\sqrt{d})$ 的自同构只有恒等映射和映射 $f: a + b\sqrt{d} \rightarrow a - b\sqrt{d}$.
+
+3. 设 $A$ 和 $B$ 是 $n$ 阶实方阵. 证明： $\overline{\det(A + \mathrm{i}B)} = \det(A - \mathrm{i}B)$ （横线表示复共轭）.
+
+4. 设 $A$ 和 $B$ 是 $n$ 阶实方阵，
+\[
+C = \begin{pmatrix} A & B \\ -B & A \end{pmatrix} \in M_{2n}(\mathbb{R}).
+\]
+借助复数域上的初等变换证明
+\[
+\det C = |\det (A + \mathrm{i} B)|^2.
+\]
+
+5. 设 $C = (c_{kl})$ 是 $n$ 阶复方阵，$Z = [z_1, \dots, z_n]$ 是复未知数。那么齐次线性方程组 $CZ = 0$ 有非零解当且仅当 $\det C = a + \mathrm{i}b = 0$. 这个条件等价于两个方程 $a = 0$ 和 $b = 0$，涉及 $2n^2$ 个实数 $a_{kl}, b_{kl}$。另一方面，注意到 $c_{kl} = a_{kl} + \mathrm{i}b_{kl}$ 和 $z_k = x_k + \mathrm{i}y_k$，可知齐次线性方程组 $CX = 0$ 等价于一个含有 $2n$ 个实未知数 $x_k, y_k$ 和 $2n$ 个方程的齐次线性方程组。这时有非零解的条件是一个 $2n$ 阶实方阵的行列式等于零，它是涉及 $a_{kl}, b_{kl}$ 的一个方程。这两个条件：有一个含两个方程，另一个仅含一个方程，为什么是一回事（提示：利用习题3与4）？
+
+6. 证明
+\[
+\begin{vmatrix}
+a_0 & a_1 & a_2 & \dots & a_{n-1} \\
+a_{n-1} & a_0 & a_1 & \dots & a_{n-2} \\
+a_{n-2} & a_{n-1} & a_0 & \dots & a_{n-3} \\
+\vdots & \vdots & \vdots & & \vdots \\
+a_1 & a_2 & a_3 & \dots & a_0
+\end{vmatrix}
+= \prod_{k=0}^{n-1} \bigl( a_0 + \varepsilon^{k} a_1 + \varepsilon^{2k} a_2 + \dots + \varepsilon^{(n-1)k} a_{n-1} \bigr),
+\]
+其中 $\varepsilon$ 是1的 $n$ 次本原根.
+
+\subsection*{一　定义6.6}
+设 $R$ 是带1的交换环， $x$ 是未知元.环 $R$ 上 $x$ 的多项式就是若干 $x$ 的幂的线性组合，系数在 $R$ 中：
+\[
+a_0 + a_1 x + \dots + a_n x^n, \quad a_0, a_1, \dots , a_n \in R.
+\]
+所有这样的多项式形成的集合记作 $R[X]$
+
+如果 $R$ 是实数域，那么每个多项式都唯一确定了实数域上的一个多项式函数，二者可以等同。但对一般的环，把多项式与多项式函数等同起来会遇到一些麻烦。比如，取 $R = \mathbb{Z}_p$ ，对于任意的 $b \in \mathbb{Z}_p$ ，都有 $b^p - b = 0$ 。所以在 $\mathbb{Z}_p$ 上，多项式函数 $x^p - x$ 与0函数是一样的。显然，我们并不希望 $x^p - x$ 是0多项式，因为这会带来很多的混乱，也无趣。
+
+这样一来多项式 $R[x]$ 的存在性就是一个需要解决的问题。现在的处境和复数的定义有点类似，虽然可以形式地定义多项式及其加法和乘法，但有让人不踏实的感觉。把复数在实平面上实现的办法对多项式是有启发作用的。多项式的本质是系数，及其位置和顺序，也就是说，多项式 $a_0 + a_1x + \dots + a_nx^n$ 完全由序列 $a_0, a_1, \dots, a_n$ 确定。由于 $n$ 可以是任意非负整数，我们要考虑的序列也可以任意长，所以我们把 $R[x]$ 与所有的无限序列
+\[
+(a_0, a_1, a_2, \dots , a_n, \dots)
+\]
+形成的集合等同起来，要求序列中只有有限项不为零。于是 $1 = x^{0}, x, x^{2}, \dots, x^{n}$ 等对应的序列分别是
+\[
+(1, 0, 0, 0, \dots , 0, 0, 0, \dots),
+\]
+\[
+(0, 1, 0, 0, \dots , 0, 0, 0, \dots),
+\]
+\[
+(0, 0, 1, 0, \dots , 0, 0, 0, \dots),
+\]
+\[
+(0,0,0,0,\dots,0,1,0,\dots), \text{1是第 } n+1 \text{ 个分量}.
+\]
+
+从而环 $R$ 上的一个多项式 $\sum_{k} a_{k} x^{k}$ 就是一个无限序列 $(a_{0}, a_{1}, a_{2}, \dots, a_{n}, \dots)$ 的形式表达式，该序列的元素都在 $R$ 中，只有有限项不为零。多项式之间的加法和乘法的定义是熟知的：
+\begin{enumerate}
+$\sum_{k} a_{k} x^{k}$ 与 $\sum_{k} b_{k} x^{k}$ 相等当且仅当对所有的 $k$ 有 $a_{k} = b_{k}$;
+$\sum_{k} a_{k} x^{k} + \sum_{k} b_{k} x^{k} = \sum_{k} (a_{k} + b_{k}) x^{k}$;
+$\left(\sum_{k} a_{k} x^{k}\right) \left(\sum_{k} b_{k} x^{k}\right) = \sum_{k} \left(\sum_{i+j = k} a_{i} b_{j}\right) x^{k}$.
+\end{enumerate}
+
+显然，如上定义的加法和乘法都是交换的，满足结合律，有乘法对加法的分配律。而且，加法有零元素，对应的序列是 $(0,0,0,\dots)$; $\sum_{k} a_{k} x^{k}$ 的负元是 $\sum_{k}(-a_{k}) x^{k}$；乘法有单位元1，对应的序列是 $(1,0,0,\dots)$。我们把以上的讨论总结成下面的命题。
+
+\begin{proposition}[6.7]
+设 $R$ 是带1的交换环，其上的多项式集合 $R[x]$ 在所定义的加法和乘法下成为带1的交换环，称为 $R$ 上的多项式环。把 $R$ 的元素与 $R[x]$ 中的常数多项式等同（对应到序列 $(a,0,0,\dots)$ 的多项式），则 $R$ 成为 $R[x]$ 的子环.
+\end{proposition}
+
+\subsection*{二　一些术语}
+设 $f = \sum_{k} a_{k} x^{k} \in R[x]$ 是多项式. 元素 $a_{i}$ 称为 $f$ 的系数, 也称为 $x^{i}$ 的系数, 而 $a_{i} x^{i}$ 称为 $f$ 的项, $x$ 的零次方幂的系数 $a_{0}$ 称为 $f$ 的常数项. 如果系数 $a_{i}$ 为 0, 那么相应的项 $a_{i} x^{i}$ 在书写时常常省去. 如果只有一个系数 $a_{m}$ 不为 0, 则 $f = a_{m} x^{m}$ 称为单项式. 如果 $f$ 的系数全为 0, 则称 $f$ 为零多项式, 记作 0.
+
+多项式 $f = \sum_{k} a_{k} x^{k}$ 的次数，记作 $\deg f$ ，就是使得 $x^{n}$ 的系数 $a_{n}$ 不等于0的最大整数 $n$ .例如 $f = 0\cdot x^{6} + 2x^{5} + x^{3} + 1$ 的次数是5，即 $\deg f = 5$.次数为 $n$ 的多项式常称为 $n$ 次多项式，1次多项式也称为线性多项式.零多项式的次数约定为 $-\infty$ ，并约定 $-\infty +(-\infty) = -\infty$ ，且对任意的整数 $n$ 约定 $-\infty +n = -\infty$ ， $-\infty < n.$
+
+如果多项式 $f$ 的次数为 $n$ ，那么其中 $x^{n}$ 的系数 $a_{n}$ 称为 $f$ 的首项系数.如果 $f$ 的首项系数为1，则称 $f$ 为首1多项式.
+
+对次数分别为 $n$ 和 $m$ 的两个多项式
+\[
+f = a_0 + a_1 x + \dots + a_n x^n, \quad g = b_0 + b_1 x + \dots + b_m x^m,
+\]
+有如下的不等式，
+\[
+\deg (f+g) \leqslant \max\{\deg f, \deg g\}, \quad \deg (fg) \leqslant \deg f + \deg g.
+\]
+如果 $\deg f \neq \deg g$ ，那么 $\deg (f+g) = \max \{\deg f, \deg g\}$ 。如果 $f$ 和 $g$ 的首项系数的乘积 $a_n b_m$ 不等于零（例如 $a_n = 1$ 或 $b_m = 1$ 的情形），$fg$ 的首项系数为 $a_n b_m$，从而 $\deg (fg) = n+m = \deg f+\deg g$ 。这个结论有一个有用的推论。
+
+\begin{proposition}[6.8]
+如果 $R$ 是整环，那么 $R[x]$ 也是整环.
+\end{proposition}
+
+\subsection*{三　多项式的取值}
+每一个多项式
+\[
+f = a_0 + a_1 x + \dots + a_n x^n \in R[x]
+\]
+确定了 $R$ 上的一个 $R$ 值函数，其在 $c \in R$ 处的值定义为
+\[
+f(c) = a_0 + a_1 c + \dots + a_n c^n.
+\]
+因为 $R[x]$ 中的运算法则与 $R$ 中的运算法则是一致的，所以对 $f, g \in R[x], \lambda \in R$ 有
+\[
+(f+g)(c) = f(c)+g(c), \quad (fg)(c) = f(c)g(c), \quad (\lambda f)(c) = \lambda f(c).
+\]
+也就是说多项式在 $c\in R$ 的取值实际上定义了一个环同态：
+\[
+\varphi_c: R[x] \rightarrow R, \quad f \mapsto f(c).
+\]
+注意这个环同态完全由条件 $\varphi_c(x) = c$ 和 $\varphi_c(a) = a$, $\forall a\in R$ 确定.
+
+反过来，如果一个环同态 $\varphi : R[x] \rightarrow R$ 在 $R$ 上是恒等映射： $\varphi(a) = a$ ， $\forall a \in R$ 那么 $\varphi(f)$ 就是 $f$ 在 $c = \varphi(x) \in R$ 处的取值.所以多项式的取值本质上是一类环同态.
+
+一般的多项式取值的表述由下面的定理给出.
+
+\begin{theorem}[6.9]
+设 $R$ 和 $R'$ 是带1的交换环， $R[x]$ 是 $R$ 上的多项式环， $\varphi : R\to R'$ 是环同态.则对任意的 $c\in R'$ ，存在唯一的环同态 $\varphi_c:R[x]\rightarrow R'$ 使得对任意的 $a\in R$ 有 $\varphi_c(a) = \varphi(a)$ 且 $\varphi_c(x) = c$
+\end{theorem}
+
+\begin{proof}
+先看唯一性. 对 $a \in R$，用 $a'$ 记 $\varphi(a)$. 如果同态 $\varphi_c$ 存在，那么对任意的 $a \in R$ 和非负整数 $k$，有 $\varphi_c(ax^k) = \varphi(a)(\varphi_c(x))^k = a'c^k$. 所以对任意的多项式 $f = a_0 + a_1x + \dots + a_nx^n \in R[x]$，有
+\[
+\varphi_c(f) = a_0' + a_1' c + \dots + a_n' c^n.
+\]
+这说明，如果 $\varphi_c$ 存在，多项式 $f$ 的像必须是上面等式的右端，这是唯一确定的，从而 $\varphi_c$ 是唯一的.
+
+为说明存在性，利用 (6.6) 定义映射 $\varphi_c:R[x]\rightarrow R'$. 对 $a\in R$ 有 $\varphi_c(a) = \varphi(a)$ 且 $\varphi_c(x) = c$. 需要说明的是 $\varphi_c$ 与加法和乘法相容. 验证是直截了当的：
+\[
+\begin{aligned}
+\varphi_c\left(\sum_k a_k x^k + \sum_k b_k x^k\right) &= \varphi_c\sum_k (a_k+b_k)x^k \\
+&= \sum_k (a_k'+b_k')c^k = \sum_k a_k'c^k + \sum_k b_k'c^k \\
+&= \varphi_c\left(\sum_k a_k x^k\right) + \varphi_c\left(\sum_k b_k x^k\right),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\varphi_c\left(\sum_k a_k x^k \cdot \sum_k b_k x^k\right) &= \varphi_c\left(\sum_k \left(\sum_{i+j=k} a_i b_j\right)x^k\right) \\
+&= \sum_k \left(\sum_{i+j=k} a_i' b_j'\right)c^k = \sum_k a_k'c^k \cdot \sum_k b_k'c^k \\
+&= \varphi_c\left(\sum_k a_k x^k\right) \cdot \varphi_c\left(\sum_k b_k x^k\right).
+\end{aligned}
+\]
+所以 $\varphi_c$ 是满足要求的环同态.
+\end{proof}
+
+下面的推论是常用的.
+
+\begin{corollary}[6.10]
+设 $R$ 是带1的交换环 $R'$ 的子环，那么对任意的 $c\in R'$ ，存在唯一的环同态 $\varphi_c:R[x]\rightarrow R'$ 使得
+\[
+\forall a \in R \text{ 有 } \varphi_c(a) = a, \text{ 且 } \varphi_c(x) = c.
+\]
+\end{corollary}
+
+\begin{proof}
+映射 $\varphi :R\to R',a\mapsto a$ 是环同态.根据定理6.9，推论中的 $\varphi_c$ 存在且唯一.
+\end{proof}
+
+\subsection*{四　带余除法}
+一般来说，一个多项式不会被另一个多项式整除，但是带余除法是可以做的，如同在整数中的除法一样。带余除法是多项式中的重要算法。
+
+\begin{theorem}[6.11]（带余除法）
+设 $R$ 是带1的交换环， $f\in R[x]$ 是首1多项式，那么对于任意的多项式 $g\in R[x]$ ，存在唯一确定的多项式 $q,r\in R[x]$ ，使得
+\[
+g = q f + r, \quad \deg r < \deg f.
+\]
+\end{theorem}
+
+\begin{proof}
+设
+\[
+\begin{aligned}
+f &= x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0, \\
+g &= b_m x^m + b_{m-1} x^{m-1} + \dots + b_1 x + b_0, \quad b_m \neq 0.
+\end{aligned}
+\]
+对 $m-n$ 作归纳法.如果 $m = \deg g < \deg f = n$ ，则令 $q = 0$ ， $r = g$ 即可.如果 $m = n$ ，命 $q = b_m$ ， $r = g - b_m f$ ，则有 $\deg r < n$ .如果 $m > n$ ，置
+\[
+g_1 = g - b_m x^{m-n} f,
+\]
+则有 $m_1 = \deg g_1 < m$ ，从而 $m_1 - n < m - n$ .由归纳假设，存在 $q_1$ ， $r \in R[x]$ 使得
+\[
+g_1 = q_1 f + r, \quad \deg r < \deg f.
+\]
+于是 $g = qf + r$ ，其中 $q = b_m x^{m-n} + q_1$
+
+还需要证明 $q$ 和 $r$ 的唯一性。假设另有 $g = q'f + r'$, $\deg r' < n$, 则 $(q - q')f = r - r'$. 由于 $f$ 的首项系数为 1, 所以 $\deg((q - q')f) = \deg(q - q') + \deg f$. 但 $\deg(r - r') < \deg f$, 所以只能有 $q = q'$, $r = r'$.
+\end{proof}
+
+\begin{corollary}[6.12]
+如果定理中 $f$ 的首项系数在 $R$ 中可逆，那么带余除法公式依然成立.特别地，如果 $R$ 是域， $f\neq 0$ ，则带余除法公式成立.
+\end{corollary}
+
+\begin{proof}
+设 $f$ 的首项系数为 $a$ ，因为 $a$ 可逆，所以 $f = a f_1$ ，其中 $f_1$ 的首项系数为1.于是对于任意的 $g\in R[x]$ ，根据定理，存在 $q_1,r$ 使得 $g = q_1 f_1 + r$ ， $\deg r < \deg f_1 = \deg f.$ 命 $q = q_1 a^{-1}$ ，则有 $g = qf + r$ ，而且 $q$ 与 $r$ 是唯一的.
+\end{proof}
+
+定理和推论证明中的 $q$ 与 $r$ 分别称为 $f$ 除 $g$ 的商与余项. 若 $r = 0$ ，则称 $f$ 整除 $g$.
+
+\subsection*{五　多元多项式}
+我们可以考虑多项式环 $R[x]$ 上的多项式环，就能得到 $R$ 上的二元多项式环 $R[x,y]$，继续下去，我们可以得到任意多元的多项式环 $R[x_1,x_2,\dots,x_n]$。多元多项式的一般形式是
+\[
+\sum_{i_1 i_2 \dots i_n} a_{i_1 i_2 \dots i_n} x_1^{i_1} x_2^{i_2} \dots x_n^{i_n}, \quad a_{i_1 i_2 \dots i_n} \in R.
+\]
+如果继续沿用一元多项式的序列观点，在符号上会令人感到费劲。为了赋予多元多项式环表述的方便和严格的意义，我们给出如下结论作为多元多项式环的定义.
+
+\begin{theorem}[6.13]
+设 $R$ 是带1的交换环，所有如下的映射
+$f:\mathbb{N}^{n}\rightarrow R,$ $f$ 仅在 $\mathbb{N}^n$ 中的有限多个元素处的值不为0，形成的集合记作 $R[x_1,x_2,\dots,x_n]$
+\begin{enumerate}
+定义这些映射间的加法和乘法为
+\[
+(f+g)(u) = f(u)+g(u), \quad (fg)(u) = \sum_{\substack{v+w=u \\ v,w\in\mathbb{N}^n}} f(v)g(w).
+\]
+那么 $R[x_1,x_2,\dots,x_n]$ 是带1的交换环，称为R上的 $n$ 元多项式环（$\mathbb{N}^n$ 中的加法定义为
+$(v_1,\dots,v_n)+(w_1,\dots,w_n)=(v_1+w_1,\dots,v_n+w_n)$).
+如果 $R$ 是整环，那么 $R[x_1,x_2,\dots,x_n]$ 也是整环.
+映射 $\tau: R \rightarrow R[x_1,x_2,\dots,x_n]$, $a \mapsto f_a$, 是单射, 其中 $f_a(0,0,\dots,0)=a$, 但 $f_a(u)=0$ 对 $\mathbb{N}^n$ 中任意其他元素 $u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+留作练习.
+\end{proof}
+
+\begin{theorem}[6.14]
+用 $e_i$ 记 $\mathbb{N}^n$ 中第 $i$ 个单位元素，即 $e_i$ 的第 $i$ 个分量为1，其余分量为0.命 $x_i(e_i)=1$ ， $x_i(u)=0$ ，如果 $u\in\mathbb{N}^n$ 但 $u\neq e_i$ 。通过定理6.13(3)中的映射 $\tau$ 把 $R$ 等同于 $R[x_1,\dots,x_n]$ 的一个子环，那么 $R[x_1,\dots,x_n]$ 中的元素 $f$ 有如下形式
+\[
+f = \sum_{u\in\mathbb{N}^n} f(u) x^u,
+\]
+其中 $x^u = x_1^{u_1}x_2^{u_2}\dots x_n^{u_n}$ ，如果 $u=(u_1,u_2,\dots,u_n)$ （约定： $x_i^0$ 等于R的乘法单位元.于是当 $u_i=0$ ，则 $x_i$ 不出现在 $x^u$ 中).
+\end{theorem}
+
+\begin{proof}
+留作练习.
+\end{proof}
+
+如同一元多项式的情形，称 $f(u)$ 为多项式 $f = \sum_{u\in\mathbb{N}^n} f(u)x^u$ 的系数，也称为 $x^u$ 的系数，而 $f(u)x^u$ 称为 $f$ 的项，$f(0,\dots,0)$ 称为 $f$ 的常数项。如果系数 $f(u)$ 为0，那么相应的项 $f(u)x^u$ 在书写时常常省去。如果只有一个系数 $f(u)$ 不为0，则 $f = f(u)x^u$ 称为单项式。如果 $f$ 的系数全为0，则称 $f$ 为零多项式，记作0。
+
+非零单项式 $ax^u$ 的次数定义为 $u_1+\dots+u_n$ 如果 $u=(u_1,\dots,u_n)$. 非零多项式 $f$ 的次数定义为其非零项的次数的最大者，记作 $\deg f$. 例如， $\mathbb{R}[x_1,x_2,x_3]$ 中的元素 $f = 3x_1^2 x_2 x_3^4 - 2x_1 x_2^2 x_3^3 + 5x^5$ 的次数为7. 如果 $f$ 的非零项的次数都一样，则称 $f$ 为齐次多项式. 例如， $\mathbb{R}[x_1,x_2,x_3]$ 中的元素 $2x_1^2 x_2 x_3^3 - 2x_1 x_2^2 x_3^3 + 5x^5 x_2$ 是齐次多项式. 零多项式的次数定义为 $-\infty$.
+
+易见， $\deg(fg)\leqslant \deg f + \deg g.$ 如果 $R$ 是整环，那么 $\deg(fg) = \deg f + \deg g.$
+
+\subsection*{六　多元单项式的字典序}
+多元多项式的项不能通过次数排序，因为同一次数的项可能不止一个。但有时对单项式排序是有用的，这时一般会考虑字典序。对两个单项式 $x^u = x_1^{u_1}x_2^{u_2}\dots x_n^{u_n}$ 和 $x^v = x_1^{v_1}x_2^{v_2}\dots x_n^{v_n}$，记 $x^u \succ x^v$ 如果存在 $i$ 使得 $u_1 = v_1$, $\dots$, $u_{i-1}=v_{i-1}$, $u_i > v_i$。也就是说， $x^u \succ x^v$ 是指在第一个指数不相等的未知元 $x_i$ 处， $x_i$ 在 $x^u$ 中的指数比它在 $x^v$ 中的指数大。例如 $x_1^2 x_2^3 x_3 \succ x_1^2 x_2^2 x_3^5$，而后者的次数比前者的次数大。
+
+\begin{proposition}[6.15]
+单项式的字典序有如下性质：
+\begin{enumerate}
+如果 $x^u \succ x^v$ 且 $x^v \succ x^w$，则 $x^u \succ x^w$ （传递性）；
+如果 $x^u \succ x^v$，则对任意的单项式 $x^w$，有 $x^u x^w \succ x^v x^w$；
+如果 $x^u \succ x^v$ 且 $x^w \succ x^z$，则 $x^u x^w \succ x^v x^z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 设在单项式 $x^u, x^v, x^w$ 中指数有差别的第一个未知元是 $x_i$，相应的指数分别是 $k,l,m$. 那么 $k \ge l \ge m$, 且两个不等式中至少一个是严格的，所以 $k > m$.
+
+(2) $x_i$ 在 $x^u x^w$ 和 $x^v x^w$ 中的指数分别是 $u_i+w_i$ 和 $v_i+w_i$，它们的差是 $u_i-v_i$，所以指数间的不等式没有改变，从而 $x^u x^w \succ x^v x^w$.
+
+(3) 从 (2) 知 $x^u x^w \succ x^v x^w \succ x^v x^z$.
+\end{proof}
+
+如果 $x^u \succ x^v$, $a,b$ 是 $R$ 中的非零元，我们也用记号 $ax^u \succ bx^v$. 非零多项式 $f \in R[x_1,\dots,x_n]$ 的非零项 $f_u x^u$ 中有一个在字典序下是最大的，称为 $f$ 的首项.
+
+\begin{proposition}[6.16]
+设 $R$ 是整环，那么 $R[x_1,\dots,x_n]$ 中非零多项式 $f_1,\dots,f_m$ 的首项的乘积等于 $f_1\dots f_m$ 的首项.
+\end{proposition}
+
+\begin{proof}
+只需考虑 $m=2$ 的情形. 设 $\xi_1$ 和 $\xi_2$ 分别是 $f_1$ 和 $f_2$ 的首项, $\eta_1$ 和 $\eta_2$ 分别是 $f_1$ 和 $f_2$ 的任意非零项. 如果 $\eta_1 \neq \xi_1$ 或 $\eta_2 \neq \xi_2$, 根据命题6.15知
+\[
+\xi_1 \xi_2 \succ \eta_1 \eta_2.
+\]
+于是，在乘积 $f_1 f_2$ 中合并同类项后 $\xi_1 \xi_2$ 大于所有其他非零项.
+\end{proof}
+
+\begin{exercises}
+\noindent\textbf{习题 6.2}
+\begin{enumerate}
+对哪些正整数 $n$ ，在多项式环 $\mathbb{Z}_n[x]$ 中， $x^2 + x + 1$ 整除 $x^4 + 3x^3 + x^2 + 7x + 5$?
+设 $R$ 是带1的交换环. 命 $R[[x]]$ 为所有映射 $f: \mathbb{N} \rightarrow R$ 形成的集合. 定义这些映射间的加法和乘法为
+\[
+(f+g)(k) = f(k)+g(k), \quad (fg)(k) = \sum_{\substack{i+j=k \\ i,j\in\mathbb{N}}} f(i)g(j).
+\]
+证明： $R[[x]]$ 连同这些运算成为一个带1的交换结合环，称为R上的形式幂级数环，单位元1是映射 $0\mapsto1$，$k\mapsto0$ 如果 $k\neq0$.
+记号同第2题. 命 $x \in R[[x]]$ 为映射 $1\mapsto1$，$k\mapsto0$ 如果 $k\neq1$. 那么
+\begin{enumerate}
+$x^i$ 是映射： $i\mapsto1$，$k\mapsto0$ 如果 $k\neq i$. 从而 $R[[x]]$ 中的任意元素 $f$ 有下面的形式
+\[
+f = f(0) + f(1)x + f(2)x^2 + f(3)x^3 + \dots.
+\]
+$R[x]$ 是 $R[[x]]$ 的子环.
+确定 $R[[x]]$ 中的可逆元.
+\end{enumerate}
+记号同第2题. 对非零元 $f\in R[[x]]$，定义 $\omega(f)$ 为最小的非负整数 $k$ 使得 $f(k)\neq0$，约定 $\omega(0)=\infty$. 证明
+\begin{enumerate}
+$\omega(f+g)\geqslant\min\{\omega(f),\omega(g)\}$
+$\omega(fg)\geqslant\omega(f)+\omega(g)$.
+如果 $R$ 是整环，则 $\omega(fg)=\omega(f)+\omega(g)$. 从而此时 $R[[x]]$ 是整环.
+\end{enumerate}
+确定 $\mathbb{Z}[x]$ 的所有环自同构。对一般的多项式环 $R[x]$ 的自同构你能说什么？
+证明：非零多项式 $f\in R[x_1,\dots,x_n]$ 是 $m$ 次齐次多项式当且仅当对任意的 $t\in R[x_1,\dots,x_n]$ 有
+\[
+f(t x_1,\dots,t x_n) = t^m f(x_1,\dots,x_n).
+\]
+\end{enumerate}
+\end{exercises}
+

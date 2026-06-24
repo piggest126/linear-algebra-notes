@@ -1,0 +1,371 @@
+%% 6.1 复数域
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{复数域}
+
+简单的方程 $x^{2}+1=0$ 在实数范围内没有根。为了解这个方程和其他的方程，人们硬性引入虚数 $\mathrm{i}=\sqrt{-1}$ 作为其根。很长时间，人们都把它看做是虚构的或没用的数，如同0和负数刚开始出现的境况。直到棣莫弗、欧拉\textcircled{1}和高斯\textcircled{2}的工作出现，虚数和复数才得到广泛的认可和使用。
+
+\subsection*{一　复数域}
+在实数上添加方程 $x^{2}+1=0$ 的根 $\mathrm{i}=\sqrt{-1}$，并与其他实数作乘法、加法，就得到了复数 $a+b\mathrm{i},\ a,b\in\mathbb{R}$。复数之间的运算法则如下，其中$a,b,c,d$是实数，
+\begin{enumerate}
+$a+b\mathrm{i}=c+d\mathrm{i}$当且仅当$a=c,b=d$;
+$(a+b\mathrm{i})+(c+d\mathrm{i})=(a+c)+(b+d)\mathrm{i}$;
+$(a+b\mathrm{i})\cdot(c+d\mathrm{i})=(ac-bd)+(bc+ad)\mathrm{i}$.
+\end{enumerate}
+容易验证复数集合 $\mathbb{C}=\{a+b\mathrm{i}\mid a,b\in\mathbb{R}\}$ 在这些运算下是加法群，乘法幺半群，有分配律，非零元 $a+b\mathrm{i}$ 有乘法逆 $(a-b\mathrm{i})/(a^{2}+b^{2})$，所以是一个域，称为复数域。复数中那些非实数的元素 $a+b\mathrm{i}\ (b\neq0)$ 称为虚数，形如 $b\mathrm{i}$ 的虚数称为纯虚数。这些术语反映了人们在几百年前对复数的认识。我们将通过二阶方阵构造一个与复数域同构的域，也将在平面上实现复数，从而把“虚数”变成实在的对象。
+
+\subsection*{二　矩阵模型}
+先通过2阶实方阵构造一个与复数域$\mathbb{C}$同构的域。考虑
+\[
+F=\left\{\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)\mid a,b\in\mathbb{R}\right\}\subset M_{2}(\mathbb{R}).
+\]
+命 $E=\left(\begin{array}{cc}1&0\\0&1\end{array}\right),\ J=\left(\begin{array}{cc}0&1\\-1&0\end{array}\right)$，那么 $\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)=aE+bJ$。所以$F$是$M_{2}(\mathbb{R})$中的二维线性子空间。而且，$F$在矩阵加法和乘法下成为环，因为
+\[
+\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)+\left(\begin{array}{cc}c&d\\-d&c\end{array}\right)=\left(\begin{array}{cc}a+c&b+d\\-(b+d)&a+c\end{array}\right).
+\]
+\begin{enumerate}
+[（2）] 有加法逆元（负元）
+\[
+-\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)=\left(\begin{array}{cc}-a&-b\\-(-b)&-a\end{array}\right).
+\]
+[（3）] 对乘法封闭
+\[
+\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)\left(\begin{array}{cc}c&d\\-d&c\end{array}\right)=\left(\begin{array}{cc}ac-bd&ad+bc\\-(ad+bc)&ac-bd\end{array}\right).
+\]
+[（4）] 分配律来自一般矩阵运算的分配律。
+\end{enumerate}
+环$F$有一些更有趣的性质：乘法单位元的负元$-E$有平方根$\pm J$，非零元有乘法逆。
+\begin{enumerate}
+[（5）] $J^{2}+E=0$，因为
+\[
+\left(\begin{array}{cc}0&1\\-1&0\end{array}\right)\left(\begin{array}{cc}0&1\\-1&0\end{array}\right)=\left(\begin{array}{cc}-1&0\\0&-1\end{array}\right)=-E.
+\]
+[（6）] $F$中的非零元有逆：如果实数$a\neq0$或$b\neq0$，即$a^{2}+b^{2}\neq0$，则有
+\[
+\left(\begin{array}{cc}a&b\\-b&a\end{array}\right)^{-1}=\frac{1}{a^{2}+b^{2}}\left(\begin{array}{cc}a&-b\\b&a\end{array}\right)=\left(\begin{array}{cc}\frac{a}{a^{2}+b^{2}}&-\frac{b}{a^{2}+b^{2}}\\\frac{b}{a^{2}+b^{2}}&\frac{a}{a^{2}+b^{2}}\end{array}\right)\in F.
+\]
+\end{enumerate}
+所以$F$是域。
+
+\begin{theorem}
+ 映射 $\varphi:F\rightarrow\mathbb{C},\ aE+bJ\mapsto a+b\mathrm{i}$ 是域同构。
+\end{theorem}
+\begin{proof}
+ 我们有
+\[
+\begin{aligned}
+\varphi(aE+bJ+cE+dJ)&=(a+c)+(b+d)\mathrm{i}=(a+b\mathrm{i})+(c+d\mathrm{i})\\
+&=\varphi(aE+bJ)+\varphi(cE+dJ),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\varphi((aE+bJ)(cE+dJ))&=\varphi((ac-bd)E+(ad+bc)J)\\
+&=(ac-bd)+(ad+bc)\mathrm{i}=(a+b\mathrm{i})(c+d\mathrm{i})\\
+&=\varphi(aE+bJ)\varphi(cE+dJ).
+\end{aligned}
+\]
+所以$\varphi$保持加法与乘法。显然$\varphi$是双射，从而是域同构。
+\end{proof}
+
+域$F$可以看做是复数域的一个模型。下面的练习给出它的来源。
+
+\begin{exercises}
+复数域$\mathbb{C}$是实2维向量空间，$1,\mathrm{i}$形成一个基。对每一个复数$z=a+b\mathrm{i}$，用$z$乘是线性映射
+\[
+f_{z}:\mathbb{C}\rightarrow\mathbb{C},\quad u\mapsto zu.
+\]
+证明这些线性映射形成一个域，在基$1,\mathrm{i}$下的矩阵形式就是$F$。
+\end{exercises}
+
+\subsection*{三　复平面、棣莫弗公式}
+二维实向量空间$\mathbb{R}^{2}$的元素具有形式$(a,b),\ a,b\in\mathbb{R}$。定义元素之间的乘法如下
+\[
+(a,b)\cdot(c,d)=(ac-bd,ad+bc),
+\]
+那么映射$\mathbb{C}\rightarrow\mathbb{R}^{2}$，$a+b\mathrm{i}\mapsto(a,b)$是保持加法与乘法的双射，所以向量空间$\mathbb{R}^{2}$带着上面定义的乘法成为域，与复数域同构。这样，复数域$\mathbb{C}$就有了几何的解释。把复数$a+b\mathrm{i}$与平面上的点$(a,b)$等同起来，就可以得到复数的三角形式。
+
+命$O=(0,0)$为平面$\mathbb{R}^{2}$的原点，$P=(a,b)$。称线段$OP$的长度$\sqrt{a^{2}+b^{2}}$为$z=a+b\mathrm{i}$的模（长），记作$|z|$。从正实轴$\mathbb{R}^{+}=\{(a,0)\in\mathbb{R}^{2}\mid a\geqslant0\}$到射线$OP$的角度$\varphi$称为$z=a+b\mathrm{i}$的辐角，记作$\arg z$（按逆时针方向旋转得到的角度为正值，顺时针方向旋转得到的角度为负值），如图6-1所示。
+
+\begin{center}
+图6-1
+\end{center}
+注意对于任意的整数$n$，$\arg z+2n\pi$仍是$z$的辐角。利用模长和辐角就可以得到$z=a+b\mathrm{i}$如下十分有用的三角形式
+\[
+z=|z|(\cos\varphi+\mathrm{i}\sin\varphi),
+\]
+其中$|z|=\sqrt{a^{2}+b^{2}}$。
+
+\begin{proposition}
+ 设$z$和$z'$是复数，则
+\begin{enumerate}
+$|zz'|=|z||z'|,\ \left|\frac{z}{z'}\right|=\frac{|z|}{|z'|}$;
+$\arg zz'=\arg z+\arg z'$;
+$\arg\frac{z}{z'}=\arg z-\arg z'$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+（1）命$z=a+b\mathrm{i},\ z'=c+d\mathrm{i}$。从等式
+\[
+(ac-bd)^{2}+(ad+bc)^{2}=(a^{2}+b^{2})(c^{2}+d^{2})
+\]
+可得$|zz'|=|z||z'|$。
+
+假设$z'\neq0$。则$1=|z'^{-1}z'|=|z'^{-1}||z'|$，所以$|z'|^{-1}=|z'^{-1}|$。于是
+\[
+\left|\frac{z}{z'}\right|=|z||z'^{-1}|=\frac{|z|}{|z'|}.
+\]
+
+（2）设$z=r(\cos\varphi+\mathrm{i}\sin\varphi),\ z'=r'(\cos\varphi'+\mathrm{i}\sin\varphi')$为$z$和$z'$的三角形式，那么
+\[
+\begin{aligned}
+z\cdot z'&=r\cdot r'\bigl(\cos\varphi\cos\varphi'-\sin\varphi\sin\varphi'
+          +\mathrm{i}(\cos\varphi\sin\varphi'+\sin\varphi\cos\varphi')\bigr)\\
+&=r\cdot r'\bigl(\cos(\varphi+\varphi')+\mathrm{i}\sin(\varphi+\varphi')\bigr).
+\end{aligned}
+\]
+所以，$\arg zz'=\arg z+\arg z'$。
+
+（3）由（2）知$\arg z=\arg\left(z'\cdot\frac{z}{z'}\right)=\arg z'+\arg\frac{z}{z'}$，所以
+\[
+\arg\frac{z}{z'}=\arg z-\arg z'.
+\]
+\end{proof}
+
+设复数$z$和$z'$的辐角分别是$\varphi$和$\varphi'$，从命题知
+\[
+zz'=|z||z'|\bigl(\cos(\varphi+\varphi')+\mathrm{i}\sin(\varphi+\varphi')\bigr),
+\]
+\[
+\frac{z}{z'}=\frac{|z|}{|z'|}\bigl(\cos(\varphi-\varphi')+\mathrm{i}\sin(\varphi-\varphi')\bigr).
+\]
+
+一个简单又十分有用的推论如下。
+
+\begin{corollary}[棣莫弗公式]
+  设$z$是复数，其辐角为$\varphi$，$n$为任意整数，则
+\[
+z^{n}=|z|^{n}\bigl(\cos n\varphi+\mathrm{i}\sin n\varphi\bigr).
+\]
+\end{corollary}
+
+利用棣莫弗公式可以知道任意复数$z$都有$n$次方根。假设$y=|y|(\cos\psi+\mathrm{i}\sin\psi)$满足$y^{n}=z=|z|(\cos\varphi+\mathrm{i}\sin\varphi)$。因为
+\[
+y^{n}=|y|^{n}(\cos n\psi+\mathrm{i}\sin n\psi),
+\]
+所以$|y|^{n}=|z|$，$\arg y^{n}=n\arg y=n\psi=\varphi+2k\pi$。由此可见
+\[
+|y|=\sqrt[n]{|z|},\quad \arg y=\frac{\varphi+2k\pi}{n}.
+\]
+如果$z\neq0$，那么$z$有$n$个$n$次方根：
+\[
+\sqrt[n]{|z|}\left(\cos\frac{\varphi+2k\pi}{n}+\mathrm{i}\sin\frac{\varphi+2k\pi}{n}\right),\quad k=0,1,\dots,n-1.
+\]
+如果$z=0$，那么$0$是$z$的唯一的$n$次方根。
+
+注意
+\[
+\varepsilon_{k}=\cos\frac{2k\pi}{n}+\mathrm{i}\sin\frac{2k\pi}{n}
+\]
+都是$1$的根。所以当$z$是正实数时，它的$n$次根为$\sqrt{z}\varepsilon_{k},\ k=0,1,\dots,n-1$。对一般的非零复数$z$，如果$z'$是$z$的一个$n$次方根，那么它的$n$次方根就是$z'\varepsilon_{k},\ k=0,1,\dots,n-1$。图6-2给出了1的6次方根。
+
+\begin{center}
+图6-2
+\end{center}
+
+$1$的$n$次方根$\zeta$称为本原的如果它不是$1$的更低次的方根。例如$\varepsilon_{1}$就是$1$的$n$次本原根，$\varepsilon_{1}^{-1}=\varepsilon_{n-1}$也是$1$的$n$次本原根。由于$\varepsilon_{k}=\varepsilon_{1}^{k}$，$\varepsilon_{k}^{-1}=\varepsilon_{n-k}$，$\varepsilon_{0}=1$，所以，$1$的$n$次方根全体形成一个$n$阶循环群。
+
+\subsection*{四　共轭}
+对复数$z=a+b\mathrm{i}$，称$a-b\mathrm{i}$为$z$的共轭，记作$\bar{z}$。共轭运算是复数的一元运算。易见，这个运算有如下性质：
+\begin{enumerate}
+$\overline{z+z'}=\bar{z}+\overline{z'}$。
+$\overline{zz'}=\bar{z}\overline{z'}$。
+$\overline{\bar{z}}=z$。
+\end{enumerate}
+由于映射$\mathbb{C}\rightarrow\mathbb{C},\ z\mapsto\bar{z}$是双射，所以共轭是$\mathbb{C}$的域同构，其平方为恒等映射。以下事实是显然的。
+\begin{enumerate}
+[（4）] $z+\bar{z}$和$z\bar{z}=|z|^{2}$均是实数，分别是$2a$和$a^{2}+b^{2}$，如果$z=a+b\mathrm{i}$。
+[（5）] $\bar{z}=z$当且仅当$z$是实数。
+[（6）] $|z|=\sqrt{z\bar{z}}$。
+\end{enumerate}
+
+\subsection*{五　实数域二次扩张的唯一性}
+下面的结论表明二维实向量空间上整环结构只有复数域。从而通过添加实一元二次方程的根能得到的新的域只有复数域，即实数域的二次扩张是唯一的。
+
+\begin{theorem}
+  设$F$是实二维向量空间，而且是交换无零因子环，带有1（即为整环），则$F$是域，与复数域$\mathbb{C}$同构。
+\end{theorem}
+\begin{proof}
+  命$1,e$为$F$的一个基，$\mathbb{R}$就可以等同$\mathbb{R}\cdot1$。希望找到元素$j$，使得$j^{2}=-1$。如果有，则$j\notin\mathbb{R}\cdot1$，所以$1,j$形成$F$的一个基。
+
+假设$j$存在，那么$e=a+bj,\ b\neq0$。于是
+\[
+\begin{aligned}
+e^{2}&=a^{2}-b^{2}+2abj=-a^{2}-b^{2}+2a(a+bj)\\
+&=-a^{2}-b^{2}+2ae.
+\end{aligned}
+\]
+这启示了$j$的构造。
+
+命$e^{2}=\alpha+2\beta e,\ \alpha,\beta\in\mathbb{R}$。置$f=e-\beta$。那么$f\notin\mathbb{R}$，从而
+\[
+f^{2}=e^{2}-2\beta e+\beta^{2}=\alpha+\beta^{2}<0,\quad\text{因为}f\notin\mathbb{R}.
+\]
+设$f^{2}=-\delta$，则$\left(\frac{f}{\sqrt{\delta}}\right)^{2}=-1$。取$j=\frac{f}{\sqrt{\delta}}$，即有$j^{2}=-1$。
+
+映射$\mathbb{C}\rightarrow F$，$a+b\mathrm{i}\mapsto a+bj$是环同构，所以，$F$是域，且与复数域同构。
+\end{proof}
+
+\subsection*{六　有理数域的二次扩张}
+虽然实数域的二次扩张是唯一的，但有理数域却有无穷多的二次扩张。一个有理系数的一元二次方程的根具有形式$\alpha\pm\beta\sqrt{d}$，其中$\alpha,\beta$是有理数，$d$是整数。如果$\sqrt{d}$不是有理数，那么把这两个根和所有的有理数一起做加减乘除运算就得到一个新的域，记作$\mathbb{Q}(\sqrt{d})$，称为$\mathbb{Q}$的二次域。
+
+如果$d>0$，则称$\mathbb{Q}(\sqrt{d})$为实二次域；如果$d<0$，则称$\mathbb{Q}(\sqrt{d})$为虚二次域。二次域是数论研究的对象，有些问题至今尚未解决，是否有无限多个类数为1的实二次域就是其中一个。
+
+由于
+\[
+(a+b\sqrt{d})+(u+v\sqrt{d})=(a+u)+(b+v)\sqrt{d},
+\]
+\[
+(a+b\sqrt{d})(u+v\sqrt{d})=(au+bvd)+(av+bu)\sqrt{d},
+\]
+\[
+(a+b\sqrt{d})^{-1}=\frac{a}{a^{2}-db^{2}}-\frac{b}{a^{2}-db^{2}}\sqrt{d},\quad\text{如果}a+b\sqrt{d}\neq0,
+\]
+所以
+\[
+\mathbb{Q}(\sqrt{d})=\{a+b\sqrt{d}\mid a,b\in\mathbb{Q}\}.
+\]
+
+复数作为实数的二次扩域，其中的一些概念如共轭和模，可以推广至其他域的二次扩域。对二次域$\mathbb{Q}(\sqrt{d})$，具体说来，就是一个域自同构和借助这个自同构定义的范数。易见，映射
+\[
+f:\ a+b\sqrt{d}\mapsto a-b\sqrt{d}
+\]
+是域$\mathbb{Q}(\sqrt{d})$的自同构。数$\alpha=a+b\sqrt{d}\in\mathbb{Q}(\sqrt{d})$的范数定义为
+\[
+N(\alpha)=\alpha f(\alpha)=a^{2}-db^{2}.
+\]
+范数具有如下使用方便的性质：
+\begin{enumerate}
+$N(\alpha)=0$当且仅当$\alpha=0$。
+$N(1)=1$。
+$N(\alpha\beta)=N(\alpha)N(\beta)$。
+$N(\alpha^{-1})=N(\alpha)^{-1}$如果$\alpha\neq0$。
+\end{enumerate}
+性质（1）和（2）是显然的。性质（3）成立因为$f$保持乘法：
+\[
+N(\alpha\beta)=\alpha\beta f(\alpha\beta)=\alpha\beta f(\alpha)f(\beta)=\alpha f(\alpha)\beta f(\beta)=N(\alpha)N(\beta).
+\]
+性质（4）从性质（2）和（3）推出。
+
+\begin{center}
+图6-3
+\end{center}
+
+\subsection*{七　复数的初等几何}
+平面上的点看做复数后就可以对平面上的点做加减乘除运算，因此复数对平面上的几何讨论十分有用，一些几何的性质可以通过复数运算刻画。例如，
+\begin{enumerate}
+复数$z$的模就是以原点为起点，$z$点为终点的向量的长。复数的加减法可以通过平行四边形法则得到，如图6-3所示。
+\end{enumerate}
+由于三角形的两边和大于第三边，两边差小于第三边，所以
+\[
+|z+z'|\leqslant|z|+|z'|,\qquad||z|-|z'||\leqslant|z\pm z'|\leqslant|z|+|z'|.
+\]
+
+\begin{enumerate}
+[（1）] 平面上三个点$x,y,z$在一条直线上当且仅当比值$(x-y)/(y-z)$是实数。
+[（2）] 对两个复数$z_{1}=x_{1}+\mathrm{i}y_{1}$和$z_{2}=x_{2}+\mathrm{i}y_{2}$，定义数量积
+\[
+(z_{1}\mid z_{2})=x_{1}x_{2}+y_{1}y_{2},
+\]
+那么过点$x,y$的直线和过点$z,w$的直线垂直当且仅当$((x-y)\mid(z-w))=0$。
+\end{enumerate}
+两条直线垂直的数量积刻画有很多的应用，其中之一是可以证明三角形的三条高交于一点。
+
+\begin{enumerate}
+[（3）] 平面上四个不同的点$x,y,z,w$共圆当且仅当它们的交比
+\[
+[x,y,z,w]=\frac{x-y}{x-w}:\frac{z-y}{z-w}
+\]
+是实数。
+\end{enumerate}
+
+\subsection*{八　尺规作图与二次扩张}
+平面上的点看做复数后，尺规作图的含义和能做到的范围就可以通过复数阐述，这与二次扩张是密切相关的。历史上，尺规作图有三个著名的问题：三等分一个角；给了一个正方体，构造另一个正方体，其体积是原来正方体的两倍；化圆为方，即给了一个圆，构造一个正方形，其面积等于给定圆的面积。这里允许使用的工具是圆规和没有刻度的直尺。这些问题的答案都是否定的原因是尺规作图只涉及域的二次扩张，而前两个问题涉及三次扩张，最后一个问题的关键因素——圆周率是超越数。圆周率的超越性证明超出这里的范围，其他的问题我们作一个简要\textcircled{1}的说明。
+
+首先明确尺规作图的规则：
+\begin{enumerate}
+给定两个点作为最初的已构造点，
+如果$a,b$是已构造的点，那么连接这两点的直线是已构造的，以$a$为圆心，线段$ab$为半径的圆周是已构造的，
+已构造的两条直线的交点，已构造的两个圆周的交点，已构造的直线和已构造的圆周的交点都是已构造的。
+\end{enumerate}
+点、直线、圆周称为可构造的如果它们可以通过使用这些规则有限次后得到。注意直尺的作用仅是用于构造连接两点的直线和线段。
+
+从规则知连接初始的两个已构造点的直线$\ell$有无限多的已构造点。下图所示，对$\ell$上的任何已构造点$p$，可以作一条过这一点且垂直于$\ell$的直线。图6-4中的数字是指明直线或圆周的作图顺序。
+
+对已构造直线$k$和直线外的已构造点$p$，过点$p$且垂直于$k$的直线是可构造的（图6-5），过点$p$且平行于$k$的直线也是可构造的（图6-6）。
+
+\begin{center}
+图6-4
+\end{center}
+
+\begin{center}
+图6-5
+\end{center}
+
+\begin{center}
+图6-6
+\end{center}
+
+如果给定了一个长度，那么在已构造直线$k$和其上的已构造点$p$，可以构造有这个长度的线段，以$p$为一个端点（图6-7）。
+
+现在取平面上的直角坐标系，使得初始的两个点的坐标分别是$(0,0),\ (1,0)$，即对应的复数是0和1。称复数是可构造的如果相应的点是可构造的。两条可构造的直线的方程的系数如果在实数域的一个子域$F$中，那么它们的交点的坐标也在这个子域中。如果一条可构造直线的方程和一个可构造圆周的方程在实数域的一个子域$F$中，那么它们的交点的坐标在这个子域中或在这个子域的二次扩张中。于是可构造点的坐标在有理数域的若干次二次扩张后得到的域中，这个域不会含有理数的三次方根以及有理数的二次扩域中的数的三次方根。
+
+\begin{center}
+图6-7
+\end{center}
+
+倍立方问题的实质是构造2的立方根，但我们已经看到了2的立方根是不能通过尺规作图构造的。
+
+至于三等分角问题，我们考虑$60^{\circ}$角的三分之一，即$\theta=20^{\circ}=\pi/9$的可构造性。这等价于$\alpha=\cos\theta$的可构造性。由于
+\[
+2\alpha=(\cos\theta+\mathrm{i}\sin\theta)+(\cos(-\theta)+\mathrm{i}\sin(-\theta)),
+\]
+所以
+\[
+(2\alpha)^{3}=\cos3\theta+\mathrm{i}\sin3\theta+\cos(-3\theta)+\mathrm{i}\sin(-3\theta)
+            +3\bigl(\cos\theta+\mathrm{i}\sin\theta+\cos(-\theta)+\mathrm{i}\sin(-\theta)\bigr),
+\]
+\[
+8\alpha^{3}=1+6\alpha.
+\]
+所以$\alpha$不在有理数域的若干次二次扩张得到的域中，从而不是可构造的。于是三等分角不是尺规作图可以完成的。
+
+可以证明可构造数全体形成复数域的一个子域。而且，如果$a$是可构造的，那么$\sqrt{a}$也是可构造的。
+
+\begin{exercises}
+\section*{习题6.1}
+设$\varepsilon$是1的$n$次本原根。证明$\varepsilon^{k}$是1的$n$次本原根当且仅当$k$与$n$互素。找出1的所有24次本原单位根。
+证明二次域$\mathbb{Q}(\sqrt{d})$的自同构只有恒等映射和映射$f:\ a+b\sqrt{d}\mapsto a-b\sqrt{d}$。
+设$A$和$B$是$n$阶实方阵。证明：$\overline{\det(A+\mathrm{i}B)}=\det(A-\mathrm{i}B)$（横线表示复共轭）。
+设$A$和$B$是$n$阶实方阵，
+\[
+C=\begin{pmatrix}A&B\\-B&A\end{pmatrix}\in M_{2n}(\mathbb{R}).
+\]
+借助复数域上的初等变换证明
+\[
+\det C=|\det(A+\mathrm{i}B)|^{2}.
+\]
+设$C=(c_{kl})$是$n$阶复方阵，$Z=[z_{1},\dots,z_{n}]$是复未知数。那么齐次线性方程组$CZ=0$有非零解当且仅当$\det C=a+\mathrm{i}b=0$。这个条件等价于两个方程$a=0$和$b=0$，涉及$2n^{2}$个实数$a_{kl},b_{kl}$。另一方面，注意到$c_{kl}=a_{kl}+\mathrm{i}b_{kl}$和$z_{k}=x_{k}+\mathrm{i}y_{k}$，可知齐次线性方程组$CX=0$等价于一个含有$2n$个实未知数$x_{k},y_{k}$和$2n$个方程的齐次线性方程组。这时有非零解的条件是一个$2n$阶实方阵的行列式等于零，它是涉及$a_{kl},b_{kl}$的一个方程。这两个条件：有一个含两个方程，另一个仅含一个方程，为什么是一回事？（提示：利用习题3与4）
+证明
+\[
+\left|\begin{array}{ccccc}
+a_{0}&a_{1}&a_{2}&\dots&a_{n-1}\\
+a_{n-1}&a_{0}&a_{1}&\dots&a_{n-2}\\
+a_{n-2}&a_{n-1}&a_{0}&\dots&a_{n-3}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_{1}&a_{2}&a_{3}&\dots&a_{0}
+\end{array}\right|
+= \prod_{k=0}^{n-1}\bigl(a_{0}+\varepsilon^{k}a_{1}+\varepsilon^{2k}a_{2}+\cdots+\varepsilon^{(n-1)k}a_{n-1}\bigr),
+\]
+其中$\varepsilon$是1的$n$次本原根。
+\end{exercises}

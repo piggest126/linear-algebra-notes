@@ -1,0 +1,154 @@
+%% 5.4 域
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{域}
+
+\subsection*{一}
+
+比起整数环、方阵环等，有理数环和实数环有个显著的特点：每个非零元对于乘法都有逆，这一点对于有理数和实数都是非常有用的。这类环有很多独特深刻的性质，也有自身的理论和方法，所以专门有一个术语。
+
+\begin{definition}[5.39]
+一个有乘法单位元的环称为体（或斜域），如果环中的每个非零元都有乘法逆元。一个有乘法单位元的环称为域，如果这个环是交换的且环中的每个非零元都有乘法逆元。
+\end{definition}
+
+\begin{example}[5.40]
+有理数全体 $\mathbb{Q}$ 和实数全体 $\mathbb{R}$ 在通常的加法和乘法下是域，分别称为有理数域和实数域。
+\end{example}
+
+\begin{example}[5.41]
+最有名的体（斜域）应是四元数体 $\mathbb{H}$，它是四维的实向量空间，有一个基：$1, i, j, k$，从而 $\mathbb{H}$ 的元素都有形式 $a + bi + cj + dk$，$a,b,c,d\in \mathbb{R}$，乘法满足结合律，对加法有分配律，且
+\[
+i^2 = j^2 = k^2 = -1, \quad ij = -ji = k, \quad jk = -kj = i, \quad ki = -ik = j.
+\]
+\end{example}
+
+\begin{prop}[5.42]
+整数剩余类环 $\mathbb{Z}_m$ 是域当且仅当 $m$ 是素数。
+\end{prop}
+
+\begin{proof}
+首先注意 $\mathbb{Z}_{m}$ 是交换环。如果 $m$ 是合数，那么存在整数 $a,b$ 使得 $1<a,b<m$ 且 $m=ab$。于是，在 $\mathbb{Z}_{m}$ 中 $\bar{a}\neq\bar{0},\bar{b}\neq\bar{0}$，但 $\bar{a}\bar{b}=\overline{ab}=\bar{m}=\bar{0}$，所以 $\mathbb{Z}_{m}$ 不是域。
+
+假设 $m$ 是素数。对任意的数 $1\leqslant a\leqslant m-1$，有 $\gcd(a,m)=1$，所以存在整数 $x,y$ 使得 $ax+my=1$。于是
+\[
+\bar{a}\bar{x}=\overline{ax}=\overline{ax+my}=\bar{1}.
+\]
+从而此时 $\mathbb{Z}_{m}$ 是域。
+\end{proof}
+
+对带1的环 $R$，其乘法可逆元全体记作 $U(R)$，这是一个乘法群。如果 $p$ 是素数，那么 $U(\mathbb{Z}_p)=\{\overline{1},\overline{2},\dots,\overline{p-1}\}$。下面这个定理显示群论和域论对数论的益处。
+
+\begin{theorem}[5.43]（费马小定理）
+设 $a$ 是整数，$p$ 是素数。如果 $a$ 与 $p$ 互素（即 $\gcd(a,p)=1$），那么
+\[
+p\mid (a^{p-1}-1),\quad\text{即 } a^{p-1}\equiv 1 \pmod{p}.
+\]
+\end{theorem}
+
+\begin{proof}
+首先 $\overline{a}\in\mathbb{Z}_{p}$ 是非零的，所以可逆，从而 $\bar{a}U(\mathbb{Z}_{p})=U(\mathbb{Z}_{p})$。换句话说，有
+\[
+\{\bar{a}\cdot\bar{1},\bar{a}\cdot\bar{2},\dots,\bar{a}\cdot\overline{(p-1)}\}=\{\bar{1},\bar{2},\dots,\overline{p-1}\}.
+\]
+于是
+\[
+\prod_{k=1}^{p-1} (\bar{a}\bar{k}) = \prod_{k=1}^{p-1} \bar{k},\quad\text{即}\quad \bar{a}^{p-1}\prod_{k=1}^{p-1} \bar{k} = \prod_{k=1}^{p-1} \bar{k}.
+\]
+所以 $\overline{a}^{p-1}=\overline{1}$，即 $a^{p-1}\equiv 1\pmod{p}$。
+\end{proof}
+
+欧拉定理的证明类似。
+
+\subsection*{二 素域}
+
+设 $K$ 是域，$L$ 是 $K$ 的子集。称 $L$ 为 $K$ 的子域，如果 $L$ 是 $K$ 的加法子群，乘法子幺半群，且 $L$ 中非零元的逆都在 $L$ 中。此时 $K$ 也称为 $L$ 的扩域。
+
+例如，有理数域是实数域的子域。有理数域有很多有意思的扩域。常用的一个例子是：所有形如 $a+b\sqrt{2}$ ($a,b\in\mathbb{Q}$) 的数组成的集合是一个域，因为当 $a+b\sqrt{2}\neq0$ 时，
+\[
+\frac{1}{a+b\sqrt{2}}=\frac{a}{a^{2}-2b^{2}}-\frac{b}{a^{2}-2b^{2}}\sqrt{2},
+\]
+域的其他公理显然满足。这个域记作 $\mathbb{Q}(\sqrt{2})$，称为由 $\mathbb{Q}$ 添加 $\sqrt{2}$ 得到的扩域。类似地，对任意的素数 $p$，所有形如 $a+b\sqrt{p}$ ($a,b\in\mathbb{Q}$) 的数组成的集合是一个域，记作 $\mathbb{Q}(\sqrt{p})$。
+
+域 $L$ 称为域 $K$ 的真子域，如果 $L$ 是 $K$ 的子域但 $L\neq K$。称一个域为素域，如果它除自身外没有其他的子域。无疑，素域是最简单的域。两个域称为同构的，如果他们作为环是同构的。同构的域可以认为是一样的。
+
+\begin{theorem}[5.44]
+\begin{enumerate}
+有理数域和 $\mathbb{Z}_p$（$p$ 为素数）是素域；
+任一素域必同构于有理数域或某个有限域 $\mathbb{Z}_p$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 设 $L$ 是有理数域 $\mathbb{Q}$ 的子域。因为 $1\in L$，所以 $L$ 包含由 $1$ 生成的加法子群 $\mathbb{Z}=\langle 1\rangle$。由于 $L$ 是域，所以它包含非零整数 $n$ 的乘法逆 $n^{-1}$，也包含整数和整数逆的乘积，所以包含任意的有理数 $mn^{-1}$ ($n\neq0$)。我们已经看到 $L=\mathbb{Q}$，所以 $\mathbb{Q}$ 是素域。
+
+设 $p$ 是素数，$L$ 是域 $\mathbb{Z}_p$ 的子域。因为 $\bar{1}\in L$，所以 $L$ 包含由 $\bar{1}$ 生成的加法子群 $\mathbb{Z}_p=\langle\bar{1}\rangle$。所以 $L=\mathbb{Z}_p$，即 $\mathbb{Z}_p$ 是素域。
+
+(2) 设 $K$ 是素域。它的乘法单位元 $e$ 生成的加法子群 $H$ 由 $me$, $m\in\mathbb{Z}$ 构成。因为 $(me)\cdot(ne)=(mn)e$，所以 $H$ 是 $K$ 的子环。有两种情况：
+\begin{enumerate}
+[(i)] $H$ 是无限加法循环群；
+[(ii)] $H$ 是有限加法循环群。
+\end{enumerate}
+
+在情形 (i)，根据命题 5.23 的证明，映射 $\varphi: H\to\mathbb{Z}$, $ne\mapsto n$，是 $H$ 与整数加法群 $(\mathbb{Z},+)$ 之间的同构。由于 $\varphi((me)\cdot(ne))=mn=\varphi(me)\varphi(ne)$，映射 $\varphi$ 实际上是环同构。设 $m,n$ 为整数，$s,t$ 为非零整数，那么有
+\[
+me\cdot(se)^{-1}+ne\cdot(te)^{-1}=(mte+nse)\cdot(ste)^{-1},
+\]
+\[
+(me\cdot(se)^{-1})(ne\cdot(te)^{-1})=mne\cdot(ste)^{-1},\qquad (se\cdot(te)^{-1})^{-1}=te\cdot(se)^{-1}.
+\]
+所以
+\[
+K=\left\{me\cdot(se)^{-1}\mid m,s\in\mathbb{Z},\,s\neq0\right\}.
+\]
+从而映射 $\varphi: H\to\mathbb{Z}$ 可以扩张成映射
+\[
+\varphi': K\to\mathbb{Q},\qquad me\cdot(se)^{-1}\mapsto ms^{-1},\quad m,s\in\mathbb{Z},\,s\neq0.
+\]
+这是一个域同构。
+
+在情形 (ii)，必有某个正整数 $m$ 使得 $me=0$。假设 $p$ 是使得 $pe=0$ 的最小的正整数，那么 $p$ 是素数。否则 $p=ab,1<a,b<p$。于是 $ae\neq0,be\neq0$，但 $ae\cdot be=(ab)e=pe=0$，这与 $K$ 没有非平凡的零因子矛盾。于是
+\[
+H=\{0,e,2e,\dots,(p-1)e\}.
+\]
+对整数 $1\leqslant m\leqslant p-1$，可以找到整数 $s,t$ 使得 $sm+tp=1$，从而 $(me)^{-1}=se\in H$。所以 $K=H$。而且下面的映射
+\[
+\psi: K\to\mathbb{Z}_p,\quad me\mapsto\bar{m},\quad\forall m\in\mathbb{Z}
+\]
+是域同构。
+\end{proof}
+
+\subsection*{三 域的特征}
+
+假设 $K$ 是域，$e$ 是乘法单位元。在定理 5.44 的证明中我们看到有以下两种情况出现：
+\begin{enumerate}
+对任意非零的整数 $m$，有 $me\neq0$，此时 $K$ 所含的素域与有理数域同构；
+存在素数 $p$ 使得 $pe=0$，此时 $K$ 所含的素域与 $\mathbb{Z}_p$ 同构。而且，对于任意的 $a\in K$，有 $pa=p(ea)=pe\cdot a=0$。
+\end{enumerate}
+
+在第一种情况，称域 $K$ 的特征为 $0$，记作 $\operatorname{char}K=0$；在第二种情况，称域 $K$ 的特征为 $p$，记作 $\operatorname{char}K=p$。
+
+在同构的意义下，任何特征为 $0$ 的域都是有理数域的扩域，任何特征为 $p$ 的域都是 $\mathbb{Z}_p$ 的扩域。
+
+\subsection*{四 任意域上的线性方程组}
+
+前面几章在讨论实数域上的线性方程组、矩阵、行列式时，对涉及的实数仅用到它们的加法和乘法运算，以及运算的交换性和每个非零数有乘法逆。实数的这些运算和性质对任一个域都是成立的。所以前面的讨论可以在任意域上进行并有相应的结论。也就是说，对任意域，其上的线性方程组有高斯消元法，有行列式理论（虽然体积的背景没有了，但定义 4.2 和有关的结论适用）、矩阵的秩、方阵的可逆性判定、克拉默法则等。
+
+任意域上的数学内容是丰富的，比如有限域 $P$ 上的一般线性群 $GL_{n}(P)$ 是一个特别有意思的有限群，它还有一些很有意思的子群如正交群 $O_{n}(P)$，辛群 $Sp_{2m}(P)$（如果 $n=2m$）等。又如有限域在编码理论有广泛的应用。至于任意域上的代数几何则是我们现在还不能提及的。
+
+对任意有单位元的环 $R$，都可以定义矩阵的加法和乘法、行列式。也有一般线性群 $GL_{n}(R)$（环 $R$ 上可逆的 $n$ 阶方阵全体）和特殊线性群 $SL_{n}(R)$（环 $R$ 上行列式值为乘法单位元的 $n$ 阶方阵）。对整数环，这两个群与数论联系密切。
+
+由于整数环到任意的域都有同态，所以整系数的方程可以看做任意域上的方程，只要把整数看做任意域的元素并注意在特征 $p$ 的域上，整数 $ap+b$ 和 $b$ 是相同的。根据域的不同，整系数方程的解有不同的形态。例如方程 $x^{2}+1=0$ 在实数域内无解，但在域 $\mathbb{Z}_5$ 内，$2$ 和 $3$ 都是方程 $x^{2}+1=0$ 的解。
+
+\begin{exercises}
+域 $\mathbb{Q}(\sqrt{2})$ 和 $\mathbb{Q}(\sqrt{3})$ 是否同构？
+证明有限整环是域。
+设域 $F$ 的特征为素数 $p$。证明对于任意的 $a,b\in F$ 和正整数 $m$，有
+\[
+(a+b)^{p^{m}}=a^{p^{m}}+b^{p^{m}}.
+\]
+（提示：对 $m$ 作归纳法）。
+证明含有 $5$ 个元素的环或同构于 $\mathbb{Z}_{5}$，或是带有零乘法的环。
+证明矩阵 $\begin{pmatrix}a & b\\ -b & a\end{pmatrix}$，其中 $a,b\in\mathbb{Z}_3$，构成一个 $9$ 元域，且这个域的乘法群是 $8$ 阶循环群。
+设 $p$ 是奇素数。证明 $\mathbb{Z}_{p}$ 中的非零元有一半是平方元（即是 $\mathbb{Z}_{p}$ 中某个元素的平方），且如果 $a$ 和 $b$ 不是平方元，则 $ab$ 是平方元。
+证明：自然同态 $\mathbb{Z}\to\mathbb{Z}_p$ 诱导的群同态 $SL_{2}(\mathbb{Z})\to SL_{2}(\mathbb{Z}_p)$ 是满同态，其中 $p$ 是素数。
+\end{exercises}

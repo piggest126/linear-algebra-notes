@@ -1,0 +1,15 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+build/
+pipeline_checkpoint/
+_fix*.py
+_audit.py
+_check_ch.py
+_truncate.py

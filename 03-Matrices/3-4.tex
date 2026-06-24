@@ -1,0 +1,115 @@
+%% 3.4 方阵
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+(2) 联合使用初等行变换和初等列变换可以把矩阵化成如下形式
+
+\[
+A = \left( \begin{array}{cccccccc}
+\tilde{a}_{11} & 0 & 0 & \dots & 0 & 0 & \dots & 0 \\
+0 & \tilde{a}_{22} & 0 & \dots & 0 & 0 & \dots & 0 \\
+0 & 0 & \tilde{a}_{33} & \dots & 0 & 0 & \dots & 0 \\
+\vdots & \vdots & \vdots & & \vdots & \vdots & & \vdots \\
+0 & 0 & 0 & \dots & \tilde{a}_{rr} & 0 & \dots & 0 \\
+0 & 0 & 0 & \dots & 0 & 0 & \dots & 0 \\
+\vdots & \vdots & \vdots & & \vdots & \vdots & & \vdots \\
+0 & 0 & 0 & \dots & 0 & 0 & \dots & 0
+\end{array} \right)
+\]
+
+其中 $\tilde{a}_{11}\tilde{a}_{22}\dots\tilde{a}_{rr}\neq 0$，$r$ 就是矩阵的秩。
+
+2. 计算下列矩阵的秩
+
+(1)
+
+\[
+\left( \begin{array}{ccccc}
+2 & 5 & 6 & -1 & 1 \\
+-4 & 3 & 5 & 2 & 0 \\
+3 & 2 & 7 & 1 & 8
+\end{array} \right);
+\]
+
+(2)
+
+\[
+\left( \begin{array}{ccccc}
+8 & -4 & 5 & 5 & 9 \\
+1 & -3 & -5 & 0 & 7 \\
+7 & -5 & 1 & 4 & 1 \\
+3 & -1 & 3 & 2 & 5
+\end{array} \right);
+\]
+
+(3)
+
+\[
+\left( \begin{array}{cccccccc}
+1 & 1 & 0 & 0 & \dots & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 & \dots & 0 & 0 & 0 \\
+\vdots & \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\
+0 & 0 & 0 & 0 & \dots & 0 & 1 & 1 \\
+1 & 0 & 0 & 0 & \dots & 0 & 0 & 1
+\end{array} \right);
+\]
+
+(4)
+
+\[
+\left( \begin{array}{cccc}
+1 & x & -1 & 2 \\
+2 & -1 & x & 5 \\
+1 & 10 & -6 & 1
+\end{array} \right)
+\]
+
+(5)
+
+\[
+\left( \begin{array}{ccccccc}
+x & 1 & 2 & 3 & \dots & n-1 & 1 \\
+1 & x & 2 & 3 & \dots & n-1 & 1 \\
+1 & 2 & x & 3 & \dots & n-1 & 1 \\
+\vdots & \vdots & \vdots & \vdots & & \vdots & \vdots \\
+1 & 2 & 3 & 4 & \dots & x & 1 \\
+1 & 2 & 3 & 4 & \dots & n & 1
+\end{array} \right)
+\]
+
+（$x$ 是变量）.
+
+3. 证明若 $a_{0}\neq 0$，则方阵
+
+\[
+\left( \begin{array}{cccccccc}
+a_{0} & 0 & 0 & \dots & 0 & 0 & 0 \\
+a_{1} & 0 & 0 & \dots & 0 & 0 & 1 \\
+a_{2} & 0 & 0 & \dots & 0 & 1 & 0 \\
+\vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\
+a_{n-1} & 0 & 1 & \dots & 0 & 0 & 0 \\
+a_{n} & 1 & 0 & \dots & 0 & 0 & 0
+\end{array} \right)
+\]
+
+的秩为 $n+1$.
+
+4. 本题给出矩阵行秩等于列秩的另一个证明，不用初等变换。设 $m \times n$ 矩阵 $A = (a_{ij})$ 的行秩为 $r$，列秩为 $s$。取 $A$ 的 $r$ 个线性无关的行向量 $\mathcal{A}_{i1}, \mathcal{A}_{i2}, \dots, \mathcal{A}_{i_r}$。这 $r$ 个行向量形成一个 $r \times n$ 矩阵 $\tilde{A}$。设 $\tilde{A}$ 的列秩为 $t$，$\tilde{A}^{j1}, \tilde{A}^{j2}, \dots, \tilde{A}^{jt}$ 是 $\tilde{A}$ 的列向量的极大线性无关组。证明：
+
+(1) $t \leqslant r.$
+
+(2) 矩阵 $A$ 的任何一个列向量 $\mathcal{A}^j$ 都是列向量 $\mathcal{A}^{j1}, \mathcal{A}^{j2}, \dots, \mathcal{A}^{jt}$ 的线性组合，从而 $s \leqslant t \leqslant r$，即列秩不超过行秩（提示：利用 $A$ 的任一行向量都是 $\mathcal{A}_{i1}, \mathcal{A}_{i2}, \dots, \mathcal{A}_{ir}$ 的线性组合）。
+
+(3) 对 $n\times m$ 矩阵
+
+\[
+^{t}A = \left( \begin{array}{cccc}
+a_{11} & a_{21} & \dots & a_{m1} \\
+a_{12} & a_{22} & \dots & a_{m2} \\
+\vdots & \vdots & & \vdots \\
+a_{1n} & a_{2n} & \dots & a_{mn}
+\end{array} \right),
+\]
+
+有 $r_{c}(^{t}A) = r_{r}(A)$，$r_{r}(^{t}A) = r_{c}(A).$
+
+结合 (2) 与 (3) 便知 $s \leqslant r$，$r \leqslant s$，所以 $r = s$.

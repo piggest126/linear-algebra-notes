@@ -1,0 +1,375 @@
+%% 4.2 行列式的进一步性质
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section*{4.2 行列式的进一步性质}
+
+\subsection*{一、行列式按一行或一列的元素展开}
+
+\begin{definition}[4.9]
+矩阵 $A = (a_{ij})$ 去掉第 $i$ 行和第 $j$ 列得到的矩阵的行列式记作 $M_{ij}$，称为矩阵 $A$ 的元素 $a_{ij}$ 的余子式。数值 $A_{ij} = (-1)^{i+j}M_{ij}$ 称为元素 $a_{ij}$ 的代数余子式。
+\end{definition}
+
+\begin{theorem}[4.10]
+设 $A = (a_{ij})\in M_n(\mathbb{R})$，则有
+\[
+\det A = a_{i1}A_{i1} + a_{i2}A_{i2} + \dots + a_{in}A_{in} = \sum_{j=1}^{n} (-1)^{i+j} a_{ij} M_{ij},
+\]
+（行列式按照第 $i$ 行的元素展开）。
+\[
+\det A = a_{1j}A_{1j} + a_{2j}A_{2j} + \dots + a_{nj}A_{nj} = \sum_{i=1}^{n} (-1)^{i+j} a_{ij} M_{ij},
+\]
+（行列式按照第 $j$ 列的元素展开）。
+\end{theorem}
+
+\begin{proof}
+我们有 $\mathcal{A}_{i}=a_{i1}E_{1}+a_{i2}E_{2}+\dots+a_{in}E_{n}=\left(a_{i1},\dots,a_{in}\right)$。根据性质 (D1) 得
+\[
+\begin{array}{l}
+\det A = a_{i1} \left| \begin{array}{cccc}
+a_{11} & a_{12} & \dots & a_{1n} \\
+\vdots & \vdots & \ddots & \vdots \\
+1 & 0 & \dots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{n1} & a_{n2} & \dots & a_{nn}
+\end{array} \right| + a_{i2} \left| \begin{array}{cccc}
+a_{11} & a_{12} & \dots & a_{1n} \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 1 & \dots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{n1} & a_{n2} & \dots & a_{nn}
+\end{array} \right| \\
++ \dots + a_{in} \left| \begin{array}{cccc}
+a_{11} & \dots & a_{1,n-1} & a_{1n} \\
+\vdots & \ddots & \vdots & \vdots \\
+0 & \dots & 0 & 1 \\
+\vdots & \ddots & \vdots \\
+a_{n1} & \dots & a_{n,n-1} & a_{nn}
+\end{array} \right| .
+\end{array}
+\]
+利用推论4.7知等式右边第 $j$ 项为 $a_{ij}A_{ij}$，于是定理的第一个等式得证。第二个等式的证明是类似的，也可以对第一个等式运用定理4.3得到。
+\end{proof}
+
+\begin{proposition}[4.11]
+设 $A=(a_{ij})\in M_n(\mathbb{R})$，则有
+\[
+a_{i1}A_{j1} + a_{i2}A_{j2} + \dots + a_{in}A_{jn} = \delta_{ij}\det A,
+\]
+\[
+a_{1i}A_{1j} + a_{2i}A_{2j} + \dots + a_{ni}A_{nj} = \delta_{ij}\det A.
+\end{proposition}
+
+\begin{proof}
+上面两个等式中如果 $i=j$，结论就是定理4.10。现设 $i\neq j$。根据定理4.10，等式4.6的左边就是把矩阵 $A$ 的第 $j$ 行换成第 $i$ 行得到的矩阵的行列式，即为
+\[
+\begin{vmatrix}
+a_{11} & \dots & a_{1n} \\
+\vdots & \ddots & \vdots \\
+a_{i1} & \dots & a_{in} \\
+\vdots & \ddots & \vdots \\
+a_{i1} & \dots & a_{in} \\
+\vdots & \ddots & \vdots \\
+a_{n1} & \dots & a_{nn}
+\end{vmatrix}.
+\]
+根据性质 (D2)，上面的行列式值为0。等式（4.6）得证。另一个等式的证明是类似的。
+\end{proof}
+
+\subsection*{二、准三角方阵的行列式}
+
+\begin{proposition}[4.12]
+假设 $A$ 具有式（4.8）的形式，那么
+\[
+\det A = \det A_{11} \cdot \det A_{22} \cdots \det A_{kk}.
+\end{proposition}
+
+\begin{proof}
+由归纳法，仅需对 $k=2$ 的情形证明命题。假设 $A_{11}$ 是 $r$ 阶方阵，$A_{22}$ 是 $s$ 阶方阵。固定 $A_{12}, A_{22}$，就可以把 $\det A$ 看做 $A_{11}\in M_r(\mathbb{R})$ 的函数，记作 $f(A_{11})$。显然 $f(A_{11})$ 是矩阵 $A_{11}$ 的列向量的多重线性函数，且有斜对称性，所以是 $M_r(\mathbb{R})$ 上的广义行列式函数。根据定理4.8有
+\[
+f(A_{11}) = \det A_{11} \cdot f(I_r),
+\]
+其中 $I_r$ 是 $r$ 阶单位矩阵。注意
+\[
+f(I_r) = \det\begin{pmatrix} I_r & A_{12} \\ 0 & A_{22} \end{pmatrix}.
+\]
+对上式右端的行列式的左边 $r$ 列，从左往右依次运用行列式的列展开公式（4.5）知 $f(I_r)=\det A_{22}$。命题得证。
+\end{proof}
+
+\subsection*{三、行列式函数与矩阵乘法是相容的}
+
+\begin{theorem}[4.13]
+设 $A,B$ 是 $n$ 阶方阵，那么
+\[
+\det(AB) = \det A \cdot \det B.
+\end{theorem}
+
+\begin{proof}
+如果 $A$ 的秩小于 $n$，那么 $AB$ 的秩也小于 $n$，根据性质（D2），此时它们的行列式均为0。以下假设 $A$ 的秩为 $n$。那么 $A$ 可逆，从而是某些初等矩阵 $P_1,P_2,\dots,P_k$ 的乘积。如果 $k=1$，那么 $A$ 是初等矩阵，由性质（D1）、（D2）和（D2'）知此时 $\det(AB)=\det A\cdot\det B$。对 $k$ 做归纳法，知如果 $A$ 的秩为 $n$，总有 $\det(AB)=\det A\cdot\det B$。
+\end{proof}
+
+\begin{remark}
+也可以像命题4.11的证明那样，利用广义行列式函数证明该定理。那就是首先固定 $B$，把 $\det(AB)$ 看做 $A$ 的行向量的函数，它具有广义行列式函数的性质，从而 $\det(AB)=\det A\cdot\det(EB)=\det A\cdot\det B$。
+\end{remark}
+
+\subsection*{四、例子}
+
+\begin{example}[4.14]
+计算 $n$ 阶行列式
+\[
+A_n = \begin{vmatrix}
+\lambda & -1 & 0 & \dots & 0 & 0\\
+0 & \lambda & -1 & \dots & 0 & 0\\
+0 & 0 & \lambda & \dots & 0 & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots & \vdots\\
+0 & 0 & 0 & \dots & \lambda & -1\\
+-1 & 0 & 0 & \dots & 0 & \lambda
+\end{vmatrix}.
+\]
+解 将行列式按第一列展开即可看出 $A_n = \lambda^n - 1$。
+\end{example}
+
+\begin{example}[4.15]
+计算范德蒙德行列式
+\[
+\Delta_n = \Delta_n(x_1,x_2,\dots,x_n)=
+\begin{vmatrix}
+1 & 1 & \dots & 1 \\
+x_1 & x_2 & \dots & x_n \\
+x_1^2 & x_2^2 & \dots & x_n^2 \\
+\vdots & \vdots & \ddots & \vdots \\
+x_1^{n-1} & x_2^{n-1} & \dots & x_n^{n-1}
+\end{vmatrix}.
+\]
+解 依次把行列式的第 $n-1$ 行的 $-x_1$ 倍加到第 $n$ 行，第 $n-2$ 行的 $-x_1$ 倍加到第 $n-1$ 行，…，第1行的 $-x_1$ 倍加到第2行，根据行列式性质（D5）知
+\[
+\Delta_n = \begin{vmatrix}
+1 & 1 & \dots & 1 \\
+0 & x_2-x_1 & \dots & x_n-x_1 \\
+0 & x_2^2-x_2x_1 & \dots & x_n^2-x_nx_1 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & x_2^{n-1}-x_2^{n-2}x_1 & \dots & x_n^{n-1}-x_n^{n-2}x_1
+\end{vmatrix}.
+\]
+按第一列展开后，根据性质（D6），把得到的 $n-1$ 阶行列式的每一列的公因子都提出来（第 $i$ 列的公因子是 $x_{i+1}-x_1$），得
+\[
+\begin{aligned}
+\Delta_n &= (x_2-x_1)(x_3-x_1)\cdots(x_n-x_1)
+\begin{vmatrix}
+1 & 1 & \dots & 1 \\
+x_2 & x_3 & \dots & x_n \\
+x_2^2 & x_3^2 & \dots & x_n^2 \\
+\vdots & \vdots & \ddots & \vdots \\
+x_2^{n-2} & x_3^{n-2} & \dots & x_n^{n-2}
+\end{vmatrix} \\
+&= (x_2-x_1)(x_3-x_1)\cdots(x_n-x_1)\Delta_{n-1}(x_2,x_3,\dots,x_n).
+\end{aligned}
+\]
+利用这个递推公式，注意 $\Delta_2(x_{n-1},x_n)=x_n-x_{n-1}$，对 $n$ 用归纳法，得到
+\[
+\Delta_n = \Delta_n(x_1,x_2,\dots,x_n) = \prod_{1\le i<j\le n}(x_j-x_i).
+\]
+范德蒙德行列式的值是斜对称函数，在2.3节中被用于证明置换的符号不依赖对换分解。
+\end{example}
+
+\begin{example}[4.16]
+命 $p_k = x_1^k+x_2^k+\cdots+x_n^k$。计算行列式
+\[
+D_n = D_n(x_1,x_2,\dots,x_n)=
+\begin{vmatrix}
+n & p_1 & p_2 & \dots & p_{n-1} \\
+p_1 & p_2 & p_3 & \dots & p_n \\
+p_2 & p_3 & p_4 & \dots & p_{n+1} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+p_{n-1} & p_n & p_{n+1} & \dots & p_{2n-2}
+\end{vmatrix}.
+\]
+解 易见 $D_n = \Delta_n \cdot {}^t\Delta_n$，其中 ${}^t\Delta_n$ 是范德蒙德行列式 $\Delta_n$ 的转置（行列式 $\det{}^t A$ 称为行列式 $\det A$ 的转置）。由于转置不改变方阵的行列式的值，并且对任意的同阶方阵 $A$ 和 $B$，有 $\det(AB)=\det A\cdot\det B$，所以
+\[
+D_n = \Delta_n^2 = \prod_{1\le i<j\le n}(x_j-x_i)^2.
+\end{example}
+
+\subsection*{习题 4.2}
+
+1. 整数1653，2581，3451，4582可以被29整除。利用行列式的性质（而非计算行列式值）证明下面的四阶行列式值被29整除。
+\[
+\begin{vmatrix}
+1 & 6 & 5 & 3 \\
+2 & 5 & 8 & 1 \\
+3 & 4 & 5 & 1 \\
+4 & 5 & 8 & 2
+\end{vmatrix}.
+\]
+
+2. 不展开行列式而证明下列等式。
+\begin{enumerate}
+[(1)] \[
+\begin{vmatrix}
+1 & a & bc \\
+1 & b & ca \\
+1 & c & ab
+\end{vmatrix} = (b-a)(c-a)(c-b).
+\]
+[(2)] \[
+\begin{vmatrix}
+1 & a & bc \\
+1 & b & ca \\
+1 & c & ab
+\end{vmatrix} = \begin{vmatrix}
+1 & a & a^2 \\
+1 & b & b^2 \\
+1 & c & c^2
+\end{vmatrix}.
+\]
+[(3)] \[
+\begin{vmatrix}
+1 & a^2 & a^3 \\
+1 & b^2 & b^3 \\
+1 & c^2 & c^3
+\end{vmatrix} = (ab+bc+ca)\begin{vmatrix}
+1 & a & a^2 \\
+1 & b & b^2 \\
+1 & c & c^2
+\end{vmatrix}.
+\]
+\end{enumerate}
+
+3. 解方程。
+\[
+\begin{vmatrix}
+1 & 1 & 1 & \dots & 1 \\
+1 & 1-x & 1 & \dots & 1 \\
+1 & 1 & 2-x & \dots & 1 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & 1 & 1 & \dots & n-x
+\end{vmatrix} = 0.
+\]
+
+4. 按第二列展开计算行列式。
+\[
+\begin{vmatrix}
+5 & a & 2 & -1 \\
+4 & b & 4 & -3 \\
+2 & c & 3 & -2 \\
+4 & d & 5 & -4
+\end{vmatrix}.
+\]
+
+5. 本题给出定理4.13另一个证明。设 $A$ 和 $B$ 分别是 $r$ 阶和 $s$ 阶方阵，$I_r$ 和 $I_s$ 是 $r$ 阶和 $s$ 阶单位矩阵，$C$ 是 $r\times s$ 矩阵。证明
+\begin{enumerate}
+[(1)] $\det\begin{pmatrix} C & I_r \\ I_s & 0 \end{pmatrix}=(-1)^{rs}.$
+[(2)] \[
+\begin{pmatrix} I_r & 0 \\ 0 & B \end{pmatrix}
+\begin{pmatrix} C & I_r \\ I_s & 0 \end{pmatrix}
+\begin{pmatrix} I_s & 0 \\ 0 & A \end{pmatrix}
+= \begin{pmatrix} C & A \\ B & 0 \end{pmatrix}.
+\]
+[(4)] 假设 $r=s$，则
+\[
+\begin{pmatrix} I_r & -B \\ A & 0 \end{pmatrix}
+\begin{pmatrix} I_r & B \\ 0 & I_r \end{pmatrix}
+= \begin{pmatrix} I_r & 0 \\ A & AB \end{pmatrix}.
+\]
+[(5)] 假设 $r=s$，则有 $\det(AB)=\det A\cdot\det B$。
+\end{enumerate}
+
+6. 设 $A$ 和 $B$ 是 $n$ 阶方阵，证明：
+\[
+\det\begin{pmatrix} A & B \\ B & A \end{pmatrix} = \det(A+B)\cdot\det(A-B).
+\]
+
+7. 设 $X$ 和 $Y$ 分别是 $n\times k$ 矩阵和 $k\times n$ 矩阵，$I_r$ 是 $r$ 阶单位矩阵。证明：
+\[
+\det(I_n+XY)=\det(I_k+YX).
+\]
+
+8. 借助初等变换计算行列式。
+\begin{enumerate}
+[(1)] \[
+\begin{vmatrix}
+1 & -1 & 1 & -2 \\
+1 & 3 & 1 & -1 \\
+-1 & -1 & 4 & 3 \\
+-3 & 0 & -8 & -13
+\end{vmatrix},
+\]
+[(2)] \[
+\begin{vmatrix}
+24 & 11 & 13 & 17 & 19 \\
+51 & 13 & 32 & 40 & 46 \\
+61 & 11 & 14 & 50 & 56 \\
+62 & 20 & 7 & 13 & 52 \\
+80 & 24 & 45 & 57 & 70
+\end{vmatrix}.
+\]
+\end{enumerate}
+
+9. 命
+\[
+A_n = \begin{vmatrix}
+a_1 & 1 & 0 & 0 & \dots & 0 & 0 & 0 \\
+-1 & a_2 & 1 & 0 & \dots & 0 & 0 & 0 \\
+0 & -1 & a_3 & 1 & \dots & 0 & 0 & 0 \\
+\vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+0 & 0 & 0 & 0 & \dots & a_{n-2} & 1 & 0 \\
+0 & 0 & 0 & 0 & \dots & -1 & a_{n-1} & 1 \\
+0 & 0 & 0 & 0 & \dots & 0 & -1 & a_n
+\end{vmatrix}.
+\]
+证明：$A_n = a_nA_{n-1}+A_{n-2}$。当 $a_1=a_2=\dots=a_n=1$ 时，求出 $A_n$。
+
+10. 证明 $n$ 阶行列式
+\[
+\begin{vmatrix}
+2 & -1 & 0 & 0 & \dots & 0 & 0 & 0 \\
+-1 & 2 & -1 & 0 & \dots & 0 & 0 & 0 \\
+0 & -1 & 2 & -1 & \dots & 0 & 0 & 0 \\
+\vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+0 & 0 & 0 & 0 & \dots & -1 & 2 & -1 \\
+0 & 0 & 0 & 0 & \dots & 0 & -1 & 2
+\end{vmatrix}
+\]
+的值为 $n+1$。
+
+11. 计算行列式的值。
+\begin{enumerate}
+[(1)] \[
+\begin{vmatrix}
+1 & 2 & 3 & \dots & n-1 & n \\
+-1 & 0 & 3 & \dots & n-1 & n \\
+-1 & -2 & 0 & \dots & n-1 & n \\
+\vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+-1 & -2 & -3 & \dots & 0 & n \\
+-1 & -2 & -3 & \dots & -n+1 & 0
+\end{vmatrix};
+\]
+[(2)] \[
+\begin{vmatrix}
+1+a_1+b_1 & a_1+b_2 & \dots & a_1+b_n \\
+a_2+b_1 & 1+a_2+b_2 & \dots & a_2+b_n \\
+\vdots & \vdots & \ddots & \vdots \\
+a_n+b_1 & a_n+b_2 & \dots & 1+a_n+b_n
+\end{vmatrix}.
+\]
+\end{enumerate}
+
+12. 利用方阵乘积的行列式公式计算行列式。
+\begin{enumerate}
+[(1)] 通过矩阵的平方求其行列式：
+\[
+\begin{pmatrix}
+a & b & c & d \\
+-b & a & d & -c \\
+-c & -d & a & b \\
+-d & c & -b & a
+\end{pmatrix};
+\]
+[(2)] 通过分解方阵求其行列式：
+\[
+\begin{pmatrix}
+\cos(\alpha_1-\beta_1) & \cos(\alpha_1-\beta_2) & \dots & \cos(\alpha_1-\beta_n) \\
+\cos(\alpha_2-\beta_1) & \cos(\alpha_2-\beta_2) & \dots & \cos(\alpha_2-\beta_n) \\
+\vdots & \vdots & \ddots & \vdots \\
+\cos(\alpha_n-\beta_1) & \cos(\alpha_n-\beta_2) & \dots & \cos(\alpha_n-\beta_n)
+\end{pmatrix}.
+\]
+\end{enumerate}

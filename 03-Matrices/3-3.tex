@@ -1,0 +1,931 @@
+%% 3.3 线性映射与矩阵的运算
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\\subsection{习题 3.3}
+
+1. 下面的映射哪些是线性映射？
+
+(1) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{2}, a_{3}, \dots , a_{n}, a_{1} ];
+\]
+
+(2) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{1}, a_{1}a_{2}, \dots , a_{1}a_{2}\dots a_{n-1}, a_{1}a_{2}\dots a_{n} ];
+\]
+
+(3) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{1}, a_{1}+a_{2}, \dots , a_{1}+a_{2}+\dots +a_{n-1}, a_{1}+a_{2}+\dots +a_{n} ].
+\]
+
+2. 计算.
+
+(1) 
+
+\[
+\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}
+\]
+
+(2) 
+
+\[
+\begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix} \cdot \begin{pmatrix} \cos\beta & -\sin\beta \\ \sin\beta & \cos\beta \end{pmatrix};
+\]
+
+(3) 
+
+\[
+\begin{pmatrix} 2 & -1 & 3 & 0 \\ 1 & -2 & 3 & 1 \\ 2 & 3 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 & -2 \\ 3 & 1 & 2 \\ 5 & -1 & -3 \\ 2 & 1 & 3 \end{pmatrix} + \begin{pmatrix} 4 & 0 & -3 \\ 0 & 2 & -5 \\ 4 & -1 & -7 \end{pmatrix};
+\]
+
+(4) $\begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}^k$ ，其中 $k$ 是任意正整数；
+
+(5) 
+
+\[
+\begin{pmatrix} 0 & 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 0 & 1 & 0 \\ 0 & 0 & 0 & \dots & 0 & 0 & 1 \\ 0 & 0 & 0 & \dots & 0 & 0 & 0 \end{pmatrix}^{\prime}
+\]
+
+(6) 
+
+\[
+\begin{pmatrix} 0 & 0 & 0 & \dots & 0 & 0 & 1 \\ 1 & 0 & 0 & \dots & 0 & 0 & 0 \\ 0 & 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 1 & 0 & 0 \\ 0 & 0 & 0 & \dots & 0 & 1 & 0 \end{pmatrix}
+\]
+
+，其中 n 是该矩阵的阶数.
+
+（这个矩阵对应到 $ S_{n} $中的循环（ $ n n-1\cdots 321) $）.
+
+3. 设 A和 B是 $ m\times n $矩阵.证明：
+
+\[
+\operatorname{rank} (A + B) \leqslant \operatorname{rank} A + \operatorname{rank} B.
+\]
+
+4. 对任意的 $ m\times s $矩阵 A和 $ s\times n $矩阵 B，证明：
+
+\[
+\operatorname{rank} A + \operatorname{rank} B - s \leqslant \operatorname{rank} (A B).
+\]
+
+5. 证明：如果三个 $n$ 阶方阵的乘积为0，那么它们的秩的和不超过 $2n$
+
+6. 证明：如果 $ m\times n $矩阵 A的秩为1，则存在高为 m的列向量（ $ m\times 1 $矩阵）B和长为 n的行向量（ $ 1\times n $矩阵）C使得 $ A=BC. $
+
+7. 证明小节六中的矩阵加法和乘法的分块计算的正确性.
+
+8. 设 $A$ 是 $m \times n$ 矩阵，$T$ 是 $s \times m$ 矩阵，$S$ 是 $n \times t$ 矩阵。利用矩阵的分块乘法证明：TA的行向量都是 $A$ 的行向量的线性组合，AS的列向量都是 $A$ 的列向量的线性组合。由此得到定理3.22的证明的一个简单表述。
+
+\\section{线性映射与矩阵的运算}
+
+向量空间 $\mathbb{R}^n$ 和 $\mathbb{R}^m$ 之间一类特殊的映射——线性映射和矩阵有着密不可分的联系。利用这个联系可以自然地定义矩阵的乘法，矩阵的加法定义是容易的。这个联系和矩阵的这些运算对于矩阵的深入讨论和更广泛的应用是必不可少的。
+
+一 线性映射 向量空间有加法和纯量乘法，向量空间之间的线性映射就是保持这些运算的映射.
+
+定义3.15 一个映射 $ \varphi: \mathbb{R}^{n}\rightarrow \mathbb{R}^{m} $如果满足条件
+
+(1) $ \varphi(x+y)=\varphi(x)+\varphi(y),\forall x,y\in\mathbb{R}^{n}; $
+
+(2) $ \varphi(\lambda x)=\lambda \varphi(x),\forall \lambda \in \mathbb{R}, x\in \mathbb{R}^{n}, $
+
+则称 $ \varphi $是（从 $ \mathbb{R}^{n} $到 $ \mathbb{R}^{m} $的)线性映射.
+
+例3.16 把 $\mathbb{R}^n$ 和 $\mathbb{R}^m$ 分别看做高为 $n$ 和高为 $m$ 的列向量空间. 设 $A = (a_{ij})$ 是 $m \times n$ 矩阵, 其列向量 $\mathcal{A}^1, \mathcal{A}^2, \dots, \mathcal{A}^n$ 则是 $\mathbb{R}^m$ 中的元素. 从而对 $X = [x_1, x_2, \dots, x_n] \in \mathbb{R}^n$, 线性组合
+
+\[
+\varphi_{A}(X) = x_{1} \mathcal{A}^{1} + x_{2} \mathcal{A}^{2} + \dots + x_{n} \mathcal{A}^{n}
+\]
+
+是 $ \mathbb{R}^{m} $中的元素.这样就定义了一个映射
+
+\[
+\varphi_{A}: \mathbb{R}^{n} \rightarrow \mathbb{R}^{m}, \quad X \mapsto \varphi_{A}(X).
+\]
+
+这个映射是线性的.实际上，如果 $Y = [y_{1},y_{2},\dots ,y_{n}]$ 是 $\mathbb{R}^n$ 的另一个向量， $\lambda \in \mathbb{R}$ 那么 $X + Y = [x_{1} + y_{1},x_{2} + y_{2},\dots ,x_{n} + y_{n}]$
+
+\[
+\begin{aligned} \varphi_{A}(X + Y) &= \sum_{i = 1}^{n} (x_{i} + y_{i}) \mathcal{A}^{i} = \sum_{i = 1}^{n} x_{i} \mathcal{A}^{i} + \sum_{i = 1}^{n} y_{i} \mathcal{A}^{i} \\ &= \varphi_{A}(X) + \varphi_{A}(Y), \end{aligned}
+\]
+
+\[
+\varphi_{A}(\lambda X) = \sum_{i = 1}^{n} \lambda x_{i} \mathcal{A}^{i} = \lambda \sum_{i = 1}^{n} x_{i} \mathcal{A}^{i} = \lambda \varphi_{A}(X).
+\]
+
+矩阵 $A$ 可以从 $\varphi_{A}$ 得到，事实上，$A$ 的列向量就是 $\varphi_{A}$ 在 $\mathbb{R}^{n}$ 中的列向量 $\mathcal{E}^{1},$ $\mathcal{E}^{2},\dots ,\mathcal{E}^{n}$ 上的值（$\mathcal{E}^{i}$ 是 $\mathcal{E}_{i}$ 的转置，定义也见定理3.12的证明).
+
+设 $\varphi :\mathbb{R}^n\to \mathbb{R}^m$ 是线性映射. 对 $X = x_{1}\mathcal{E}^{1} + x_{2}\mathcal{E}^{2} + \dots + x_{n}\mathcal{E}^{n}\in \mathbb{R}^{n}$ ，有
+
+\[
+\varphi(X) = x_{1} \varphi(\mathcal{E}^{1}) + x_{2} \varphi(\mathcal{E}^{2}) + \dots + x_{n} \varphi(\mathcal{E}^{n}).
+\]
+
+由于 $\mathbb{R}^n = \langle \mathcal{E}^1, \mathcal{E}^2, \dots, \mathcal{E}^n \rangle$ ，所以 $\varphi$ 由它在基 $\mathcal{E}^1, \mathcal{E}^2, \dots, \mathcal{E}^n$ 上的值确定.令
+
+\[
+\varphi(\mathcal{E}^{j}) = [ a_{1j}, a_{2j}, \dots , a_{mj} ] = \mathcal{A}^{j} \in \mathbb{R}^{m},
+\]
+
+那么以 $ \mathcal{A}^{1},\mathcal{A}^{2},\dots ,\mathcal{A}^{n} $为列向量的矩阵 A是 $ m\times n $矩阵，而且 $ \varphi = \varphi_{A}. $不同的 $ m\times n $矩阵给出不同的线性映射.
+
+命 $M_{m,n}(\mathbb{R})$ 为 $m \times n$ (实数) 矩阵全体构成的集合， $\mathcal{L}(\mathbb{R}^n, \mathbb{R}^m)$ 为从 $\mathbb{R}^n$ 到 $\mathbb{R}^m$ 的线性映射全体构成的集合. 以上的讨论证明了如下的结论.
+
+定理3.17 映射 $A\mapsto \varphi_{A}$ 是从 $M_{m,n}(\mathbb{R})$ 到 $\mathcal{L}(\mathbb{R}^n,\mathbb{R}^m)$ 的双射. 矩阵 $A$ 称为线性映射 $\varphi_{A}$ 的矩阵，映射 $\varphi_{A}$ 称为 $A$ 的线性映射.
+
+注记3.18当 $m = 1$ 时， $m\times n$ 矩阵 $A = (a_{1},a_{2},\dots ,a_{n})$ 只有一行，相应的线性映射 $\varphi = \varphi_{A}:\mathbb{R}^{n}\rightarrow \mathbb{R}$ 常称为（ $n$ 个变元的）的线性函数，
+
+\[
+\varphi(X) = \varphi(x_{1}, x_{2}, \dots , x_{n}) = a_{1}x_{1} + a_{2}x_{2} + \dots + a_{n}x_{n}.
+\]
+
+二 线性映射的运算 由于向量空间 $\mathbb{R}^m$ 有加法和纯量乘法运算，可以对从 $\mathbb{R}^n$ 到 $\mathbb{R}^m$ 的线性映射定义加法和纯量乘法运算如下。设 $\varphi, \psi : \mathbb{R}^n \rightarrow \mathbb{R}^m$ 是线性映射，$\alpha, \beta \in \mathbb{R}$，定义
+
+\[
+\theta = \alpha \varphi + \beta \psi : \mathbb{R}^{n} \rightarrow \mathbb{R}^{m}, \quad X \mapsto \alpha \varphi(X) + \beta \psi(X), \quad \forall X \in \mathbb{R}^{n}.
+\]
+
+由于
+
+\[
+\begin{aligned} \theta(X + Y) &= \alpha \varphi(X + Y) + \beta \psi(X + Y) \\ &= \alpha [\varphi(X) + \varphi(Y)] + \beta [\psi(X) + \psi(Y)] \\ &= [\alpha \varphi(X) + \beta \psi(X)] + [\alpha \varphi(Y) + \beta \psi(Y)] \\ &= \theta(X) + \theta(Y), \end{aligned}
+\]
+
+\[
+\begin{aligned} \theta(\lambda X) &= \alpha \varphi(\lambda X) + \beta \psi(\lambda X) \\ &= \alpha \lambda \varphi(X) + \beta \lambda \psi(X) \\ &= \lambda [\alpha \varphi(X) + \beta \psi(X)] \\ &= \lambda \theta(X), \end{aligned}
+\]
+
+所以 $ \theta $是线性映射.
+
+映射的合成给出线性映射的乘法. 设 $\varphi :\mathbb{R}^n\to \mathbb{R}^s$, $\psi :\mathbb{R}^s\to \mathbb{R}^m$ 是线性映射, 它们的乘积 $\psi\varphi :\mathbb{R}^n\to \mathbb{R}^m$ 定义为
+
+\[
+(\psi\varphi)(X) = \psi(\varphi(X)), \quad \text{对任意的} X \in \mathbb{R}^{n}.
+\]
+
+如果 $X, Y\in \mathbb{R}^{n},\lambda \in \mathbb{R}$ ，那么
+
+\[
+\begin{aligned} (\psi\varphi)(X + Y) &= \psi(\varphi(X + Y)) = \psi(\varphi(X) + \varphi(Y)) \\ &= \psi(\varphi(X)) + \psi(\varphi(Y)) = (\psi\varphi)(X) + (\psi\varphi)(Y), \\ (\psi\varphi)(\lambda X) &= \psi\varphi(\lambda X) = \psi(\lambda \varphi(X)) \\ &= \lambda \psi(\varphi(X)) = \lambda (\psi\varphi)(X). \end{aligned}
+\]
+
+所以 $ \psi\varphi $是线性映射.
+
+三 矩阵的运算 由于矩阵与线性映射的对应关系（定理3.17），线性映射上的运算给出了矩阵相应的运算. 矩阵的加法与纯量乘法是容易理解的，矩阵的乘法如果不借助线性映射的乘法就会难理解一些.
+
+设 $A = (a_{ij})$ ， $B = (b_{ij})$ 是 $m \times n$ 矩阵， $\varphi_{A}, \varphi_{B}:\mathbb{R}^{n}\rightarrow \mathbb{R}^{m}$ 是相应的线性映射.根据定理3.17，存在 $m \times n$ 矩阵 $C = (c_{ij})$ 使得其线性映射 $\varphi_{C} = \alpha \varphi_{A} + \beta \varphi_{B}$ ，其中$\alpha ,\beta \in \mathbb{R}$ .根据定义， $C$ 的第j列是
+
+\[
+\begin{aligned} \mathcal{C}^{j} &= [c_{1j}, c_{2j}, \dots , c_{mj}] = \varphi_{C}(\mathcal{E}^{j}) \\ &= \alpha \varphi_{A}(\mathcal{E}^{j}) + \beta \varphi_{B}(\mathcal{E}^{j}) = \alpha \mathcal{A}^{j} + \beta \mathcal{B}^{j} \\ &= [\alpha a_{1j} + \beta b_{1j}, \alpha a_{2j} + \beta b_{2j}, \dots , \alpha a_{mj} + \beta b_{mj}]. \end{aligned}
+\]
+
+自然, $C$ 可以定义为 $A$ 和 $B$ 的以 $\alpha$ 和 $\beta$ 为系数的线性组合 $\alpha A + \beta B$;
+
+\[
+\alpha \begin{pmatrix} a_{11} & \dots & a_{1n} \\ \vdots & & \vdots \\ a_{m1} & \dots & a_{mn} \end{pmatrix} + \beta \begin{pmatrix} b_{11} & \dots & b_{1n} \\ \vdots & & \vdots \\ b_{m1} & \dots & b_{mn} \end{pmatrix} = \begin{pmatrix} \alpha a_{11} + \beta b_{11} & \dots & \alpha a_{1n} + \beta b_{1n} \\ \vdots & & \vdots \\ \alpha a_{m1} + \beta b_{m1} & \dots & \alpha a_{mn} + \beta b_{mn} \end{pmatrix}.
+\]
+
+于是
+
+\[
+\alpha \varphi_{A} + \beta \varphi_{B} = \varphi_{\alpha A + \beta B}.
+\]
+
+由于矩阵的加法和与纯量的乘法归结到数的计算，所以这些运算满足3.1节中所列的8个性质。从而 $m \times n$ （实数）矩阵全体 $M_{m,n}(\mathbb{R})$ 是一个向量空间。它其实可以看做是长为 $m \cdot n$ 的行向量空间 $\mathbb{R}^{m \cdot n}$ （把行分成 $m$ 段，依次从上到下排成列），也可以看做是高为 $m \cdot n$ 的列向量空间 $\mathbb{R}^{m \cdot n}$ （把列分成 $n$ 段，依次从左到右排成行）。
+
+现在利用线性映射的乘法（合成）定义矩阵的乘法。设 $A = (a_{ik})$ 为 $m \times s$ 矩阵，$B = (b_{kj})$ 为 $s \times n$ 矩阵，$\varphi_A: \mathbb{R}^s \rightarrow \mathbb{R}^m$ 和 $\varphi_B: \mathbb{R}^n \rightarrow \mathbb{R}^s$ 是相应的线性映射。那么存在 $m \times n$ 矩阵 $C = (c_{ij})$ 使得 $\varphi_C = \varphi_A \varphi_B: \mathbb{R}^n \rightarrow \mathbb{R}^m$。矩阵 $C$ 称为矩阵 $A$ 与 $B$ 的乘积，记作
+
+\[
+C = A B,
+\]
+
+从而有
+
+\[
+\varphi_{A} \varphi_{B} = \varphi_{A B}.
+\]
+
+我们从定义出发计算矩阵 $C$. 用 $E_{a}^{1}, E_{a}^{2}, \dots, E_{a}^{a}$ 记列向量空间 $\mathbb{R}^{a}$ 的标准基，那么 $C$ 的第 $j$ 列是
+
+\[
+\begin{aligned} \mathcal{C}^{j} &= \varphi_{C}(E_{j}^{n}) = \varphi_{A}(\varphi_{B}(E_{j}^{n})) = \varphi_{A}(\mathcal{B}^{j}) \\ &= \varphi_{A}(b_{1j}E_{s}^{1} + b_{2j}E_{s}^{2} + \dots + b_{sj}E_{s}^{s}) \\ &= b_{1j}\mathcal{A}^{1} + b_{2j}\mathcal{A}^{2} + \dots + b_{sj}\mathcal{A}^{s}. \end{aligned}
+\]
+
+由此可见，
+
+\[
+c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{is}b_{sj} = \sum_{k=1}^{s} a_{ik}b_{kj}.
+\]
+
+需要注意到两个矩阵 $A$ 和 $B$ 的乘积 $AB$ 有意义当且仅当 $A$ 的列数等于矩阵 $B$ 的行数。在这一条件下，乘积 $AB$ 的行数等于矩阵 $A$ 的行数，列数等于矩阵 $B$ 的列数。若把 $1 \times 1$ 矩阵与数等同起来，那么公式 (3.10) 可以写成如下形式
+
+\[
+c_{ij} = (a_{i1}, a_{i2}, \dots , a_{is}) \begin{bmatrix} b_{1j}, b_{2j}, \dots , b_{sj} \end{bmatrix} = \mathcal{A}_{i}\mathcal{B}^{j}.
+\]
+
+即乘积 $AB$ 在 $(i,j)$ 处的值是 $A$ 的第 $i$ 行乘以 $B$ 的第 $j$ 列.
+
+\\section{命题3.19 矩阵的乘法满足结合律，对加法的分配律，即有}
+
+(1) $(AB)C = A(BC)$;
+
+(2) $(A + B)C = AC + BC$, $D(A + B) = DA + DB$.
+
+证明 矩阵的乘积来自映射的乘积，而映射的乘积有结合律，所以矩阵的乘积有结合律.
+
+现证分配律.设 $A = (a_{ij})$ ， $B = (b_{ij})$ ， $C = (c_{ij})$ ，那么矩阵 $(A + B)C$ 在 $(i,j)$ 处的值是 $\sum_{k=1}^{n}(a_{ik} + b_{ik})c_{kj}$ ，而矩阵 $AC + BC$ 在 $(i,j)$ 处的值是 $\sum_{k=1}^{n}a_{ik}c_{kj} + \sum_{k=1}^{n}b_{ik}c_{kj}$ 这两个值相等，所以第一个分配律成立.第二个分配律的证明是类似的.
+
+在数的运算中，分配律只需一个等式，因为数的乘法是交换的，但对矩阵，分配律需要两个等式，因为交换性是不成立的，首先矩阵乘积 $AB$ 有意义不意味着 $BA$ 有意义，即便两者都有意义，交换性一般也不成立，例如，
+
+\[
+\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} \neq \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}.
+\]
+
+四 矩阵的转置 矩阵的加法、乘法及与纯量的乘法都是二元运算，除了这些，矩阵还有一个有趣的一元运算——矩阵的转置，就是把原矩阵的行按列排，列按行排得到的矩阵.
+
+定义3.20 矩阵 $B$ 称为矩阵 $A$ 的转置（矩阵），记作 $B = {}^t A$，如果 $B$ 在 $(i,j)$ 处的值等于 $A$ 在 $(j,i)$ 处的值，即 $A$ 的行向量变成 $B$ 的列向量（或等价地 $A$ 的列向量变成 $B$ 的行向量）。具体写下来就是
+
+\[
+A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & \dots & a_{mn} \end{pmatrix}, \quad {}^t A = \begin{pmatrix} a_{11} & a_{21} & \dots & a_{m1} \\ a_{12} & a_{22} & \dots & a_{m2} \\ \vdots & \vdots & & \vdots \\ a_{1n} & a_{2n} & \dots & a_{mn} \end{pmatrix}
+\]
+
+所以， $ m\times n $矩阵的转置是 $ n\times m $矩阵.
+
+行向量与列向量可以看做矩阵，分别只有1行和1列，行向量的转置是列向量，列向量的转置是行向量：
+
+\[
+{}^t (a_{1}, a_{2}, \dots , a_{n}) = \begin{bmatrix} a_{1}, a_{2}, \dots , a_{n} \end{bmatrix}, \quad {}^t \begin{bmatrix} a_{1}, a_{2}, \dots , a_{n} \end{bmatrix} = (a_{1}, a_{2}, \dots , a_{n}).
+\]
+
+这个简单的事实是经常用的。以下是转置的一些基本性质.
+
+性质 3.21 (1) $ {}^{t} ({}^t A) = A, $ $ {}^{t} (A+B) = {}^t A+{}^t B, $ $ {}^{t} (\lambda A) = \lambda\,{}^t A. $
+
+(2) $ {}^{t} (AB) = {}^t B\,{}^t A. $
+
+(3) $ \operatorname{rank} A = \operatorname{rank} {}^t A. $
+
+前三个等式是容易验证的. 最后一个等式由定理3.12得到. 第四个等式的证明也是直截了当的，设
+
+\[
+A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1s} \\ a_{21} & a_{22} & \dots & a_{2s} \\ \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & \dots & a_{ms} \end{pmatrix}, \quad B = \begin{pmatrix} b_{11} & b_{12} & \dots & b_{1n} \\ b_{21} & b_{22} & \dots & b_{2n} \\ \vdots & \vdots & & \vdots \\ b_{s1} & b_{s2} & \dots & b_{sn} \end{pmatrix}.
+\]
+
+那么 AB在 $(i,j)$ 处的值是
+
+\[
+c_{ij} = \mathcal{A}_{i}\mathcal{B}^{j} = \sum_{i=1}^{s} a_{ik}b_{kj}.
+\]
+
+由于 $^{t}B$ 的第 $j$ 行 $(^{t}\mathcal{B})_{j}$ 是 $B$ 的第 $j$ 列的转置，所以等于 $(b_{1j}, b_{2j}, \dots, b_{sj})$，而 $^{t}A$ 的第 $i$ 列 $(^{t}\mathcal{A})^{i}$ 是 $A$ 的第 $i$ 行的转置。故等于 $\begin{bmatrix} a_{i1}, a_{i2}, \dots, a_{is} \end{bmatrix}$，所以 $^{t}B\,^{t}A$ 在 $(j,i)$ 处的值是
+
+\[
+d_{ji} = (^{t}\mathcal{B})_{j} (^{t}\mathcal{A})^{i} = \sum_{k=1}^{s} b_{kj}a_{ik} = c_{ij}.
+\]
+
+从而 $ ^{t}(AB)=^{t}B\,^{t}A. $
+
+五 矩阵乘积的秩 矩阵乘积的秩与乘积因子的秩有一个简单实用的关系.
+
+定理3.22 设 $A$ 为 $m \times s$ 矩阵， $B$ 为 $s \times n$ 矩阵，那么
+
+\[
+\operatorname{rank} AB \leqslant \min \{\operatorname{rank} A, \operatorname{rank} B\}.
+\]
+
+（记号 min 表示后面集合中最小的那个元素）.
+
+证明 公式（3.11）可以计算矩阵 $C = AB$ 的行 $C_{i}$ 和列 $C^{j}$
+
+\[
+\mathcal{C}_{i} = \mathcal{A}_{i}B, \quad \mathcal{C}^{j} = A\mathcal{B}^{j}.
+\]
+
+矩阵 $A$ 的秩 $a$ 等于其行向量 $\mathcal{A}_1, \mathcal{A}_2, \dots, \mathcal{A}_m$ 的秩，即行向量中的极大线性无关组所含向量的个数（命题3.9）. 设 $\mathcal{A}_{i_1}, \mathcal{A}_{i_2}, \dots, \mathcal{A}_{i_a}$ 是 $A$ 的行向量中的一个极大线性无关组，那么 $\mathcal{A}$ 的任意行向量 $\mathcal{A}_i$ 都是 $\mathcal{A}_{i_1}, \mathcal{A}_{i_2}, \dots, \mathcal{A}_{i_a}$ 的线性组合：
+
+\[
+\mathcal{A}_{i} = \xi_{1}\mathcal{A}_{i_{1}} + \xi_{2}\mathcal{A}_{i_{2}} + \dots + \xi_{a}\mathcal{A}_{i_{a}}, \quad \xi_{1}, \dots , \xi_{a} \in \mathbb{R}.
+\]
+
+从而
+
+\[
+\mathcal{C}_{i} = \mathcal{A}_{i}B = \left(\sum_{k=1}^{a} \xi_{k}\mathcal{A}_{i_{k}}\right) B = \sum_{k=1}^{a} \xi_{k} (\mathcal{A}_{i_{k}}B) = \sum_{k=1}^{a} \xi_{k} \mathcal{C}_{i_{k}}
+\]
+
+是 $C_{i_1}, C_{i_2}, \dots , C_{i_a}$ 的线性组合.于是
+
+\[
+\langle \mathcal{C}_{1}, \mathcal{C}_{2}, \dots , \mathcal{C}_{m} \rangle = \langle \mathcal{C}_{i_{1}}, \mathcal{C}_{i_{2}}, \dots , \mathcal{C}_{i_{a}} \rangle .
+\]
+
+所以
+
+\[
+\operatorname{rank} C = \dim \langle \mathcal{C}_{1}, \mathcal{C}_{2}, \dots , \mathcal{C}_{m} \rangle \leqslant a = \operatorname{rank} A.
+\]
+
+不等式 $\operatorname{rank}C\leqslant \operatorname{rank}B = b$ 的证明是类似的. 设 $\mathcal{B}^{j1},\mathcal{B}^{j2},\dots ,\mathcal{B}^{jb}$ 是 $B$ 的列向量中的一个极大线性无关组, 那么 $B$ 的任意列向量 $\mathcal{B}^{j}$ 都是 $\mathcal{B}^{j1},\mathcal{B}^{j2},\dots ,\mathcal{B}^{jb}$ 的线性组合：
+
+\[
+\mathcal{B}^{j} = \eta_{1}\mathcal{B}^{j_{1}} + \eta_{2}\mathcal{B}^{j_{2}} + \dots + \eta_{b}\mathcal{B}^{j_{b}}, \quad \eta_{1}, \dots , \eta_{b} \in \mathbb{R}.
+\]
+
+从而
+
+\[
+\mathcal{C}^{j} = A\mathcal{B}^{j} = A \left(\sum_{l=1}^{b} \eta_{l}\mathcal{B}^{j_{l}}\right) = \sum_{l=1}^{b} \eta_{l} (A\mathcal{B}^{j_{l}}) = \sum_{l=1}^{a} \eta_{l}\mathcal{C}^{j_{l}}
+\]
+
+是 $ \mathcal{C}^{j_{1}},\mathcal{C}^{j_{2}},\dots ,\mathcal{C}^{j_{b}} $的线性组合.于是
+
+\[
+\langle \mathcal{C}^{1}, \mathcal{C}^{2}, \dots , \mathcal{C}^{n} \rangle = \langle \mathcal{C}^{j_{1}}, \mathcal{C}^{j_{2}}, \dots , \mathcal{C}^{j_{b}} \rangle .
+\]
+
+所以
+
+\[
+\operatorname{rank} C = \dim \langle \mathcal{C}^{1}, \mathcal{C}^{2}, \dots , \mathcal{C}^{n} \rangle \leqslant b = \operatorname{rank} B.
+\]
+
+六 矩阵的分块 矩阵加法和乘法可以通过分块进行，很多时候这会带来方便.假设两个 $ m\times s $矩阵X和 $ X^{\prime} $被纵横线划分成若干小的长方块：
+
+\[
+X = \begin{pmatrix} X_{11} & X_{12} & \dots & X_{1k} \\ X_{21} & X_{22} & \dots & X_{2k} \\ \vdots & \vdots & & \vdots \\ X_{l1} & X_{l2} & \dots & X_{lk} \end{pmatrix}, \quad X^{\prime} = \begin{pmatrix} X_{11}^{\prime} & X_{12}^{\prime} & \dots & X_{1k}^{\prime} \\ X_{21}^{\prime} & X_{22}^{\prime} & \dots & X_{2k}^{\prime} \\ \vdots & \vdots & & \vdots \\ X_{l1}^{\prime} & X_{l2}^{\prime} & \dots & X_{lk}^{\prime} \end{pmatrix},
+\]
+
+这里 $X_{ij}$ 和 $X_{ij}^{\prime}$ 都是 $m_{i} \times s_{j}$ 矩阵， $m_{1} + \dots + m_{l} = m$ ， $s_{1} + \dots + s_{k} = s$ 。那么 $X + X^{\prime}$ 可以分块计算，即计算 $X_{ij} + X_{ij}^{\prime}$ ，合起来就得到
+
+\[
+X + X^{\prime} = \begin{pmatrix} X_{11} + X_{11}^{\prime} & X_{12} + X_{12}^{\prime} & \dots & X_{1k} + X_{1k}^{\prime} \\ X_{21} + X_{21}^{\prime} & X_{22} + X_{22}^{\prime} & \dots & X_{2k} + X_{2k}^{\prime} \\ \vdots & \vdots & & \vdots \\ X_{l1} + X_{l1}^{\prime} & X_{l2} + X_{l2}^{\prime} & \dots & X_{lk} + X_{lk}^{\prime} \end{pmatrix}.
+\]
+
+如果 $s\times n$ 矩阵 $Y$ 被纵横线划分成若干小的长方块：
+
+\[
+Y = \begin{pmatrix} Y_{11} & Y_{12} & \dots & Y_{1r} \\ Y_{21} & Y_{22} & \dots & Y_{2r} \\ \vdots & \vdots & & \vdots \\ Y_{k1} & Y_{k2} & \dots & Y_{kr} \end{pmatrix},
+\]
+
+其中 $Y_{ij}$ 是 $s_{i} \times n_{j}$ 矩阵 $(n_{1} + \dots + n_{r} = n)$，那么乘积 $Z = XY$ 也可以分块计算，它的块 $Z_{ij}$ 可以类似于公式（3.10）计算：
+
+\[
+Z_{ij} = X_{i1}Y_{1j} + X_{i2}Y_{2j} + \dots + X_{ik}Y_{kj}.
+\]
+
+验证是直截了当的，留作练习.
+
+\\section{习题 3.3}
+
+1. 下面的映射哪些是线性映射？
+
+(1) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{2}, a_{3}, \dots , a_{n}, a_{1} ];
+\]
+
+(2) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{1}, a_{1}a_{2}, \dots , a_{1}a_{2}\dots a_{n-1}, a_{1}a_{2}\dots a_{n} ];
+\]
+
+(3) 
+
+\[
+[ a_{1}, a_{2}, \dots , a_{n-1}, a_{n} ] \rightarrow [ a_{1}, a_{1}+a_{2}, \dots , a_{1}+a_{2}+\dots +a_{n-1}, a_{1}+a_{2}+\dots +a_{n} ].
+\]
+
+2. 计算.
+
+(1) 
+
+\[
+\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}
+\]
+
+(2) 
+
+\[
+\begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix} \cdot \begin{pmatrix} \cos\beta & -\sin\beta \\ \sin\beta & \cos\beta \end{pmatrix};
+\]
+
+(3) 
+
+\[
+\begin{pmatrix} 2 & -1 & 3 & 0 \\ 1 & -2 & 3 & 1 \\ 2 & 3 & 0 & 1 \end{pmatrix} \cdot \begin{pmatrix} 2 & 1 & -2 \\ 3 & 1 & 2 \\ 5 & -1 & -3 \\ 2 & 1 & 3 \end{pmatrix} + \begin{pmatrix} 4 & 0 & -3 \\ 0 & 2 & -5 \\ 4 & -1 & -7 \end{pmatrix};
+\]
+
+(4) $\begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}^k$ ，其中 $k$ 是任意正整数；
+
+(5) 
+
+\[
+\begin{pmatrix} 0 & 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 0 & 1 & 0 \\ 0 & 0 & 0 & \dots & 0 & 0 & 1 \\ 0 & 0 & 0 & \dots & 0 & 0 & 0 \end{pmatrix}^{\prime}
+\]
+
+(6) 
+
+\[
+\begin{pmatrix} 0 & 0 & 0 & \dots & 0 & 0 & 1 \\ 1 & 0 & 0 & \dots & 0 & 0 & 0 \\ 0 & 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 1 & 0 & 0 \\ 0 & 0 & 0 & \dots & 0 & 1 & 0 \end{pmatrix}
+\]
+
+，其中 n 是该矩阵的阶数.
+
+（这个矩阵对应到 $ S_{n} $中的循环（ $ n n-1\cdots 321) $）.
+
+3. 设 A和 B是 $ m\times n $矩阵.证明：
+
+\[
+\operatorname{rank} (A + B) \leqslant \operatorname{rank} A + \operatorname{rank} B.
+\]
+
+4. 对任意的 $ m\times s $矩阵 A和 $ s\times n $矩阵 B，证明：
+
+\[
+\operatorname{rank} A + \operatorname{rank} B - s \leqslant \operatorname{rank} (A B).
+\]
+
+5. 证明：如果三个 $n$ 阶方阵的乘积为0，那么它们的秩的和不超过 $2n$
+
+6. 证明：如果 $ m\times n $矩阵 A的秩为1，则存在高为 m的列向量（ $ m\times 1 $矩阵）B和长为 n的行向量（ $ 1\times n $矩阵）C使得 $ A=BC. $
+
+7. 证明小节六中的矩阵加法和乘法的分块计算的正确性.
+
+8. 设 $A$ 是 $m \times n$ 矩阵，$T$ 是 $s \times m$ 矩阵，$S$ 是 $n \times t$ 矩阵。利用矩阵的分块乘法证明：TA的行向量都是 $A$ 的行向量的线性组合，AS的列向量都是 $A$ 的列向量的线性组合。由此得到定理3.22的证明的一个简单表述。
+
+\\section{方 阵}
+
+行数与列数相同的矩阵称为方阵，这个数称为方阵的阶，即 $n\times n$ 矩阵称为 $n$ 阶方阵。同阶方阵之间可以相加，相乘，与纯量相乘，这些运算满足结合律和分配律，方阵做转置后还是同阶方阵，这些特性使得方阵在矩阵理论和应用中都有着特别重要的位置。全体 $n$ 阶实（数）方阵的集合记作 $M_{n}(\mathbb{R})$ （或 $M_{n}$），它上面的加法和乘法运算满足环的公理，所以 $M_{n}(\mathbb{R})$ 是环。由于纯量乘法满足
+
+\[
+\lambda (A B) = (\lambda A) B = A (\lambda B), \quad \lambda \in \mathbb{R}, A, B \in M_{n}(\mathbb{R}),
+\]
+
+集合 $M_{n}(\mathbb{R})$ 也称为 $\mathbb{R}$ 上的代数.
+
+一 单位矩阵和纯量矩阵 对应到恒等映射 $e_{\mathbb{R}^n}: \mathbb{R}^n \rightarrow \mathbb{R}^n$ 的 $n$ 阶方阵
+
+\[
+E = \begin{pmatrix} 1 & 0 & 0 & \dots & 0 & 0 \\ 0 & 1 & 0 & \dots & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 1 & 0 \\ 0 & 0 & 0 & \dots & 0 & 1 \end{pmatrix}
+\]
+
+称为单位矩阵. 直接的计算或利用恒等映射的性质（公式（2.3））及公式（3.9）可知
+
+\[
+E A = A E = A, \quad A \in M_{n}(\mathbb{R}).
+\]
+
+利用公式（3.12）得
+
+\[
+(\lambda E) A = \lambda (E A) = \lambda A = \lambda (A E) = A (\lambda E), \quad A \in M_{n}(\mathbb{R}).
+\]
+
+由此可见，矩阵 $ \lambda E $在矩阵的乘法中和纯量 $ \lambda $的作用一样，所以称为纯量矩阵，常记作 $ \operatorname{diag}_n(\lambda) $即
+
+\[
+\operatorname{diag}_{n}(\lambda) = \lambda E = \begin{pmatrix} \lambda & 0 & 0 & \dots & 0 & 0 \\ 0 & \lambda & 0 & \dots & 0 & 0 \\ 0 & 0 & \lambda & \dots & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots \\ 0 & 0 & 0 & \dots & \lambda & 0 \\ 0 & 0 & 0 & \dots & 0 & \lambda \end{pmatrix}
+\]
+
+等式（3.13）表明纯量矩阵 $\operatorname{diag}_n(\lambda)$ 与任意 $A\in M_n(\mathbb{R})$ 交换，这个事实的逆也是成立的.
+
+定理3.23 在 $M_{n}(\mathbb{R})$ 中与所有矩阵可交换的矩阵是纯量矩阵.
+
+证明 命 $E_{ij} \in M_n(\mathbb{R})$ 是在 $(i,j)$ 处取值1，其他处取值0的矩阵，那么任意 $n$ 阶实数方阵都是 $E_{11}, E_{12}, \dots, E_{1n}, E_{21}, \dots, E_{nn}$ 的线性组合。如果 $A = (a_{ij}) \in M_n(\mathbb{R})$ 与 $M_n(\mathbb{R})$ 中所有的矩阵交换，那么 $A$ 与所有的 $E_{ij}$ 交换，
+
+\[
+A E_{ij} = E_{ij} A, \quad i, j = 1, 2, \dots , n.
+\]
+
+相乘，得到等式
+
+\[
+\begin{pmatrix} 0 & \dots & 0 & a_{1i} & 0 & \dots & 0 \\ 0 & \dots & 0 & a_{2i} & 0 & \dots & 0 \\ \vdots & & \vdots & \vdots & & \vdots \\ 0 & \dots & 0 & a_{ni} & 0 & \dots & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 & \dots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \dots & 0 \\ a_{j1} & a_{j2} & \dots & a_{jn} \\ 0 & 0 & \dots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \dots & 0 \end{pmatrix}
+\]
+
+第i行
+
+左边只有第 j列不为0，右边只有第 i行不为0，比较两边矩阵在各处的值，知 $ a_{ki}=0 $若 $ k\neq i $ $ a_{jl}=0 $若 $ l\neq j $ $ a_{ii}=a_{jj} $所以 $ A=a_{11} E $是纯量矩阵.
+
+二 可逆矩阵 由于矩阵与线性映射的对应关系，可逆线性映射自然有相对应的矩阵。称 $A \in M_{n}(\mathbb{R})$ 为可逆矩阵如果存在矩阵 $B \in M_{n}(\mathbb{R})$ 使得 $AB = BA = E$，这时称 $B$ 为 $A$ 的逆矩阵，记作 $A^{-1}$。如果 $A$ 可逆，那么它的逆矩阵是唯一的：如果 $BA = E = AC$，那么 $B = BE = B(AC) = (BA)C = EC = C$。比较公式（3.9）知矩阵 $A$ 可逆当且仅当 $\varphi_{A} : \mathbb{R}^{n} \rightarrow \mathbb{R}^{n}$ 是可逆线性映射，如果 $A$ 可逆，那么 $\varphi_{A}$ 的逆映射 $\varphi_{A^{-1}}$ 也是线性映射。
+
+矩阵是否可逆取决于矩阵的秩
+
+定义3.24 矩阵 $A\in M_{n}(\mathbb{R})$ 称为非退化的如果 $\operatorname{rank}A = n$ ，即 $A$ 的行向量（或等价地列向量）线性无关.如果 $\operatorname{rank}A < n$ ，则称 $A$ 为退化的.
+
+定理3.25 矩阵 $A\in M_{n}(\mathbb{R})$ 是可逆的当且仅当它是非退化的.
+
+证明 如果 $A$ 可逆，则存在 $B$ 使得 $AB = E$. 由定理3.22知
+
+\[
+n = \operatorname{rank} E = \operatorname{rank} A B \leqslant \min\{\operatorname{rank} A, \operatorname{rank} B\} \leqslant n.
+\]
+
+所以 $\operatorname{rank}A = n.$
+
+反之，如果 $\operatorname{rank}A = n$ ，那么 $A$ 的列向量 $\mathcal{A}^1, \mathcal{A}^2, \dots, \mathcal{A}^n$ 形成 $\mathbb{R}^n$ 的基，所以 $\mathcal{E}^1 = [1,0,0,\dots,0,0]$ ， $\mathcal{E}^2 = [0,1,0,\dots,0,0]$ ， $\dots ,\mathcal{E}^n = [0,0,0,\dots,0,1]$ 都是 $\mathcal{A}^1, \mathcal{A}^2, \dots, \mathcal{A}^n$ 的线性组合：
+
+\[
+\mathcal{E}^{j} = b_{1j}\mathcal{A}^{1} + b_{2j}\mathcal{A}^{2} + \dots + b_{nj}\mathcal{A}^{n}, \quad b_{1j}, b_{2j}, \dots , b_{nj} \in \mathbb{R}.
+\]
+
+等式（3.14）写成分量形式就是
+
+\[
+a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{in}b_{nj} = \delta_{ij}, \quad 1 \leqslant i, j \leqslant n.
+\]
+
+命 $B = (b_{ij})\in M_n(\mathbb{R})$ ，那么等式（3.15）说的是
+
+\[
+A B = E.
+\]
+
+根据3.21， $\operatorname{rank}{}^t A = \operatorname{rank}A = n$ .所以存在 $C\in M_n(\mathbb{R})$ 使得 $ {}^t AC = E$ .命 $D = {}^t C$ ，则
+
+\[
+E = {}^t E = {}^t ({}^t A C) = {}^t C \cdot {}^t ({}^t A) = D A.
+\]
+
+于是 $B = EB = (DA)B = D(AB) = DE = D.$ 所以 $B = A^{-1}$ 是 $A$ 的逆.
+
+注记 可以把等式 (3.14) 写成更紧凑的形式： $\mathcal{E}^j = AB^j$ 。从而
+
+\[
+E = (\mathcal{E}^{1}, \mathcal{E}^{2}, \dots , \mathcal{E}^{n}) = (A\mathcal{B}^{1}, A\mathcal{B}^{2}, \dots , A\mathcal{B}^{n}) = A B.
+\]
+
+定理3.25有几个简单但有用的推论.
+
+推论3.26 如果 $A,B\in M_{n}(\mathbb{R})$ 且 $AB = E$ 或 $BA = E$ ，则 A 可逆且 $B = A^{-1}$.
+
+证明 由定理3.25的证明知 $\operatorname{rank}A = n$ ，所以 $A$ 可逆且
+
+\[
+B = E B = (A^{-1}A)B = A^{-1}(AB) = A^{-1}E = A^{-1}
+\]
+
+或
+
+\[
+B = B E = B(AA^{-1}) = (BA)A^{-1} = E A^{-1} = A^{-1}.
+\]
+
+推论3.27如果 $A_{1},A_{2},\dots ,A_{k}$ 是可逆的 $n$ 阶方阵，则乘积 $A_{1}A_{2}\dots A_{k-1}A_{k}$ 也是可逆的，其逆为
+
+\[
+(A_{1}A_{2}\dots A_{k})^{-1} = A_{k}^{-1}A_{k-1}^{-1}\dots A_{2}^{-1}A_{1}^{-1}.
+\]
+
+证明 命 $ A=A_{1}A_{2}\dots A_{k-1}A_{k} $ ，那么
+
+\[
+\begin{aligned} A (A_{k}^{-1}A_{k-1}^{-1}\dots A_{2}^{-1}A_{1}^{-1}) &= A_{1}A_{2}\dots A_{k-1}(A_{k}A_{k}^{-1})A_{k-1}^{-1}\dots A_{2}^{-1}A_{1}^{-1} \\ &= A_{1}A_{2}\dots (A_{k-1}A_{k-1}^{-1})\dots A_{2}^{-1}A_{1}^{-1} = \dots = A_{1}A_{1}^{-1} \\ &= E. \end{aligned}
+\]
+
+由推论3.26知 $A_{1}A_{2}\dots A_{k-1}A_{k}$ 可逆，其逆为所给的形式.
+
+推论3.28 设 $A$ 是 $m \times n$ 矩阵，$B$ 和 $C$ 分别是 $m$ 阶和 $n$ 阶可逆方阵，那么
+
+\[
+\operatorname{rank} B A C = \operatorname{rank} A.
+\]
+
+证明 由于 $A = B^{-1}(BAC)C^{-1}$ ，由定理3.22和定理3.25知
+
+\[
+\operatorname{rank} A \leqslant \operatorname{rank} B A C \leqslant \operatorname{rank} A C \leqslant \operatorname{rank} A,
+\]
+
+所以 $ \operatorname{rank} B A C = \operatorname{rank} A. $
+
+三 一些计算 在进一步讨论前我们看一些矩阵计算的例子. 矩阵的乘法和求逆都是计算量很大的运算，尤其是阶数较大时. 乘法的一个特殊情形是方阵的幂运算，即便对于2阶方阵，当幂次很高如 $\geqslant 100$ 时，一般2阶方阵的直接求幂都是很不容易的. 但对一些简单的矩阵，求幂是容易的.
+
+例3.29 如果
+
+\[
+A = \operatorname{diag}(a_{1}, a_{2}, \dots , a_{n}) = \begin{pmatrix} a_{1} & 0 & \dots & 0 \\ 0 & a_{2} & \dots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \dots & a_{n} \end{pmatrix},
+\]
+
+则
+
+\[
+A^{m} = \operatorname{diag}(a_{1}^{m}, a_{2}^{m}, \dots , a_{n}^{m}) = \begin{pmatrix} a_{1}^{m} & 0 & \dots & 0 \\ 0 & a_{2}^{m} & \dots & 0 \\ \vdots & \vdots & & \vdots \\ 0 & 0 & \dots & a_{n}^{m} \end{pmatrix}.
+\]
+
+例3.30 如果
+
+\[
+A = \begin{pmatrix} a & c \\ 0 & b \end{pmatrix},
+\]
+
+对 m做归纳法可知
+
+\[
+A^{m} = \begin{pmatrix} a^{m} & c \dfrac{a^{m} - b^{m}}{a - b} \\ 0 & b^{m} \end{pmatrix},
+\]
+
+此处
+
+\[
+\frac{a^{m} - b^{m}}{a - b} = a^{m-1} + a^{m-2}b + \dots + ab^{m-2} + b^{m-1}.
+\]
+
+特别地，若 a=b，则有
+
+\[
+\begin{pmatrix} a & c \\ 0 & b \end{pmatrix}^{m} = \begin{pmatrix} a^{m} & m c a^{m-1} \\ 0 & b^{m} \end{pmatrix}.
+\]
+
+如果 $B$ 是可逆矩阵， $A$ 是与 $B$ 同阶的方阵，那么
+
+\[
+(B A B^{-1})^{m} = B A B^{-1} B A B^{-1} \dots B A B^{-1} B A B^{-1} = B A^{m} B^{-1}.
+\]
+
+这个等式对于计算矩阵的幂很有用. 下面的例3.31是饶有趣味的，说明即便是2阶方阵，也有出奇的应用.
+
+例3.31 设
+
+\[
+A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix},
+\]
+
+对 m做归纳法可知
+
+\[
+A^{m} = \begin{pmatrix} f_{m-1} & f_{m} \\ f_{m} & f_{m+1} \end{pmatrix},
+\]
+
+其中整数 $ f_{0}=0 $ $ f_{1}=1 $ $ f_{2}=1 $ $ f_{3}=2 $ ，…是斐波那契数列，它们满足递归关系式
+
+\[
+f_{m+1} = f_{m} + f_{m-1}.
+\]
+
+设 $ B=\begin{pmatrix} a & b \\ c & d \end{pmatrix}. $ 假设 $ BAB^{-1}=\begin{pmatrix} \lambda_{1} & 0 \\ 0 & \lambda_{2} \end{pmatrix}=\operatorname{diag}(\lambda_{1},\lambda_{2}). $ 那么 $ BA=\operatorname{diag}(\lambda_{1},\lambda_{2})B. $由此得到4个方程，且易见可以取
+
+\[
+\lambda_{1} = \frac{1+\sqrt{5}}{2}, \quad \lambda_{2} = \frac{1-\sqrt{5}}{2}, \quad B = \begin{pmatrix} 1 & \lambda_{1} \\ 1 & \lambda_{2} \end{pmatrix}.
+\]
+
+于是
+
+\[
+A^{m} = B^{-1} \begin{pmatrix} \lambda_{1}^{m} & 0 \\ 0 & \lambda_{2}^{m} \end{pmatrix} B = \begin{pmatrix} -\dfrac{\lambda_{2}}{\sqrt{5}} & \dfrac{\lambda_{1}}{\sqrt{5}} \\ \dfrac{1}{\sqrt{5}} & -\dfrac{1}{\sqrt{5}} \end{pmatrix} \begin{pmatrix} \lambda_{1}^{m} & \lambda_{1}^{m+1} \\ \lambda_{2}^{m} & \lambda_{2}^{m+1} \end{pmatrix}.
+\]
+
+从而
+
+\[
+f_{m} = \frac{1}{\sqrt{5}} (\lambda_{1}^{m} - \lambda_{2}^{m}).
+\]
+
+四 初等矩阵 有几类十分简单的矩阵称为初等矩阵，它们可逆，且与矩阵的行初等变换及列初等变换密切相关，更确切地说，对一个矩阵实施初等变换等于用初等矩阵乘（以）该矩阵。初等矩阵有三类，分别称为I型、II型、III型初等矩阵。
+
+命 $E_{ij}$ 为在 $(i,j)$ 处值为1，其余处值为0的 $n$ 阶方阵.对任意的 $1\leqslant s,t\leqslant n,$ $\lambda \in \mathbb{R}$ ，相应的I型，II型，III型初等矩阵定义如下.
+
+I型初等矩阵 $ F_{s,t} $ 单位矩阵的第 s 行与第 t 行交换，等价的说法是，单位矩阵第 s列与第 t列交换，即
+
+\[
+F_{s,t} = E - E_{ss} - E_{tt} + E_{st} + E_{ts}
+\]
+\[
+= \begin{pmatrix} 1 & & & & & & & \\ & \ddots & & & & & & \\ & & 1 & & & & & \\ & & & 0 & \dots & 1 & & \\ & & & 1 & & & & \\ & & \vdots & \ddots & \vdots & & & \\ & & & 1 & \dots & 0 & & \\ & & & & & 1 & & \\ & & & & & & \ddots & \\ & & & & & & 1 \end{pmatrix}. \quad s\text{行} \quad t\text{行}
+\]
+
+Ⅱ型初等矩阵 $F_{s,t}(\lambda)$ 单位矩阵的第 $t$ 行 的 $\lambda$ 倍加到第 $s$ 行，等价的说法是，单位矩阵第 $s$ 列的 $\lambda$ 倍加到第 $t$ 列，即
+
+\[
+\begin{aligned} F_{s,t}(\lambda) &= E + \lambda E_{s,t} \\
+&= \begin{pmatrix} 1 & & & & & \\ & \ddots & & & & \\ & & 1 & \dots & \lambda & \\ & & & \ddots & \vdots & \\ & & & & 1 & \\ & & & & & \ddots & \\ & & & & & 1 \end{pmatrix}. \quad s\text{行} \\ t\text{行} \end{aligned}
+\]
+
+III型初等矩阵 $F_{s}(\lambda)(\lambda \neq 0)$ 单位矩阵的第 $s$ 行被乘以不为0的数 $\lambda$ ，等价的说法是，单位矩阵第 $s$ 列被乘以不为0的数 $\lambda$ ，即
+
+\[
+\begin{aligned} F_{s}(\lambda) &= E + (\lambda-1)E_{s,s} \\
+&= \begin{pmatrix} 1 & & & & & \\ & \ddots & & & & \\ & & 1 & & & \\ & & & \lambda & & \\ & & & & 1 & \\ & & & & & \ddots \\ & & & & & 1 \end{pmatrix}. \quad s\text{行} \end{aligned}
+\]
+
+以下结论是容易验证的.
+
+引理3.32 (1) 初等矩阵都是可逆的：
+
+\[
+F_{s,t}^{-1} = F_{s,t}, \quad F_{s,t}(\lambda)^{-1} = F_{s,t}(-\lambda), \quad F_{s}(\lambda)^{-1} = F_{s}(\lambda^{-1}).
+\]
+
+(2) 初等矩阵的转置都是初等矩阵：
+
+\[
+{}^t F_{s,t} = F_{s,t}, \quad {}^t F_{s,t}(\lambda) = F_{t,s}(\lambda), \quad {}^t F_{s}(\lambda) = F_{s}(\lambda).
+\]
+
+(3) 设 A是 $ n\times p $矩阵，B是 $ q\times n $矩阵，那么
+
+(i) 把 $A$ 的第 $s$ 行与第 $t$ 行交换（I型行初等变换）得到的矩阵是 $F_{s,t}A$;
+
+(ii) 把 $B$ 的第 $s$ 列与第 $t$ 列交换（I型列初等变换）得到的矩阵是 $BF_{s,t}$;
+
+(iii) 把 $A$ 的第 $t$ 行 的 $\lambda$ 倍加到第 $s$ 行 (II型行初等变换) 得到的矩阵是 $F_{s,t}(\lambda)A$;
+
+(iv) 把 $B$ 的第 $s$ 列的 $\lambda$ 倍加到第 $t$ 列（II型列初等变换）得到的矩阵是 $BF_{s,t}(\lambda)$；
+
+(v) 用非0的数 $\lambda$ 乘以 $A$ 的第 $s$ 行（Ⅲ型行初等变换）得到的矩阵是 $F_{s}(\lambda)A$;
+
+(vi) 用非0的数 $\lambda$ 乘以 $B$ 的第 $s$ 列（III型列初等变换）得到的矩阵是 $BF_s(\lambda)$.
+
+现设 $A = (a_{ij})$ 是 $m\times n$ 阶方阵，经过有限次I型和Ⅱ型行初等变换， $A$ 可以化成阶梯型：
+
+\[
+A = \begin{pmatrix} 0 & \dots & 0 & \bar{a}_{1i_{1}} & \dots & \bar{a}_{1i_{2}} & \dots & \bar{a}_{1i_{3}} & \dots & \bar{a}_{1i_{r}} & \dots & \bar{a}_{1n} \\ 0 & \dots & 0 & 0 & \dots & \bar{a}_{2i_{2}} & \dots & \bar{a}_{2i_{3}} & \dots & \bar{a}_{2i_{r}} & \dots & \bar{a}_{2n} \\ 0 & \dots & 0 & 0 & \dots & 0 & \dots & \bar{a}_{3i_{3}} & \dots & \bar{a}_{3i_{r}} & \dots & \bar{a}_{3n} \\ \vdots & & \vdots & \vdots & & \vdots & & \vdots & & \vdots & & \vdots \\ 0 & \dots & 0 & 0 & \dots & 0 & \dots & 0 & \dots & \bar{a}_{ri_{r}} & \dots & \bar{a}_{rn} \\ 0 & \dots & 0 & 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \\ \vdots & & \vdots & \vdots & & \vdots & & \vdots & & \vdots & & \vdots \\ 0 & \dots & 0 & 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \end{pmatrix},
+\]
+
+\[
+\bar{a}_{1i_{1}} \bar{a}_{2i_{2}} a_{3i_{3}} \dots \bar{a}_{ri_{r}} \neq 0.
+\]
+
+再经有限次I型和Ⅱ型列初等变换后（先把第 $i_{1}$ 列的适当倍数加到其他列，使得其他列第一个数都为0；再把第 $i_{2}$ 列的适当倍数加到其他列，使得其他列第二个数都为0；如此下去，最后把第 $i_r$ 列的适当倍数加到其他列，使得其他列第 $r$ 个数都为0；然后再把第 $i_1$ 列与第1列交换，第 $i_2$ 列与第2列交换，……，第 $i_r$ 列与第 $r$ 列交换)，上面这个矩阵进一步化成
+
+\[
+A^{\prime} = \begin{pmatrix} a_{1} & & & & & \\ & a_{2} & & 0 & & \\ & & \ddots & & & \\ & & & a_{r} & & \\ 0 & & & 0 & & \\ & & & & \ddots & \\ & & & & 0 \end{pmatrix} \quad (a_{1}a_{2}\dots a_{r} \neq 0)
+\]
+
+\[
+= F_{1}(a_{1})F_{2}(a_{2})\dots F_{r}(a_{r}) \begin{pmatrix} 1 & & & & & \\ & 1 & & 0 & & \\ & & \ddots & & & \\ & & & 1 & & \\ & 0 & & 0 & & \\ & & & & \ddots & \\ & & & & 0 \end{pmatrix}.
+\]
+
+再实施 $r$ 次Ⅲ型初等变换， $A^{\prime}$ 就可以化成如下形式
+
+\[
+\begin{pmatrix} I_{r} & 0 \\ 0 & 0 \end{pmatrix}
+\]
+
+其中 $I_{r}$ 记 $r$ 阶单位矩阵，三个0分别表示阶为 $r \times (n - r), (m - r) \times r, (m - r) \times (n - r)$ 的零矩阵。由于对矩阵实施行初等变换等于该矩阵左边乘以相应的初等矩阵，实施列初等变换等于该矩阵右边乘以相应的初等矩阵，以上的讨论说明存在 $m$ 阶初等矩阵 $P_{1}, \dots, P_{c}$ 和 $n$ 阶初等矩阵 $Q_{1}, \dots, Q_{d}$ 使得
+
+\[
+P_{c}P_{c-1}\dots P_{1} A Q_{1}Q_{2}\dots Q_{d} = \begin{pmatrix} I_{r} & 0 \\ 0 & 0 \end{pmatrix}.
+\]
+
+如果 A是可逆 n阶方阵，那么上式变成 $ P_{c}P_{c-1}\dots P_{1}A Q_{1}Q_{2}\dots Q_{d} = E $因为初等矩阵可逆，从而有
+
+\[
+A = P_{1}^{-1}\dots P_{c-1}^{-1} P_{c}^{-1} Q_{d}^{-1}\dots Q_{2}^{-1} Q_{1}^{-1}.
+\]
+
+我们已经证明了如下结论.
+
+定理3.33 (1) 可逆矩阵是初等矩阵的乘积.
+
+(2) 设 A是 $ m\times n $矩阵， $\operatorname{rank} A = r$ ，那么存在可逆 m阶方阵 S和可逆 n阶方阵 T使得
+
+\[
+A = S \begin{pmatrix} I_{r} & 0 \\ 0 & 0 \end{pmatrix} T,
+\]
+
+其中 $ I_{r} $记r阶单位矩阵，三个0分别表示阶为 $ r\times(n-r),(m-r)\times r,(m-r)\times(n-r) $的零矩阵.
+
+五 逆矩阵的计算 可逆矩阵是初等矩阵的乘积（定理3.33(1)）这一事实可以用于求非退化矩阵的逆。如果 $A$ 是非退化矩阵，那么通过行初等变换就可以把 $A$ 化成单位矩阵，即有初等矩阵 $P_{k}, P_{k-1}, \dots, P_{1}$ 使得
+
+\[
+P_{k}P_{k-1}\dots P_{1}A = E.
+\]
+
+从而 $A^{-1} = P_{k}P_{k-1}\dots P_{1}$. 这样 $A^{-1}$ 可以看做对单位矩阵 $E$ 实施系列行初等变换 $P_{k}, P_{k-1},\dots ,P_{1}$ 得到，这就得到求 $A^{-1}$ 的有效方法：同时对 $A$ 和 $E$ 做行初等变换，把 $A$ 变成 $E$ 时， $E$ 就变成了 $A^{-1}$：
+
+\[
+(A \mid E) \xrightarrow{P_{1}} (P_{1}A \mid P_{1}E) \xrightarrow{P_{2}} \dots \xrightarrow{P_{k}} (P_{k}\dots P_{2}P_{1}A \mid P_{k}\dots P_{2}P_{1}E) = (E \mid A^{-1}).
+\]
+
+例3.34 设 $a\neq b$ ，求 $\begin{pmatrix} 1 & a \\ 1 & b \end{pmatrix}$ 的逆.
+
+\[
+\begin{pmatrix} 1 & a & 1 & 0 \\ 1 & b & 0 & 1 \end{pmatrix} \xrightarrow{F_{2,1}(-1)} \begin{pmatrix} 1 & a & 1 & 0 \\ 0 & b-a & -1 & 1 \end{pmatrix} \xrightarrow{F_{2}\left(\frac{1}{b-a}\right)}
+\]
+
+\[
+\begin{pmatrix} 1 & a & 1 & 0 \\ 0 & 1 & \frac{1}{a-b} & \frac{1}{b-a} \end{pmatrix} \xrightarrow{F_{1,2}(-a)} \begin{pmatrix} 1 & 0 & \frac{b}{b-a} & \frac{a}{a-b} \\ 0 & 1 & \frac{1}{a-b} & \frac{1}{b-a} \end{pmatrix}
+\]
+
+如果实施的几个初等变换的结果与实施的顺序无关，那么可以同时实施这些初等变换，这样做书写更简便，效率会更高.
+
+例3.35 求 $ \begin{pmatrix} 1 & -1 & 1 & 1 \\ 1 & 1 & -1 & 1 \\ 1 & 1 & 1 & -1 \\ -1 & 1 & 1 & 1 \end{pmatrix} $的逆.
+
+我们有
+
+\[
+\begin{aligned} A &= \left( \begin{array}{c c c c c c c c} 1 & -1 & 1 & 1 & 1 & 0 & 0 & 0 \\ 1 & 1 & -1 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & -1 & 0 & 0 & 1 & 0 \\ -1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \end{array} \right) \\ &\xrightarrow[F_{1,4}(1)]{F_{1,2}(1), F_{1,3}(1)} \left( \begin{array}{c c c c c c c c} 2 & 2 & 2 & 2 & 1 & 1 & 1 & 1 \\ 1 & 1 & -1 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & -1 & 0 & 0 & 1 & 0 \\ -1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \end{array} \right) \\ &\xrightarrow[F_{1}\left(\frac{1}{2}\right)]{} \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ 1 & 1 & -1 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 1 & -1 & 0 & 0 & 1 & 0 \\ -1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \end{array} \right) \\ &\xrightarrow[F_{4,1}(-1)]{F_{2,1}(-1), F_{3,1}(-1)} \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & -2 & 0 & -\frac{1}{2} & \frac{1}{2} & -\frac{1}{2} & -\frac{1}{2} \\ 0 & 0 & 0 & -2 & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{2} & -\frac{1}{2} \\ -2 & 0 & 0 & 0 & -\frac{1}{2} & -\frac{1}{2} & -\frac{1}{2} & \frac{1}{2} \end{array} \right) \\ &\xrightarrow[F_{4}\left(-\frac{1}{2}\right)]{F_{2}\left(-\frac{1}{2}\right), F_{3}\left(-\frac{1}{2}\right)} \left( \begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 1 & 0 & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 0 & 0 & 1 & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} \\ 1 & 0 & 0 & 0 & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} \end{array} \right) \\ &\xrightarrow[F_{1,4}(-1)]{F_{1,2}(-1), F_{1,3}(-1)} \left( \begin{array}{c c c c c c c c} 0 & 1 & 0 & 0 & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 0 & 1 & 0 & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 0 & 0 & 1 & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} \\ 1 & 0 & 0 & 0 & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} \end{array} \right) \\ &\xrightarrow[F_{3,4}]{} \left( \begin{array}{c c c c c c c c} 0 & 0 & 1 & 0 & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 1 & 0 & 0 & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 1 & 0 & 0 & 0 & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} \\ 0 & 0 & 0 & 1 & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} \end{array} \right) \\ &\xrightarrow{F_{1,3}} \left( \begin{array}{c c c c c c c c} 1 & 0 & 0 & 0 & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} \\ 0 & 1 & 0 & 0 & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 0 & 1 & 0 & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ 0 & 0 & 0 & 1 & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} \end{array} \right). \end{aligned}
+\]
+
+所以
+
+\[
+A^{-1} = \begin{pmatrix} \frac{1}{4} & \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} \\ -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \\ \frac{1}{4} & \frac{1}{4} & -\frac{1}{4} & \frac{1}{4} \end{pmatrix} = \frac{1}{4} \begin{pmatrix} 1 & 1 & 1 & -1 \\ -1 & 1 & 1 & 1 \\ 1 & -1 & 1 & 1 \\ 1 & 1 & -1 & 1 \end{pmatrix}.
+\]
+
+有时，简单的观察可以避免大量的计算，如对上面的例子，有 $ {}^tAA=4E $ ，所以 $ A^{-1}=\frac{1}{4}{}^{t}A. $
+
+\\section{习题 3.4}
+
+1. 求下列矩阵的逆矩阵.
+
+(1) 
+
+\[
+\begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 3 & 1 & 2 \\ 1 & 1 & 1 & -1 \\ 1 & 0 & -2 & -6 \end{pmatrix};
+\]
+
+(2) 
+
+\[
+\begin{pmatrix} 1 & 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 1 & 1 & \dots & 0 & 0 & 0 \\ 0 & 0 & 1 & \dots & 0 & 0 & 0 \\ \vdots & \vdots & \vdots & & \vdots & \vdots & \vdots \\ 0 & 0 & 0 & \dots & 1 & 1 & 0 \\ 0 & 0 & 0 & \dots & 0 & 1 & 1 \\ 0 & 0 & 0 & \dots & 0 & 0 & 1 \end{pmatrix}
+\]
+
+（n阶方阵）.
+
+\\section{2. 利用等式}
+
+\[
+\begin{pmatrix} 17 & -6 \\ 35 & -12 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 5 & 7 \end{pmatrix} \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix} \begin{pmatrix} -7 & 3 \\ 5 & -2 \end{pmatrix}
+\]
+
+计算
+
+\[
+\begin{pmatrix} 17 & -6 \\ 35 & -12 \end{pmatrix}^{6}.
+\]
+
+3. 验证：如果 $ ad - bc \neq 0 $，那么矩阵 $ A=\begin{pmatrix} a & b \\ c & d \end{pmatrix} $的逆矩阵是 $ \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} $如果 $ ad-bc=0 $，A的逆矩阵是否存在？
+
+4. 证明任意二阶方阵 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 满足关系式
+
+\[
+A^{2} = (a + d)A - (ad - bc)E.
+\]
+
+如果 $ ad - bc \neq 0 $ ，利用这个关系式求 A的逆.
+
+5. 证明如果有大于2的整数 $ m $使得 $ \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{m}=0 $ ，则 $ \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{2}=0. $
+
+6. 称方阵 $A$ 是对称（相应地，斜对称）的如果 $ {}^{t} A=A $ （相应地， $ {}^{t} A=-A $ ）.证明：如果对称（相应地，斜对称）矩阵 $ A $ 可逆，那么其逆矩阵 $ A^{-1} $ 也是对称的（相应地，斜对称）.
+
+7. 求下列方阵的逆矩阵：
+
+\[
+\begin{pmatrix} A & B & C \\ 0 & D & G \\ 0 & 0 & F \end{pmatrix}, \quad \begin{pmatrix} 0 & 0 & A \\ 0 & D & B \\ F & G & C \end{pmatrix},
+\]
+
+其中 A，D，F是可逆方阵
+
+8. 设 A和 B是方阵.证明如果 $ E+AB $可逆，那么 $ E+BA $可逆.
+
+9. 对同阶方阵 A和 B，其交换子定义为 $ [A,B] = AB - BA $ .现设 C也是同阶方阵证明
+
+(1) $ [A, BC] = [A,B]C + B[A,C]; $
+
+(2) 
+
+\[
+[[A,B],C] + [[B,C],A] + [[C,A],B] = 0.
+\]
+
+\\section{线性方程组的解空间}
+
+一 矩阵和向量空间的语言对于讨论线性方程组的解是很方便的。利用矩阵的乘法，线性方程组可以很简洁写出：
+
+\[
+A X = B,
+\]
+
+其中 A是系数矩阵， $ X=[x_{1},\dots,x_{n}]$ 是未知元列向量， $ B=[b_{1},\dots,b_{n}]$ 是常数项列向量.如果 A是非退化方阵，那么 $ A^{-1}AX=A^{-1}B $，从而方程组有唯一的解
+
+\[
+X = A^{-1}B.
+\]
+
+解的这种简单明了的表达式虽然对于实际的计算意义不大，但具有美感，且对理论的探讨是很方便的.
+
+我们已经知道（定理1.9(3)），如果列向量 $a = [a_{1}, a_{2}, \dots, a_{n}] \in \mathbb{R}^{n}$ 是方程 $AX = B$ 的解，$\xi \in \mathbb{R}^{n}$ 是方程 $AX = 0$ 的解，那么 $a + \xi$ 也是方程 $AX = B$ 的解；若 $b \in \mathbb{R}^{n}$ 也是方程 $AX = B$ 的解，那么 $a - b$ 是方程 $AX = 0$ 的解。所以，齐次线性方程组的解与一般线性方程组的解有密切的关系。
+
+对于齐次线性方程组，易见其解集是一个向量空间的线性子空间（定理1.9(1)），称为方程组的解空间.
+
+定理3.36设 $A$ 是 $m\times n$ 矩阵， $X = [x_{1},\dots,x_{n}]$ 是未知元列向量， $AX = 0$ 的解空间 $S$ 的维数与 $A$ 的秩有如下的联系：
+
+\[
+\dim S + \operatorname{rank} A = n.
+\]
+
+证明 设 $\operatorname{rank}A = r$, $\dim S = s$. 命 $\xi_1, \dots, \xi_s$ 为 $S$ 的一个基. 根据定理3.8(2), 它可以扩充成列向量空间 $\mathbb{R}^n$ 的基 $\xi_1, \dots, \xi_s, \xi_{s+1}, \dots, \xi_n$. 对任意的线性组合 $\eta = a_1\xi_1 + \dots + a_n\xi_n \in \mathbb{R}^n$
+
+\[
+A \eta = a_{s+1} A \xi_{s+1} + \dots + a_{n} A \xi_{n}.
+\]
+
+注意 $A$ 的列向量空间 $V_{c}(A) = \langle \mathcal{A}^{1},\dots ,\mathcal{A}^{n}\rangle \subset \mathbb{R}^{m}$ 与线性子空间 $\langle A\eta \mid \eta \in \mathbb{R}^n\rangle$ 是一致的，所以 $V_{c}(A)$ 由 $n - s$ 个向量 $A\xi_{s+1},\dots ,A\xi_{n}$ 张成，从而维数不超过 $n - s$ 即 $\operatorname{rank}A \leqslant n - s$.

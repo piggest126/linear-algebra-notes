@@ -1,0 +1,184 @@
+%% 7.6 结式
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+注意：由于OCR文本存在格式不一致和错误，我已根据数学教材标准进行校对和排版转换。仅保留“7.6 结式”一节内容至习题结束，剔除了无关的判别式部分和附录。
+
+\begin{definition}[7.76]
+多项式 $f$ 和 $g$ 的结式定义为
+\[
+\operatorname{Res}(f,g)=\left|
+\begin{array}{cccccccccc}
+a_0 & a_1 & \cdots & a_n & & & & & & \\
+ & a_0 & a_1 & \cdots & a_n & & & & & \\
+\vdots & \vdots & \ddots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \vdots \\
+ & & & & & a_0 & a_1 & \cdots & a_{n-1} & a_n \\
+b_0 & b_1 & \cdots & \cdots & \cdots & b_{m-1} & b_m & & & \\
+ & b_0 & b_1 & \cdots & \cdots & \cdots & b_{m-1} & b_m & & \\
+\vdots & \vdots & \ddots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \vdots \\
+ & & & b_0 & b_1 & \cdots & \cdots & b_{m-1} & b_m
+\end{array}
+\right|
+\quad
+\left\{
+\begin{array}{l}
+m\text{行}\\
+n\text{行}
+\end{array}
+\right.
+\]
+从行列式的定义4.2知，$f$ 和 $g$ 的结式是它们的系数的 $m+n$ 次齐次多项式，其中，$a_0,\dots,a_n$ 的（总）次数为 $m$；$b_0,\dots,b_m$ 的（总）次数为 $n$。
+\end{definition}
+
+\begin{proposition}[7.77]
+$\operatorname{Res}(f,g)=0$ 当且仅当 $a_0=0=b_0$ 或 $f$ 和 $g$ 有非平凡的公因子。
+\end{proposition}
+
+\begin{proof}
+首先证明：条件“$a_0=0=b_0$ 或 $f$ 和 $g$ 有非平凡的公因子”等价于下面的条件：存在非零多项式 $f_1,g_1$ 使得
+\[
+fg_1+f_1g=0,\quad \deg f_1<n,\quad \deg g_1<m.
+\]
+事实上，如果 $f$ 和 $g$ 有非平凡的公因子 $h$，则 $f=f_1h$，$g=-g_1h$。于是 $fg_1+gf_1=0$，且 $\deg f_1<n$，$\deg g_1<m$。当 $a_0=0=b_0$ 时，取 $f_1=f$，$g_1=-g$ 即可。
+
+反之，设（7.25）成立。如果 $f$ 和 $g$ 互素，从推论6.26(2)知，$fg_1=-gf_1$ 蕴涵：$f$ 整除 $f_1$，$g$ 整除 $g_1$。于是
+\[
+\deg f\leqslant\deg f_1<n,\quad \deg g\leqslant\deg g_1<m,
+\]
+从而 $a_0=0=b_0$。
+
+下面证明条件（7.25）与 $\operatorname{Res}(f,g)=0$ 等价。命
+\[
+f_1=c_0x^{n-1}+c_1x^{n-2}+\dots+c_{n-1},\qquad
+g_1=d_0x^{m-1}+d_1x^{m-2}+\dots+d_{m-1}.
+\]
+多项式 $fg_1+gf_1$ 为零多项式的充要条件是其系数均为零，即
+\[
+\begin{aligned}
+a_0d_0+b_0c_0 &=0,\\
+a_1d_0+a_0d_1+b_1c_0+b_0c_1 &=0,\\
+a_2d_0+a_1d_1+a_0d_2+b_2c_0+b_1c_1+b_0c_2 &=0,\\
+&\ \vdots
+\end{aligned}
+\]
+这是以 $d_0,d_1,\dots,d_{m-1},c_0,c_1,\dots,c_{n-1}$ 为未知元的线性方程组，系数矩阵的（转置的）行列式恰是 $\operatorname{Res}(f,g)$。于是，这个方程组有非零解的充要条件是 $f,g$ 的结式为零，任一个非零解都给出满足条件（7.25）的多项式 $f_1$ 和 $g_1$。
+\end{proof}
+
+\begin{proposition}[7.78]
+设多项式 $f,g\in K[x]$ 可分解成线性因子的乘积：
+\[
+f(x)=a_0(x-\alpha_1)\dots(x-\alpha_n),\qquad
+g(x)=b_0(x-\beta_1)\dots(x-\beta_m),
+\]
+则
+\[
+\operatorname{Res}(f,g)=a_0^m\prod_{i=1}^n g(\alpha_i)=(-1)^{mn}b_0^n\prod_{j=1}^m f(\beta_j)=a_0^m b_0^n\prod_{i,j}(\alpha_i-\beta_j).
+\]
+\end{proposition}
+
+\begin{proof}
+命 $P$ 是 $n+1$ 元多项式环 $K[y,x_1,\dots,x_n]$ 的分式域，那么 $K[x]$ 是 $P[x]$ 的子环。考虑 $P$ 上的多项式
+\[
+F=a_0(x-x_1)\dots(x-x_n).
+\]
+把 $g$ 也看做 $P$ 上的多项式。我们证明
+\[
+\operatorname{Res}(F,g)=a_0^m\prod_{i=1}^n g(x_i).
+\]
+由结式的定义知
+\[
+\operatorname{Res}(F,g-y)=(-1)^n a_0^m y^n+\dots+\operatorname{Res}(F,g)
+\]
+是 $y$ 的 $n$ 次多项式，系数在 $K[x_1,\dots,x_n]$ 中，首项系数为 $(-1)^n a_0^m$，常数项为 $\operatorname{Res}(F,g)$。由于 $F(x)$ 和 $g(x)-g(x_i)$ 有共同的根 $x_i$，故它们有非平凡的公因子。根据命题7.77，有 $\operatorname{Res}(F,g-g(x_i))=0$。
+
+由贝祖定理知，$y$ 的多项式 $\operatorname{Res}(F,g-y)$ 被 $g(x_i)-y$ 整除，$1\leqslant i\leqslant n$。显然诸 $g(x_i)$ 互不相同，所以
+\[
+\operatorname{Res}(F,g-y)=a_0^m\prod_{i=1}^n (g(x_i)-y).
+\]
+取 $y=0$，即得（7.26）式。再取 $x_i=\alpha_i$，$1\leqslant i\leqslant n$，从（7.26）得
+\[
+\operatorname{Res}(f,g)=a_0^m\prod_{i=1}^n g(\alpha_i).
+\]
+由结式的定义知 $\operatorname{Res}(f,g)=(-1)^{mn}\operatorname{Res}(g,f)$，所以 $\operatorname{Res}(f,g)=(-1)^{mn}b_0^n\prod_{j=1}^m f(\beta_j)$。
+\end{proof}
+
+\begin{proposition}[7.79]
+对多项式 $f\in K[x]$ 有
+\[
+D(f)=(-1)^{\frac{n(n-1)}{2}}a_0^{-1}\operatorname{Res}(f,f').
+\]
+\end{proposition}
+
+\begin{proof}
+根据命题7.78，有
+\[
+\operatorname{Res}(f,f')=a_0^{n-1}\prod_{i=1}^n f'(\alpha_i).
+\]
+但 $f=a_0(x-\alpha_1)\dots(x-\alpha_n)$，所以
+\[
+f'=a_0\sum_{i=1}^n\prod_{j\neq i}(x-\alpha_j),
+\]
+从而
+\[
+f'(\alpha_i)=a_0\prod_{j\neq i}(\alpha_i-\alpha_j).
+\]
+于是
+\[
+\begin{aligned}
+\operatorname{Res}(f,f')&=a_0^{2n-1}\prod_{i=1}^n\prod_{j\neq i}(\alpha_i-\alpha_j)=a_0(-1)^{\frac{n(n-1)}{2}}a_0^{2n-2}\prod_{j<i}(\alpha_i-\alpha_j)^2\\
+&=a_0(-1)^{\frac{n(n-1)}{2}}D(f).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{example}[7.80]
+对 $f=x^3+px+q$ 应用命题7.79得
+\[
+D(f)=-4p^3-27q^2.
+\]
+这样，判别式可以通过斯图姆序列、判别式的定义、结式等三种方法计算。这也说明判别式的重要。一般而言，重要的对象都会在很多不同的地方出现。
+\end{example}
+
+\section*{习题 7.6}
+
+\begin{exercises}
+计算下列多项式对的结式：
+\begin{align*}
+&\text{(1)}\quad x^3-3x^2+2x+1,\ 2x^2-x-1;\\
+&\text{(2)}\quad 2x^3-3x^2-x+2,\ x^4-2x^2-3x+4;\\
+&\text{(3)}\quad 2x^4-x^3+3,\ 3x^3-x^2+4;\\
+&\text{(4)}\quad f(x),\ x-a.
+\end{align*}
+
+求 $\lambda$ 以使下面的方程对有公根：
+\begin{align*}
+&\text{(1)}\quad x^3-\lambda x+2,\ x^2+\lambda x+2;\\
+&\text{(2)}\quad x^3+\lambda x^2-9,\ x^3+\lambda x-3.
+\end{align*}
+
+计算下列多项式的判别式：
+\begin{align*}
+&\text{(1)}\ x^n+a;\qquad \text{(2)}\ x^n+px+q;\qquad \text{(3)}\ x^4-x^3-3x^2+x+1;\\
+&\text{(4)}\ x^n+ax^{n-1}+ax^{n-2}+\cdots+ax+a.
+\end{align*}
+
+假设多项式 $f,g,h$ 都可以分解成线性因子的乘积。证明
+\[
+\operatorname{Res}(fg,h)=\operatorname{Res}(f,h)\operatorname{Res}(g,h).
+\]
+（注：以后会证明，域 $K$ 上的任何多项式都可以在 $K$ 的某个扩域中分解成线性因子的乘积。）
+
+证明：
+\[
+D(fg)=D(f)D(g)[\operatorname{Res}(f,g)]^2.
+\]
+
+计算 $f(x)=x^{n-1}+x^{n-2}+\cdots+x+1$ 的判别式（提示：可以利用 $x^n-1=(x-1)f(x)$ 和第5题的结论）。
+
+运用结式解二元二次方程组：
+\begin{align*}
+&\text{(1)}\quad 4x^2-7xy+y^2+13x-2y-3=0,\ 9x^2-14xy+y^2+28x-4y-5=0;\\
+&\text{(2)}\quad x^2+y^2-3x-y=0,\ -x^2-6xy+y^2+7x+11y-12=0;\\
+&\text{(3)}\quad 5x^2-6xy+5y^2-16=0,\ 2x^2-xy+y^2-x-y-4=0.
+\end{align*}
+（提示：先把一个未知元看做常数，那么方程组中的两个方程的结式是这个未知元的多项式，如果方程组有解，这个结式应该为零，从而可解出这个未知元，再代入原来的方程，解出另一个未知元。）
+\end{exercises}

@@ -1,0 +1,143 @@
+%% 2.5 数学归纳法
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\\section{数学归纳法}
+
+很多涉及自然数的命题可以用数学归纳法证明. 数学归纳法的基础是：任何由自然数构成的集合都有最小元. 这个结论由佩亚诺公理推出. 最基本和简单的归纳法形式如下.
+
+\begin{principle}[归纳法原理]
+假设 $k$ 是整数，对每一个等于或大于 $k$ 的整数 $n$，有一个命题 $P(n)$。如果 $P(k)$ 正确，又对任何等于或大于 $k$ 的自然数 $m$，命题 $P(m)$ 正确蕴涵 $P(m+1)$ 正确，那么对任意的 $n \geqslant k$，命题 $P(n)$ 正确（经常 $k = 0$ 或 $1$）。
+\end{principle}
+
+\begin{proof}
+考虑集合
+\[
+S = \{ s \in \mathbb{N} \mid s \geqslant k \text{ 且 } P(s) \text{ 不正确} \}.
+\]
+如果 $S$ 非空，则存在最小元 $s_0$. 由于 $P(k)$ 正确，所以 $s_0 > k$，从而 $s_0 - 1 \geqslant k$ 且 $P(s_0-1)$ 正确。根据假设，$P(s_0-1)$ 正确蕴涵 $P(s_0)$ 正确。这是矛盾的，所以 $S$ 为空集。
+\end{proof}
+
+例如，导数的链规则 $(n \geqslant 2)$：
+\[
+\left(f_1 f_2 \dots f_n\right)' = f_1' f_2 f_3 \dots f_n + f_1 f_2' f_3 \dots f_n + \dots + f_1 f_2 \dots f_{n-1} f_n'.
+\]
+当 $n=2$ 时，等式成立。如果等式对 $n=m$ 成立，那么可以推出等式对 $n=m+1$ 也成立。于是等式对所有的 $n \geqslant 2$ 成立。
+
+归纳法的运用需要完成两步：① 归纳基础，即对开始的 $k$ 证明命题 $P(k)$ 成立，② 对任意的整数 $m \geqslant k$ ，证明如果 $P(m)$ 成立，则 $P(m+1)$ 成立。
+
+忽略归纳基础，或第二步没有考虑所有的 $m \geqslant k$ 情形，均可以导致不真实的结论。
+
+例如，所有的羊都是一个颜色。这个结论对一只羊的情形成立。假设对 $m$ 只羊的情形结论成立，那么 $m+1$ 只羊中前面 $m$ 只有同样的颜色，后面 $m$ 只羊也有同样的颜色，但这两群羊有交集，所以这 $m+1$ 只羊的颜色一致。这里第二步对 $m=1$ 是不成立的，因为，此时前面 $m$ 只羊和后面 $m$ 只羊没有交集。如果归纳基础针对两只羊的情形，那么第二步的论证是没有问题的。
+
+又如，多项式 $n^2 - n + 41$ 对 $n=1,2,3,\dots,40$ 都取值素数，但对 $41$，取值为 $41^2$，不是素数。这里归纳基础没有问题，第二步没有完成（用整系数的多项式表示素数是数论中的重要问题，到现在人们都不知道是否有整系数的一元二次多项式在整数处的值含有无限多个素数。最简单的例子为是否有无限多个素数具有形式 $n^2+1$，$n \in \mathbb{N}$）。
+
+\medskip
+
+有时，如下形式的归纳法原理是很有用的，它与前面的归纳法原理是等价的。
+
+\begin{principle}[完全归纳法原理]
+假设 $k$ 是整数，对每一个等于或大于 $k$ 的整数 $n$，有一个命题 $P(n)$. 如果对 $k \leqslant n \leqslant m_0$，命题 $P(n)$ 正确，又对任何等于或大于 $m_0$ 的自然数 $m$，命题 $P(i)\;(k \leqslant i \leqslant m)$ 正确蕴涵 $P(m+1)$ 正确，那么对任意的 $n \geqslant k$，命题 $P(n)$ 正确。
+\end{principle}
+
+例如，任何大于 $1$ 的整数都能分解成素数的乘积. 该结论对 $2$ 成立. 假设任何在 $2$ 和 $m$ 之间的整数 $i$ 都有素因子分解. 如果 $m+1$ 是素数, 那结论对 $m+1$ 成立, 如果 $m+1$ 不是素数, 则 $m+1 = m_1 m_2$, 其中 $m_1$ 和 $m_2$ 是整数, 且 $2 \leqslant m_1, m_2 \leqslant m$. 由归纳假设, $m_1, m_2$ 均有素因子分解, 所以 $m+1$ 有素因子分解. 于是, 结论成立.
+
+又如：定义数列 $a_0, a_1, a_2, \dots, a_n$ 如下
+\[
+a_0 = 2,\quad a_1 = 1,\quad a_n = a_{n-1} + 2 a_{n-2},\quad n \geqslant 2.
+\]
+证明：$a_n = 2^n + (-1)^n$.
+
+当 $n=0,1$ 时结论成立. 假设当 $0 \leqslant n \leqslant m$ 时，有 $a_n = 2^n + (-1)^n$，那么
+\[
+\begin{aligned}
+a_{m+1} &= a_m + 2 a_{m-1} \\
+&= 2^m + (-1)^m + 2 \cdot 2^{m-1} + 2 \cdot (-1)^{m-1} \\
+&= 2^{m+1} + (-1)^{m+1}.
+\end{aligned}
+\]
+所以，结论成立.
+
+\medskip
+
+当命题涉及多个自然数时，需要更复杂的归纳法形式，如下面的二重归纳法原理.
+
+\begin{principle}[二重归纳法原理]
+假设 $a$ 和 $b$ 是整数（$a$ 和 $b$ 经常在 $0,1$ 中取值），对整数 $m \geqslant a$ 和整数 $n \geqslant b$，有命题 $Q(m,n)$. 如果
+\begin{enumerate}
+对所有的整数 $m \geqslant a$ 和整数 $n \geqslant b$，命题 $Q(m,b)$ 和命题 $Q(a,n)$ 成立；
+命题 $Q(m-1,n)$ 和命题 $Q(m,n-1)$ 正确蕴涵命题 $Q(m,n)$ 正确，
+\end{enumerate}
+那么对所有的整数 $m \geqslant a$ 和整数 $n \geqslant b$，命题 $Q(m,n)$ 正确.
+\end{principle}
+
+上面的条件 (2) 等价于下面的条件 $(2')$：
+\[
+(2')\quad \text{对一切满足条件 } m \geqslant s \geqslant a,\; n \geqslant t \geqslant b,\; m+n > s+t \text{ 的整数对 } (s,t)，\text{命题 } Q(s,t) \text{ 正确蕴涵命题 } Q(m,n) \text{ 正确}.
+\]
+
+设 $P[x]$ 为实系数多项式函数全体. 考虑映射
+\[
+\begin{aligned}
+\mathcal{D}: P[x] &\rightarrow P[x], \quad f \mapsto f' = \frac{\mathrm{d}f}{\mathrm{d}x},\\
+\mathcal{T}: P[x] &\rightarrow P[x], \quad f \mapsto x f.
+\end{aligned}
+\]
+有
+\[
+\mathcal{D}\mathcal{T}(f) = \mathcal{D}(x f) = f + x f' = \mathcal{E}(f) + \mathcal{T}\mathcal{D}(f),
+\]
+所以
+\[
+\mathcal{D}\mathcal{T} - \mathcal{T}\mathcal{D} = \mathcal{E},
+\]
+其中 $\mathcal{E}$ 是恒等映射。利用二重归纳法可以证明，对正整数 $m$ 和 $n$，有
+\[
+\mathcal{D}^m \mathcal{T}^n = \sum_{0 \leqslant i \leqslant m,n} i! \binom{m}{i} \binom{n}{i} \mathcal{T}^{n-i} \mathcal{D}^{m-i}.
+\]
+（约定 $0! = \binom{k}{0} = 1$，$\mathcal{D}^0 = \mathcal{T}^0 = \mathcal{E}$）.
+
+\medskip
+
+归纳法不仅可以对自然数集做，还可以对很多的偏序集做，其本质的精神和自然数集是一样的.
+
+\section*{习题 2.5}
+\begin{enumerate}
+假设 $X$ 是 $n$ 元集.
+\begin{enumerate}
+对 $n$ 做归纳法证明 $X$ 的 $k$ 元子集的个数为
+\[
+\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k(k-1)\cdots 2\cdot 1} = \frac{n!}{k!(n-k)!}.
+\]
+（约定：$0! = 1$）
+证明 $X$ 的所有子集形成的集合 $\mathcal{P}(X)$ 有 $2^n$ 个元素（注意空集是任何集合的子集）.
+\end{enumerate}
+证明 $x^m + x^{-m}$ 是 $x + x^{-1}$ 的多项式，次数为 $m$.
+\begin{enumerate}
+假设 $n=1$. 对 $m$ 作归纳法证明等式 (2.4);
+在 (1) 的基础上对 $n$ 作归纳法证明等式 (2.4).
+\end{enumerate}
+\end{enumerate}
+
+\section{整数的算术}
+
+整数的性质和研究不仅有趣，还是很多数学理论的源头之一，若干概念和性质启发了对一般代数系统的探讨，例如，整除性、素元、公约数、公倍数、素因子分解等。
+
+\subsection*{一　整除与因子}
+称整数 $a$ 是整数 $n$ 的因子（或因数）如果存在某个整数 $b$ 使得 $n = ab$．这时也称 $n$ 是 $a$ 的倍数，$a$ 整除 $n$．我们用记号 $a \mid n$ 表示 $a$ 整除 $n$ （即 $n$ 是 $a$ 的倍数），记号 $a \nmid n$ 表示 $a$ 不整除 $n$ （即 $n$ 不是 $a$ 的倍数）．大于 $1$ 的正整数 $n$ 称为素数如果它的因子只有 $\pm 1$ 和 $\pm n$．
+
+素数是整数乘法的基本单元，也是数学中最难以捉摸的对象，神秘又深奥。两千多年前，欧几里得在《几何原本》中就证明了素数有无穷多个。他的证明如下。设 $p_1, p_2, \dots, p_k$ 是素数。考虑整数 $n = p_1 p_2 \cdots p_k + 1$。首先 $p_1, p_2, \dots, p_k$ 都不是 $n$ 的因子，否则某个 $p_i$ 整除 $n - p_1 p_2 \cdots p_k = 1$，这不可能。在 $2.5$ 节中我们证明了大于 $1$ 的整数都可以写成素数的乘积，所以 $n$ 的任意素因子 $p_{k+1}$ 与 $p_1, p_2, \dots, p_k$ 都不相同，于是得到了新的素数 $p_{k+1}$。重复这个过程，就得到了无限多个素数。这个证明简洁、优美，是一个经典的证明。
+
+\subsection*{二　公约数和公倍数}
+称整数 $a$ 为整数 $m$ 和 $n$ 的公约数（或公因数）如果 $a$ 整除 $m$ 和 $n$. 显然，如果 $m$ 和 $n$ 不全为零，则它们的公约数中有一个是最大的，称为 $m$ 和 $n$ 的最大公约数. $0$ 和 $0$ 的最大公约数约定为 $0$. 数 $m$ 和 $n$ 的最大公约数记作 $\gcd(m, n)$. 在不产生歧义的情况下，$m$ 和 $n$ 的最大公约数也会简单记做 $(m, n)$. 如果 $m$ 和 $n$ 的最大公约数是 $1$，则称 $m$ 和 $n$ 是互素的.
+
+称整数 $s$ 为整数 $m$ 和 $n$ 的公倍数如果 $s$ 既是 $m$ 的倍数，也是 $n$ 的倍数.显然，$m$ 和 $n$ 的非负公倍数中有一个是最小的，称为 $m$ 和 $n$ 的最小公倍数，记作 $\operatorname{lcm}(m,n)$.在不产生歧义的情况下，$m$ 和 $n$ 的最小公倍数也会简单记作 $[m,n]$.
+
+\subsection*{三　带余除法}
+整数中的带余除法是讨论最大公约数的有力工具，以后会看到，带余除法还给出了求最大公约数的有效方法.
+
+\begin{proposition}[带余除法]\label{prop:2.43}
+设 $m$ 是整数，$n$ 是正整数，那么存在整数 $a$ 和非负整数 $r$，使得
+\[
+m = a n + r, \quad 0 \leqslant r < n.
+\]
+\end{proposition}

@@ -1,0 +1,381 @@
+%% 3.1 行和列的向量空间
+%% GLM-OCR + DeepSeek deepseek-v4-flash
+
+\section{行和列的向量空间}
+
+正如第1章小结所说的，在消元法解线性方程组的过程中本质上是在方程的系数和常数项形成的有序数组 $(a_{i1}, a_{i2}, \dots, a_{in}, b_i)$，$i = 1, \dots, m$，做数乘和相加的运算，矩阵的初等变换是对行做这样的运算。第1章定理1.9表明有序数组的这两个运算对齐次方程组的解的讨论也是很有意义的。对有序数组的这些运算做进一步的研究有助于矩阵和求解线性方程组的探讨。注意到刚才所说的有序数组都是集合 $\mathbb{R}^{n+1}$ 或 $\mathbb{R}^n$ 中的元素，这把我们带到向量空间 $\mathbb{R}^n$ 的世界。我们给出如下定义。
+
+\begin{definition}(\textbf{定义3.1}) 集合 $\mathbb{R}^n = \{(a_1, a_2, \dots, a_n) \mid a_1, \dots, a_n \in \mathbb{R}\}$ 中的元素称为（长为 $n$ 的行）向量．实数也称为纯量．实数（纯量） $\lambda$ 与向量的乘法运算，向量之间的加法运算分别定义如下：
+
+\[
+\lambda (a_1, a_2, \dots , a_n) = (\lambda a_1, \lambda a_2, \dots , \lambda a_n),
+\]
+
+\[
+(a_1, a_2, \dots , a_n) + (b_1, b_2, \dots , b_n) = (a_1 + b_1, a_2 + b_2, \dots , a_n + b_n).
+\]
+
+赋予 $\mathbb{R}^{n}$ 如上运算后，我们称 $\mathbb{R}^{n}$ 为向量空间．
+\end{definition}
+
+这两个运算有如下的性质，其中 $a,b,c\in \mathbb{R}^n$ 是任意向量， $\lambda ,\mu \in \mathbb{R}$ 是任意实数，$0$ 表示零向量 $(0,\dots ,0)\in \mathbb{R}^n$：
+\begin{enumerate}
+向量加法的交换律：$ a+b=b+a. $
+向量加法的结合律：$(a + b) + c = a + (b + c)$.
+存在零向量：$ a+0=0+a=a. $
+存在 $a\in \mathbb{R}^{n}$ 的负向量 $-a\in \mathbb{R}^{n}$ 使得 $a + (-a) = 0.$
+$1a=a.$
+$(\lambda \mu)a = \lambda (\mu a).$
+纯量乘法对向量加法的分配律：$\lambda (a + b) = \lambda a + \lambda b.$
+纯量乘法对纯量加法的分配律：$(\lambda + \mu)a = \lambda a + \mu a.$
+\end{enumerate}
+
+这些性质对于讨论向量空间 $\mathbb{R}^n$ 是基本的，也用于定义抽象的向量空间。从所列的性质可以看出零向量的唯一性及一个向量的负向量的唯一性，还可以看出 $0a = 0$ （此处第一个 $0$ 表示实数 $0$，第二个 $0$ 表示向量 $0$，刚开始可能不习惯，但这里混用符号 $0$ 是方便的）。
+
+在矩阵中，既要考虑行（向量），也要考虑列（向量）。对于列向量，同样可以定义数乘和向量之间的加法。高为 $n$ 的列向量
+
+\[
+\begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{pmatrix} = [a_1, a_2, \dots , a_n], \quad a_1, a_2, \dots , a_n \in \mathbb{R}
+\]
+
+全体所形成的向量空间也记作 $\mathbb{R}^n$ 。这个记号既表示行向量空间也表示列向量空间是方便的，而且向量写成行还是列仅是约定，没有实质的差别。一般说来，从上下文可以知道记号表示的是行向量空间还是列向量空间。
+
+向量之间是通过线性关系联系在一起的。设 $X_{1}, X_{2}, \dots, X_{k} \in \mathbb{R}^{n}$ 是向量，$\alpha_{1}, \alpha_{2}, \dots, \alpha_{k}$ 是实数，向量
+
+\[
+X = \alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{k} X_{k}
+\]
+
+称为向量 $X_{1}, X_{2}, \dots, X_{k}$ 的一个线性组合，系数为 $\alpha_{1}, \alpha_{2}, \dots, \alpha_{k}$。例如对 $\mathbb{R}^4$，有
+
+\[
+3 (2, 5, 7, -1) + (-1) (-1, 2, 5, 2) + 5 (0, 7, 1, 3) = (7, 48, 21, 10).
+\]
+
+如果 $Y = \beta_{1} Y_{1} + \beta_{2} Y_{2} + \dots + \beta_{k} X_{k}$ 是 $X_{1}, X_{2}, \dots, X_{k}$ 的另一个线性组合， $\alpha, \beta$ 是纯量（实数），那么
+
+\[
+\begin{aligned}
+\alpha X + \beta Y &= \alpha \left(\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{k} X_{k}\right) + \beta \left(\beta_{1} Y_{1} + \beta_{2} Y_{2} + \dots + \beta_{k} X_{k}\right) \\
+&= \left(\alpha \alpha_{1} + \beta \beta_{1}\right) X_{1} + \left(\alpha \alpha_{2} + \beta \beta_{2}\right) X_{2} + \dots + \left(\alpha \alpha_{k} + \beta \beta_{k}\right) X_{k}
+\end{aligned}
+\]
+
+也是向量 $X_{1},X_{2},\dots ,X_{k}$ 的一个线性组合。
+
+向量空间 $\mathbb{R}^n$ 的非空子集 $U$ 称为 $\mathbb{R}^n$ 的线性子空间如果 $U$ 中的任意两个向量的所有线性组合都在 $U$ 中。上面的计算表明向量 $X_{1}, X_{2}, \dots, X_{k}$ 的所有线性组合形成的集合 $V$ 具有性质
+
+\[
+\text{如果 } X, Y \in V, \alpha, \beta \in \mathbb{R}, \text{则 } \alpha X + \beta Y \in V,
+\]
+
+所以 $V$ 是 $\mathbb{R}^n$ 的线性子空间，称为由 $X_{1}, X_{2}, \dots, X_{k}$ 张成的(线性)子空间，常记作 $\langle X_{1}, X_{2}, \dots, X_{k} \rangle$。例如 $\mathbb{R}^n$ 是由向量
+
+\[
+\mathcal{E}_{1} = (1, 0, 0, \dots , 0, 0),\quad \mathcal{E}_{2} = (0, 1, 0, \dots , 0, 0),\quad \dots ,\quad \mathcal{E}_{n} = (0, 0, 0, \dots , 0, 1)
+\]
+
+张成的，因为 $(a_{1}, a_{2}, \dots, a_{n}) = a_{1}\mathcal{E}_{1} + a_{2}\mathcal{E}_{2} + \dots + a_{n}\mathcal{E}_{n}$。
+
+利用向量的线性组合可以定义向量的线性相关和线性无关两个概念。这两个概念是线性代数的基石之一，很多重要的概念如向量空间的维数、矩阵的秩等都是建立在这两个概念之上的，在解线性方程组中也可以看到这两个概念在背后起作用。
+
+称 $\mathbb{R}^n$ 中的向量（组） $X_{1}, X_{2}, \dots , X_{k}$ 是线性相关的如果存在不全为 $0$ 的数（本章的数都指实数） $\alpha_{1}, \alpha_{2}, \dots , \alpha_{k}$ 使得
+
+\[
+\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{k} X_{k} = 0 \;(\text{零向量}).
+\]
+
+如果对所有不全为 $0$ 的数 $\alpha_{1},\alpha_{2},\dots ,\alpha_{k}$ 都有 $\alpha_{1}X_{1} + \alpha_{2}X_{2} + \dots +\alpha_{k}X_{k}\neq 0$ 则称 $X_{1},X_{2},\dots ,X_{k}$ 是线性无关的．向量 $X_{1},X_{2},\dots ,X_{k}$ 线性无关的另一个表述是： $\alpha_{1}X_{1} + \alpha_{2}X_{2} + \dots +\alpha_{k}X_{k} = 0$ 蕴涵 $\alpha_{1},\alpha_{2},\dots ,\alpha_{k}$ 全为 $0$.
+
+例如向量组 $(2,-1,5)$， $(1,3,4)$， $(5,8,17)$ 是线性相关的，因为
+
+\[
+(2, -1, 5) + 3 (1, 3, 4) - (5, 8, 17) = 0.
+\]
+
+而向量组 $(2,-1,5)$， $(1,3,4)$ 是线性无关的，因为等式
+
+\[
+\alpha (2, -1, 5) + \beta (1, 3, 4) = (2\alpha + \beta, -\alpha + 3\beta, 5\alpha + 4\beta) = 0
+\]
+
+给出方程组 $2\alpha +\beta = 0,\; -\alpha +3\beta = 0,\; 5\alpha +4\beta = 0$，而该方程组只有零解 $\alpha = \beta = 0$.
+
+向量组 $\mathcal{E}_1, \mathcal{E}_2, \dots , \mathcal{E}_n$ 是线性无关的，因为
+
+\[
+\alpha_{1} \mathcal{E}_{1} + \alpha_{2} \mathcal{E}_{2} + \dots + \alpha_{n} \mathcal{E}_{n} = (\alpha_{1}, \alpha_{2}, \dots , \alpha_{n}) = 0
+\]
+
+当且仅当 $\alpha_{1}=\alpha_{2}=\cdots=\alpha_{n}=0$.
+
+如下关于线性相关和线性无关的简单结论是经常用到的．
+
+\begin{lemma}(\textbf{引理3.2}) 
+\begin{enumerate}
+如果向量 $X_{1}, X_{2}, \dots, X_{k}$ 中的一部分向量是线性相关的，那么 $X_{1}, X_{2}, \dots, X_{k}$ 是线性相关的．
+如果向量 $X_{1}, X_{2}, \dots, X_{k}$ 线性无关，那么 $X_{1}, X_{2}, \dots, X_{k}$ 的任何部分向量是线性无关的．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 不失一般性，假设 $X_{1}, X_{2}, \dots , X_{j}$ （$1 \leqslant j \leqslant k$）线性相关．那么存在不全为 $0$ 的数 $\alpha_{1}, \alpha_{2}, \dots , \alpha_{j}$ 使得
+
+\[
+\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{j} X_{j} = 0.
+\]
+
+于是
+
+\[
+\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{j} X_{j} + 0 X_{j+1} + \dots + 0 X_{k} = 0.
+\]
+
+但是 $\alpha_{1},\alpha_{2},\dots ,\alpha_{j},0,\dots ,0$ 含有不为 $0$ 的数，所以 $X_{1},X_{2},\dots ,X_{k}$ 线性相关．
+
+(2) 由 (1) 推出．
+\end{proof}
+
+\begin{lemma}(\textbf{引理3.3}) 向量 $X_{1}, X_{2}, \dots , X_{k} (k \geqslant 2)$ 线性相关当且仅当其中至少有一个向量是其余向量的线性组合．
+\end{lemma}
+
+\begin{proof}
+假设 $X_{1}, X_{2}, \dots, X_{k}$ 线性相关，那么存在不全为 $0$ 的数 $\alpha_{1}, \alpha_{2}, \dots, \alpha_{k}$ 使得
+
+\[
+\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{k} X_{k} = 0.
+\]
+
+不妨设 $\alpha_{k}\neq0$，则可得
+
+\[
+X_{k} = -\frac{\alpha_{1}}{\alpha_{k}} X_{1} - \dots - \frac{\alpha_{k-1}}{\alpha_{k}} X_{k-1}.
+\]
+
+反过来，假设 $X_{1},X_{2},\dots ,X_{k}$ 中有一个向量，设为 $X_{j}$，是其余向量的线性组合，那么存在数 $\beta_{1},\dots ,\beta_{j-1},\beta_{j+1},\dots ,\beta_{k}$ 使得
+
+\[
+X_{j} = \beta_{1} X_{1} + \dots + \beta_{j-1} X_{j-1} + \beta_{j+1} X_{j+1} + \dots + \beta_{k} X_{k}.
+\]
+
+于是
+
+\[
+\beta_{1} X_{1} + \dots + \beta_{j-1} X_{j-1} - X_{j} + \beta_{j+1} X_{j+1} + \dots + \beta_{k} X_{k} = 0.
+\]
+
+注意上式左边的线性组合的一个系数为 $-1\neq 0$，所以向量 $X_{1},X_{2},\dots ,X_{k}$ 线性相关．
+\end{proof}
+
+\begin{lemma}(\textbf{引理3.4})
+\begin{enumerate}
+如果向量 $X_{1}, X_{2}, \dots, X_{k}$ 线性无关，而 $X_{1}, X_{2}, \dots, X_{k}, X$ 线性相关，那么 $X$ 是 $X_{1}, X_{2}, \dots, X_{k}$ 的线性组合．
+如果向量 $X_{1}, X_{2}, \dots, X_{k}$ 线性无关，向量 $X$ 不能表成 $X_{1}, X_{2}, \dots, X_{k}$ 的线性组合，那么 $X_{1}, X_{2}, \dots, X_{k}, X$ 线性无关．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 因为 $X_{1}, X_{2}, \dots, X_{k}, X$ 线性相关，所以存在不全为 $0$ 的数 $\alpha_{1}, \alpha_{2}, \dots, \alpha_{k}, \alpha$ 使得
+
+\[
+\alpha_{1} X_{1} + \alpha_{2} X_{2} + \dots + \alpha_{k} X_{k} + \alpha X = 0.
+\]
+
+如果 $\alpha=0$，那么 $\alpha_{1},\alpha_{2},\dots ,\alpha_{k}$ 不全为 $0$，且 $\alpha_{1}X_{1}+\alpha_{2}X_{2}+\dots+\alpha_{k}X_{k}=0$，这与 $X_{1},X_{2},\dots ,X_{k}$ 线性无关的假设矛盾．所以 $\alpha\neq0$ 且
+
+\[
+X = -\frac{\alpha_{1}}{\alpha} X_{1} - \dots - \frac{\alpha_{k}}{\alpha} X_{k}
+\]
+
+是 $X_{1}, X_{2}, \dots , X_{k}$ 的线性组合．
+
+(2) 由 (1) 推出．
+\end{proof}
+
+有了线性相关和线性无关的概念后就可以定义 $\mathbb{R}^n$ 的线性子空间的基的概念和维数的概念．
+
+\begin{definition}(\textbf{定义3.5}) 设 $V$ 是 $\mathbb{R}^n$ 的线性子空间，$V$ 中的向量组 $X_{1},\dots ,X_{r}$ 称为 $V$ 的基如果该向量组线性无关且 $V$ 中的每一个向量 $X$ 都可表成 $X_{1},\dots ,X_{r}$ 的线性组合
+
+\[
+X = \alpha_{1} X_{1} + \dots + \alpha_{r} X_{r}.
+\]
+
+易见，在定义的条件下，$X$ 表成 $X_{1},\dots ,X_{r}$ 的线性组合中的系数是唯一确定的。实际上，假设 $X$ 还有一个线性组合的表达式
+
+\[
+X = \beta_{1} X_{1} + \dots + \beta_{r} X_{r}.
+\]
+
+与上一式相减得
+
+\[
+0 = (\beta_{1} - \alpha_{1}) X_{1} + \dots + (\beta_{r} - \alpha_{r}) X_{r}.
+\]
+
+由于 $X_{1},\dots ,X_{r}$ 线性无关，所以 $\beta_{1} = \alpha_{1},\dots ,\beta_{r} = \alpha_{r}$。这些唯一确定的数 $\alpha_{1},\dots ,\alpha_{r}$ 称为 $X$ 关于基 $X_{1},\dots ,X_{r}$ 的坐标。
+\end{definition}
+
+由定义知如果 $X_{1},\dots ,X_{r}$ 是线性子空间 $V$ 的基，那么 $V$ 由 $X_{1},\dots ,X_{r}$ 张成，即 $V = \langle X_{1},\dots ,X_{r}\rangle$.
+
+\begin{example}(\textbf{例3.6})
+\begin{enumerate}
+向量组
+\[
+\mathcal{E}_{1} = (1, 0, 0, \dots , 0, 0),\quad \mathcal{E}_{2} = (0, 1, 0, \dots , 0, 0),\quad \dots ,\quad \mathcal{E}_{n} = (0, 0, 0, \dots , 0, 1)
+\]
+是（行向量空间）$\mathbb{R}^n$ 的基，称为这个向量空间的标准基．
+向量组 $\mathcal{E}_1 + \mathcal{E}_2,\; \mathcal{E}_2 + \mathcal{E}_3,\; \dots,\; \mathcal{E}_{n-1} + \mathcal{E}_n,\; \mathcal{E}_n$ 也是 $\mathbb{R}^n$ 的基．
+\end{enumerate}
+\end{example}
+
+我们已经看到 $\mathbb{R}^n$ 有基，而且有很多的基．接下来证明 $\mathbb{R}^n$ 的任意线性子空间都有基，而且一个线性子空间不同的基所含的向量的个数是相同的．
+
+\begin{lemma}(\textbf{引理3.7}) 设 $Y_{1},\dots ,Y_{s}$ 都是向量 $X_{1},\dots ,X_{r}\in \mathbb{R}^{n}$ 的线性组合．
+\begin{enumerate}
+如果 $s > r$，那么 $Y_{1},\dots ,Y_{s}$ 线性相关．
+如果 $Y_{1},\dots ,Y_{s}$ 线性无关，那么 $s\leqslant r$．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)和(2)是等价的．现证(1)．设
+
+\[
+\left\{ \begin{array}{lllll}
+Y_{1} = & a_{11}X_{1} + & a_{21}X_{2} + & \dots + & a_{r1}X_{r}, \\
+Y_{2} = & a_{12}X_{1} + & a_{22}X_{2} + & \dots + & a_{r2}X_{r}, \\
+\dots & \dots & \dots & \dots & \dots \\
+Y_{s} = & a_{1s}X_{1} + & a_{2s}X_{2} + & \dots + & a_{rs}X_{r},
+\end{array} \right.
+\]
+
+其中 $a_{ij}$ （$1\leqslant i\leqslant r$，$1\leqslant j\leqslant s$）是纯量．考虑线性组合
+
+\[
+x_{1}Y_{1} + x_{2}Y_{2} + \dots + x_{s}Y_{s},
+\]
+
+其中 $x_{1},\dots ,x_{s}$ 是未知数．利用上面的表达式，上式成为
+
+\[
+\begin{aligned}
+&x_{1}\left(a_{11}X_{1} + a_{21}X_{2} + \dots + a_{r1}X_{r}\right) + x_{2}\left(a_{12}X_{1} + a_{22}X_{2} + \dots + a_{r2}X_{r}\right) \\
+&\quad + \dots + x_{s}\left(a_{1s}X_{1} + a_{2s}X_{2} + \dots + a_{rs}X_{s}\right) \\
+&= \left(a_{11}x_{1} + a_{12}x_{2} + \dots + a_{1s}x_{s}\right)X_{1} + \dots + \left(a_{r1}x_{1} + a_{r2}x_{2} + \dots + a_{rs}x_{s}\right)X_{r}
+\end{aligned}
+\]
+
+考虑线性方程组
+
+\[
+\left\{ \begin{array}{l}
+a_{11}x_{1} + a_{12}x_{2} + \dots + a_{1s}x_{s} = 0, \\
+\dots \dots \\
+a_{r1}x_{1} + a_{r2}x_{2} + \dots + a_{rs}x_{s} = 0.
+\end{array} \right.
+\]
+
+因为 $s > r$，根据1.2节中的定理1.9(4)，这个方程组有非零解 $(\beta_{1},\beta_{2},\dots ,\beta_{s})$。从而
+
+\[
+\beta_{1}Y_{1} + \beta_{2}Y_{2} + \dots + \beta_{s}Y_{s} = 0.
+\]
+
+即 $Y_{1},\dots ,Y_{s}$ 线性相关．
+\end{proof}
+
+\begin{theorem}(\textbf{定理3.8}) 设 $V$ 是向量空间 $\mathbb{R}^n$ 的非零线性子空间，那么
+\begin{enumerate}
+$V$ 有基，其所有的基所含的向量个数都一样，这个数不超过 $n$，称为线性子空间的维数，记作 $\dim V$.
+$V$ 中任何一组线性无关的向量 $X_{1}, X_{2}, \dots, X_{r}$ 均可扩充为 $V$ 的一个基．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 先证明基的存在性．取非零向量 $Y_{1}\in V$．如果 $V = \langle Y_{1}\rangle$，那么 $Y_{1}$ 就是 $V$ 的一个基．否则取 $Y_{2}\in V\setminus V_{1}$，其中 $V_{1} = \langle Y_{1}\rangle$．由引理3.4(2)，$Y_{1}, Y_{2}$ 线性无关．如果 $V_{2} = \langle Y_{1}, Y_{2}\rangle$ 等于 $V$，那么 $Y_{1}, Y_{2}$ 就是 $V$ 的一个基．否则取 $Y_{3}\in V\setminus V_{2}$，由引理3.4(2)，$Y_{1}, Y_{2}, Y_{3}$ 线性无关．如此重复下去，假设在 $V$ 中取出了线性无关的向量 $Y_{1}, Y_{2}, \dots, Y_{k}$．由于 $V\subset \mathbb{R}^{n}$，而 $\mathbb{R}^{n}$ 中的向量都是 $\mathcal{E}_1, \dots, \mathcal{E}_n$ 的线性组合，由引理3.7知 $k\leqslant n$．这样一来，$V$ 中有线性无关的向量组，每个线性无关的向量组中的向量的个数不超过 $n$．
+
+设 $Y_{1}, Y_{2}, \dots, Y_{r}$ 是 $V$ 中的线性无关向量组，所含的向量个数最多．由引理3.4(2)，$V$ 中的每一个向量都是 $Y_{1}, Y_{2}, \dots, Y_{r}$ 的线性组合，从而 $Y_{1}, Y_{2}, \dots, Y_{r}$ 是 $V$ 的基．
+
+设 $Z_{1}, Z_{2}, \dots, Z_{s}$ 是 $V$ 的另一个基．由于 $Z_{1}, Z_{2}, \dots, Z_{s}$ 都是 $Y_{1}, Y_{2}, \dots, Y_{r}$ 的线性组合，由引理3.7，$s \leqslant r$，反过来，$Y_{1}, Y_{2}, \dots, Y_{r}$ 都是 $Z_{1}, Z_{2}, \dots, Z_{s}$ 的线性组合，所以 $r \leqslant s$，于是 $r = s$．
+
+(2) 命 $W = \langle X_{1}, X_{2}, \dots, X_{r} \rangle$．如果 $W = V$，那么这组向量就是 $V$ 的基．否则，取 $X_{r+1} \in V \setminus W$，那么 $X_{1}, X_{2}, \dots, X_{r}, X_{r+1}$ 线性无关．如果这 $r+1$ 个向量张成 $V$，那么这些向量形成 $V$ 的一个基．否则，可以继续添加向量得到线性无关向量组．从 (1) 的证明知有限步后就得到 $V$ 的一个基．
+\end{proof}
+
+零子空间 $V = \{0\}$ 的维数定义为 $0$．有了线性子空间的维数概念，就可以定义向量组的秩．设 $X_{1}, X_{2}, \dots, X_{k}$ 是 $\mathbb{R}^{n}$ 中的向量组，其秩（rank）定义为向量组张成的线性子空间的维数，即
+
+\[
+\operatorname{rank}\{X_{1}, X_{2}, \dots , X_{k}\} = \dim\langle X_{1}, \dots , X_{k}\rangle .
+\]
+
+秩的概念其实可以对 $\mathbb{R}^n$ 的任意非空子集 $S$ 定义．首先，所有线性组合 $\alpha_{1}Y_{1} + \dots + \alpha_{i}Y_{i}$，其中 $Y_{1}, \dots, Y_{i} \in S$，$i \in \mathbb{N}$，$\alpha_{1}, \dots, \alpha_{i} \in \mathbb{R}$，形成的集合是 $\mathbb{R}^n$ 的线性子空间，称为由 $S$ 张成的线性子空间，记作 $\langle S \rangle$．然后定义 $S$ 的秩为 $\operatorname{rank} S = \dim \langle S \rangle$．
+
+设 $S$ 是 $\mathbb{R}^n$ 的子集，$S$ 中的向量组 $X_{1},\dots ,X_{r}$ 称为 $S$ 的极大线性无关组如果这些向量线性无关，而对于任意的 $X\in S$，向量组 $X_{1},\dots ,X_{r},X$ 线性相关．
+
+\begin{proposition}(\textbf{命题3.9}) 设 $S$ 是 $\mathbb{R}^{n}$ 的子集，含有非零向量，那么
+\begin{enumerate}
+$S$ 中的极大线性无关向量组存在，且 $S$ 中的任意极大线性无关组是线性子空间 $\langle S \rangle$ 的基．
+$S$ 中的任意线性无关向量组均可以扩充为 $S$ 中的极大线性无关组．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 存在性从定理3.8的证明可以看出是显然的．根据定义，$\langle S\rangle$ 由极大线性无关组张成，所以 $S$ 中的任意极大线性无关组是线性子空间 $\langle S\rangle$ 的基．
+
+(2) 如果 $S$ 中的一个线性无关向量组 $\theta$ 不是极大的，那么在 $S$ 中可以找到一个向量 $X$，它不是 $\theta$ 中向量的线性组合，把这添加到原来的向量组，得到一个更大的线性无关向量组．重复这个过程，有限（至多 $n$）步后我们必然得到一个含有原来向量组的极大线性无关组．
+\end{proof}
+
+\begin{exercises}
+\textbf{习题3.1}
+\begin{enumerate}
+计算线性组合 $2X_{1}+5X_{2}-3X_{3}$，其中
+\[
+X_{1} = (3, 1, 2, -2),\quad X_{2} = (1, 4, -3, 5),\quad X_{3} = (7, 4, 1, -9).
+\]
+
+解向量方程：$3(X_{1}-X)+2(X_{2}+X)=5(X_{3}+X)$，其中
+\[
+X_{1} = (2, 5, 1, 3),\quad X_{2} = (10, 1, 5, 10),\quad X_{3} = (4, 1, -1, 1).
+\]
+
+判断下列向量组是否线性无关，并计算这些向量组的秩．
+\begin{enumerate}
+$X_{1} = (1, 2, 3),\; X_{2} = (2, -1, 3)$;
+$X_{1} = (2, 3, -1),\; X_{2} = (3, 5, 2),\; X_{3} = (-2, 4, 1)$;
+$X_{1} = (4, -5, 2, 6),\; X_{2} = (2, -2, 1, 3),\; X_{3} = (5, -3, 3, 9),\; X_{4} = (4, -1, 5, 6)$.
+\end{enumerate}
+
+假设向量 $X_{1}, X_{2}, \dots , X_{k}$ 线性无关．判断下列向量组是否线性相关，并计算这些向量组的秩．
+\begin{enumerate}
+\[
+\left\{ \begin{array}{lllll}
+Y_{1} = & 3X_{1} + & 2X_{2} + & X_{3} + & X_{4}, \\
+Y_{2} = & 2X_{1} + & 5X_{2} + & 3X_{3} + & 2X_{4}, \\
+Y_{3} = & 3X_{1} + & 4X_{2} - & X_{3} + & 2X_{4};
+\end{array} \right.
+\]
+\[
+Y_{1} = X_{1} + X_{2},\; Y_{2} = X_{2} + X_{3},\; Y_{3} = X_{3} + X_{4},\; \dots ,\; Y_{k-1} = X_{k-1} + X_{k},\; Y_{k} = X_{k} + X_{1};
+\]
+\[
+Y_{1} = X_{1} - X_{2},\; Y_{2} = X_{2} - X_{3},\; Y_{3} = X_{3} - X_{4},\; \dots ,\; Y_{k-1} = X_{k-1} - X_{k},\; Y_{k} = X_{k} - X_{1}.
+\]
+\end{enumerate}
+
+求 $\lambda$ 使得向量 $(7,-2,\lambda)$ 是向量 $(2,3,5)$，$(3,7,8)$，$(1,-6,1)$ 的线性组合．
+
+证明在 $\mathbb{R}^n$ 中，第一个坐标和最后一个坐标相等的向量全体是一个线性子空间．
+
+证明有 $n$ 个未知元的齐次线性方程组的解集是 $\mathbb{R}^n$ 的线性子空间．
+
+设 $U$ 与 $V$ 是 $\mathbb{R}^{n}$ 的线性子空间．集合 $U \cup V$ 张成的线性子空间称为 $U$ 与 $V$ 的和，记作 $U+V$．证明
+\begin{enumerate}
+$U + V = \{u + v \mid u \in U, v \in V\}$;
+$U \cap V = \{0\}$ 当且仅当对任意的 $x \in U + V$，存在唯一的 $u \in U$ 和唯一的 $v \in V$ 使得 $x = u + v$．这时称 $U + V$ 为直和，记作 $U \oplus V$;
+$U + V$ 是直和当且仅当如果 $u + v = 0,\; u \in U,\; v \in V$，则 $u = v = 0$．
+\end{enumerate}
+
+设 $U$ 与 $V$ 是 $\mathbb{R}^n$ 的线性子空间．证明：如果 $U \cap V = \{0\}$，则 $\dim(U + V) = \dim U + \dim V$．
+
+证明 $\mathbb{R}^n$ 中的线性子空间的任一个基都可以扩充为 $\mathbb{R}^n$ 的基．
+\end{enumerate}
+\end{exercises}
